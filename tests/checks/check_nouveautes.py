@@ -148,12 +148,21 @@ pc.force_authenticate(chef)
 r = pc.get('/api/pilotage/?jours=7')
 bloc = {n['id']: n for n in (r.data.get('nouveautes') or [])} if r.status_code == 200 else {}
 check('Pilotage : une ligne par fenêtre, la plus récente d’abord',
-      [n['id'] for n in r.data.get('nouveautes', [])] == [VID, NS, NID], (r.status_code, r.data.get('nouveautes')))
+      [n['id'] for n in r.data.get('nouveautes', [])] == ['recompense-correction-2026-11', VID, NS, NID], (r.status_code, r.data.get('nouveautes')))
 check('Pilotage : comptes réels qui l’ont vue (équipe exclue)', bloc.get(NS, {}).get('comptes') == 2 and bloc.get(NID, {}).get('comptes') == 1,
       {k: v.get('comptes') for k, v in bloc.items()})
 check('Pilotage : gestes de la période', {g: bloc.get(NS, {}).get(g) for g in ('vue', 'finie', 'cta', 'passee')} == {'vue': 2, 'finie': 0, 'cta': 1, 'passee': 1},
       bloc.get(NS))
 check('Pilotage : date de la nouveauté', bloc.get(NS, {}).get('depuis') == '2026-10-15', bloc.get(NS))
+
+# ── Fenêtre ciblée (28/11/2026) : seulement pour les élèves récompensés (accès « Corriger ma copie » noté « Récompense »)
+from apps.copies.models import AccesCorrection  # noqa: E402
+REC = 'recompense-correction-2026-11'
+check('récompense : pas pour un élève sans accès', REC not in a_voir(tardif))
+AccesCorrection.objects.create(user=tardif, limite=3, note='Accès donné à la main')
+check('récompense : pas pour un accès ordinaire', REC not in a_voir(tardif))
+AccesCorrection.objects.filter(user=tardif).update(note='Récompense 28/11/2026 : temps de travail')
+check('récompense : la fenêtre, en premier', a_voir(tardif)[:1] == [REC], a_voir(tardif))
 
 print(f'{sum(results)}/{len(results)} vérifications réussies')
 sys.exit(0 if all(results) else 1)

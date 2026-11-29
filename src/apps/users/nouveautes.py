@@ -38,7 +38,23 @@ NOUVEAUTES = {
         'profs': True,
         'prioritaire': True,
     },
+    # Récompense (28/11/2026, Natsu) : 3 corrections « Corriger ma copie » offertes aux élèves qui ont le plus
+    # travaillé (top 5 du temps par niveau), qui ont écrit sur le forum ou sous un contenu, ou dont un signalement a été
+    # corrigé. Seulement pour eux (`pour`) : l'accès porte la note « Récompense … » (Pilotage › Corriger ma copie).
+    'recompense-correction-2026-11': {
+        'inscrits_avant': None,
+        'depuis': date(2026, 11, 28),
+        'jusqu_au': date(2027, 3, 31),
+        'profs': False,
+        'prioritaire': 2,  # avant la vidéo : c'est pour eux seuls, et une seule fenêtre s'ouvre par 12 h
+        'pour': lambda user: _recompense(user),
+    },
 }
+
+
+def _recompense(user):
+    from apps.copies.models import AccesCorrection
+    return AccesCorrection.objects.filter(user=user, actif=True, note__startswith='Récompense').exists()
 
 # Gestes mesurés par fenêtre (UsageDaily kind « filtre », « nouveautes:<id>:<geste> », bloc `nouveautes` du Pilotage).
 GESTES = ('vue', 'finie', 'cta', 'passee')
@@ -59,8 +75,10 @@ def a_voir(user, maintenant=None):
         and jour <= n['jusqu_au']
         and (n['inscrits_avant'] is None or user.date_joined < n['inscrits_avant'])
         and (n['profs'] or not prof)
+        and (not n.get('pour') or n['pour'](user))  # fenêtre ciblée : seulement les comptes concernés
     ]
-    return sorted(ids, key=lambda nid: not NOUVEAUTES[nid].get('prioritaire'))  # tri stable : sinon l'ordre du registre
+    # Priorité la plus haute d'abord (True = 1, la récompense = 2) ; tri stable : sinon l'ordre du registre.
+    return sorted(ids, key=lambda nid: -int(NOUVEAUTES[nid].get('prioritaire') or 0))
 
 
 @api_view(['POST'])
