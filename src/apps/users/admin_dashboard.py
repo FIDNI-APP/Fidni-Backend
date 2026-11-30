@@ -269,6 +269,7 @@ def overview(request):
         'auth_doors': _auth_doors(first),
         'avis_diagnostics': _avis_diagnostics(first),
         'nouveautes': _nouveautes(first),
+        'corrections_offertes': _corrections_offertes(real_ids),
         'todo': {
             'reports_open': ContentReport.objects.filter(status=ContentReport.STATUS_OPEN).count(),
             'difficulty_gaps': _difficulty_gaps(),
@@ -371,6 +372,30 @@ def _nouveautes(first):
     return out
 
 
+def _corrections_offertes(real_ids):
+    """« Corriger ma copie » donnée à des élèves (AccesCorrection, dont la récompense du 29/11/2026) : corrections
+    offertes, utilisées, élèves qui s'en sont servis, et ceux qui ont vu la fenêtre de la récompense. Depuis toujours."""
+    from apps.copies.models import AccesCorrection
+    from apps.users.models import UserProfile
+    acces = list(AccesCorrection.objects.filter(user_id__in=real_ids, actif=True)
+                 .values('user_id', 'limite', 'utilisees', 'note'))
+    recompense = [a for a in acces if 'récompense' in (a['note'] or '').lower()]
+    return {
+        'eleves': len(acces),
+        'offertes': sum(a['limite'] for a in acces),
+        'utilisees': sum(a['utilisees'] for a in acces),
+        'eleves_utilise': sum(1 for a in acces if a['utilisees']),
+        'recompense': {
+            'eleves': len(recompense),
+            'utilisees': sum(a['utilisees'] for a in recompense),
+            'eleves_utilise': sum(1 for a in recompense if a['utilisees']),
+            'fenetre_vue': UserProfile.objects.filter(
+                user_id__in=[a['user_id'] for a in recompense],
+                nouveautes_vues__has_key='recompense-correction-2026-11').count(),
+        },
+    }
+
+
 def _difficulty_gaps():
     """Écarts entre difficulté affichée et ressenti des élèves (things/difficulty.py), à corriger à la main."""
     try:
@@ -395,7 +420,11 @@ def _difficulty_gaps():
 def _features():
     """(clé, libellé, queryset, champ de date, champ utilisateur) : fonctionnalités dont chaque usage est en base."""
     from apps.classrooms.models import ClassroomMembership
+    from apps.communaute.models import Abonnement
     from apps.concours.models import SimulationSession
+    from apps.copies.models import Copie
+    from apps.defis.models import TentativeDefi
+    from apps.discussions.models import Discussion, Reply
     from apps.interactions.models import RevisionList, RevisionListItem, Save, SolutionView, UpcomingTest, Vote
     from apps.notebooks.models import NotebookAnnotation, NotebookLessonEntry
     from apps.things.models import CatchUpSkip, DifficultyFeedback
@@ -422,6 +451,15 @@ def _features():
         ('note_ds', 'Notes de DS saisies', UpcomingTest.objects.exclude(grade=None), 'updated_at', 'user_id'),
         ('solution_vue', 'Solutions ouvertes (par contenu)', SolutionView.objects.all(), 'viewed_at', 'user_id'),
         ('ressenti', 'Difficulté ressentie donnée', DifficultyFeedback.objects.all(), 'created_at', 'user_id'),
+        # 01/12/2026 : usages en base encore absents (forum, défis, communauté, « Corriger ma copie »).
+        ('forum', 'Messages du forum', Discussion.objects.filter(genre='forum'), 'created_at', 'author_id'),
+        ('commentaire_contenu', 'Commentaires sous un contenu',
+         Discussion.objects.exclude(genre='forum'), 'created_at', 'author_id'),
+        ('reponse_discussion', 'Réponses (forum et commentaires)', Reply.objects.all(), 'created_at', 'author_id'),
+        ('defi', 'Défi du jour : défis tentés', TentativeDefi.objects.all(), 'created_at', 'user_id'),
+        ('abonnement', 'Abonnements à un membre', Abonnement.objects.all(), 'created_at', 'abonne_id'),
+        ('correction_copie', 'Copies envoyées à « Corriger ma copie »',
+         Copie.objects.filter(evaluation__classroom__isnull=True), 'created_at', 'eleve_id'),
     ]
 
 
@@ -437,7 +475,7 @@ TRACKED_ACTIONS = [
     ('vue-sujet-detaillee', 'Vue « Détaillée » d’un sujet choisie'),
     ('plein-ecran', 'Sujet ou exercice en plein écran'),
     ('lecon-interactive', 'Graphique d’une leçon ouvert ou manipulé'),
-    ('astuce-ouverte', 'Astuce dépliée (bêta)'),
+    ('astuce-ouverte', 'Astuce ouverte'),
     ('toutes-solutions', 'Voir toutes les solutions'),
     ('tout-reussi', '« Tout réussi »'),
     ('trouve-apres-solution', '« Tu avais trouvé ? » (sous une solution)'),
