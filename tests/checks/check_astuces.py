@@ -23,7 +23,10 @@ from django.contrib.auth.models import User  # noqa: E402
 from django.core.cache import cache  # noqa: E402
 from rest_framework.test import APIClient  # noqa: E402
 
-from apps.astuces.data import astuces_2sm  # noqa: E402
+import importlib  # noqa: E402
+import pkgutil  # noqa: E402
+
+from apps.astuces import data as paquet  # noqa: E402
 from apps.astuces.models import Astuce  # noqa: E402
 from apps.astuces.views import numero_question  # noqa: E402
 from apps.caracteristics.models import ClassLevel, Subject  # noqa: E402
@@ -65,14 +68,27 @@ check('question introuvable', numero_question(structure, 'zzz') is None)
 # ── Chargement : chaque astuce a un chapitre du niveau, des étapes, un exemple
 call_command('charger_astuces', verbosity=0)
 n = Astuce.objects.filter(publie=True).count()
-check('toutes les astuces chargées', n == len(astuces_2sm.ASTUCES), n)
+# Tous les niveaux depuis le 30/11/2026 ; plusieurs fichiers par niveau (astuces_2sm + astuces_2sm_suite).
+modules = [importlib.import_module(f'{paquet.__name__}.{m.name}') for m in pkgutil.iter_modules(paquet.__path__)]
+par_niveau = {}
+for m in modules:
+    par_niveau[m.NIVEAU] = par_niveau.get(m.NIVEAU, 0) + len(m.ASTUCES)
+check('toutes les astuces chargées', n == sum(par_niveau.values()), (n, par_niveau))
+check('quatre niveaux', set(par_niveau) == {'Tronc commun Sciences', '1ère Bac SM', '2ème Bac SM', '2ème Bac PC/SVT'}, par_niveau)
+check('deux fichiers d’un même niveau : aucun ne dépublie l’autre',
+      Astuce.objects.filter(niveau__name='2ème Bac SM', publie=True).count() == par_niveau['2ème Bac SM'])
 incompletes = [a.slug for a in Astuce.objects.all()
-               if not (a.methode and a.signaux and a.pourquoi and a.exemple_enonce and a.exemple_solution)]
-check('astuces complètes (signaux, pourquoi, méthode, exemple)', not incompletes, incompletes)
-check('chapitres des DS 1 et 2 seulement', set(Astuce.objects.values_list('chapitre__name', flat=True)) == {
-    'Limites et continuité', 'Dérivation et étude des fonctions', 'Suites numériques'})
+               if not (a.methode and a.signaux and a.pourquoi and a.exemple_enonce and a.exemple_solution and a.sur_le_site)]
+check('astuces complètes (signaux, pourquoi, méthode, exemple, questions du site)', not incompletes, incompletes)
+hors_niveau = [a.slug for a in Astuce.objects.select_related('chapitre', 'niveau')
+               if not a.chapitre.class_levels.filter(id=a.niveau_id).exists()]
+check('chaque chapitre appartient au niveau de l’astuce', not hors_niveau, hors_niveau)
+pc = ' '.join(f'{a.titre} {a.resume} {a.pourquoi} {a.methode} {a.exemple_solution}'
+              for a in Astuce.objects.filter(niveau__name='2ème Bac PC/SVT')).lower()
+check('2ème Bac PC/SVT : jamais « bijection » ni arc tangente', 'bijection' not in pc and 'arctan' not in pc)
 call_command('charger_astuces', verbosity=0)
 check('rechargement sans doublon', Astuce.objects.count() == n)
+n2sm = par_niveau['2ème Bac SM']
 
 # ── Lien vers une vraie question du site
 level = ClassLevel.objects.get(name='2ème Bac SM')
@@ -89,10 +105,18 @@ check('visiteur refusé', client().get('/api/astuces/').status_code in (401, 403
 check('élève refusé', client(eleve).get('/api/astuces/').status_code == 403)
 check('staff accepté', client(staff).get('/api/astuces/').status_code == 200)
 r = client(admin).get('/api/astuces/?niveau=2ème Bac SM')
-check('administrateur : liste', r.status_code == 200 and len(r.data['astuces']) == n, r.status_code)
+check('administrateur : liste du niveau', r.status_code == 200 and len(r.data['astuces']) == n2sm, r.status_code)
 f = r.data['filtres']
-check('filtres : chapitres dans l’ordre du programme', [x['nom'] for x in f['chapitres']] == [
-    'Limites et continuité', 'Dérivation et étude des fonctions', 'Suites numériques'], f['chapitres'])
+from apps.caracteristics import programme  # noqa: E402
+ordre = [ch.name for ch in programme.chapitres_du_niveau('2ème Bac SM')]
+noms = [x['nom'] for x in f['chapitres']]
+check('filtres : chapitres dans l’ordre du programme', noms == sorted(noms, key=ordre.index) and len(noms) >= 7, noms)
+check('niveaux : les quatre, avec leur nombre', [(x['nom'], x['nombre']) for x in r.data['niveaux']] == [
+    (nv, par_niveau[nv]) for nv in ('Tronc commun Sciences', '1ère Bac SM', '2ème Bac SM', '2ème Bac PC/SVT')], r.data['niveaux'])
+r_tc = client(admin).get('/api/astuces/?niveau=Tronc commun Sciences')
+check('autre niveau : ses astuces et ses chapitres pour l’éditeur',
+      len(r_tc.data['astuces']) == par_niveau['Tronc commun Sciences'] and r_tc.data['niveau'] == 'Tronc commun Sciences'
+      and 'Ordre dans ℝ' in r_tc.data['chapitres_niveau'], (len(r_tc.data['astuces']), r_tc.data.get('niveau')))
 check('filtres : techniques et types', f['techniques'] and f['types'])
 a = next(x for x in r.data['astuces'] if x['slug'] == 'absurde-divergence')
 check('lien vers la question 3 (contenu existant)', any(
@@ -135,6 +159,11 @@ r = client(admin).post('/api/astuces/', {'chapitre': 'Suites numériques', 'titr
 check('admin : nouvelle astuce', r.status_code == 201 and r.data['slug'].startswith('comparer-u-n') is False
       and r.data['source'] == 'admin', getattr(r, 'data', None))
 nouvelle = r.data['slug']
+r = client(admin).post('/api/astuces/', {'niveau': 'Tronc commun Sciences', 'chapitre': 'Polynômes', 'titre': 'Astuce TC',
+                                         'type_question': 'Factoriser', 'technique': 'Racine'}, format='json')
+check('admin : nouvelle astuce dans le niveau de la page', r.status_code == 201 and r.data['niveau'] == 'Tronc commun Sciences',
+      getattr(r, 'data', None))
+client(admin).delete(f"/api/astuces/{r.data['slug']}/")
 check('élève : création refusée', client(eleve).post('/api/astuces/', {'titre': 'x'}, format='json').status_code == 403)
 check('masquer une astuce du fichier', client(admin).delete('/api/astuces/somme-telescopique/').status_code == 204
       and not Astuce.objects.get(slug='somme-telescopique').publie)

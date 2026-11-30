@@ -27,19 +27,24 @@ class Command(BaseCommand):
 
     def handle(self, *args, **opts):
         modules = [importlib.import_module(f'{paquet.__name__}.{m.name}') for m in pkgutil.iter_modules(paquet.__path__)]
+        # Plusieurs fichiers par niveau (30/11/2026 : un fichier par groupe de chapitres) : les astuces d'un niveau sont
+        # chargées ensemble, sinon le deuxième fichier dépublierait celles du premier.
+        par_niveau = {}
+        for module in sorted(modules, key=lambda m: m.__name__):
+            par_niveau.setdefault(module.NIVEAU, []).extend(module.ASTUCES)
         with transaction.atomic():
-            for module in modules:
-                self._charger(module)
+            for nom, astuces in par_niveau.items():
+                self._charger(nom, astuces)
             if opts['a_blanc']:
                 transaction.set_rollback(True)
                 self.stdout.write('À blanc : rien n’est écrit.')
 
-    def _charger(self, module):
-        niveau = ClassLevel.objects.filter(name=module.NIVEAU).order_by('id').first()
+    def _charger(self, nom_niveau, astuces):
+        niveau = ClassLevel.objects.filter(name=nom_niveau).order_by('id').first()
         if niveau is None:
-            raise CommandError(f'Niveau introuvable : {module.NIVEAU}')
+            raise CommandError(f'Niveau introuvable : {nom_niveau}')
         vus, crees, gardees = set(), 0, 0
-        for ordre, a in enumerate(module.ASTUCES, 1):
+        for ordre, a in enumerate(astuces, 1):
             chapitre = Chapter.objects.filter(name=a['chapitre'], class_levels=niveau).order_by('id').first()
             if chapitre is None:
                 raise CommandError(f"Chapitre introuvable en {niveau.name} : {a['chapitre']} ({a['slug']})")
