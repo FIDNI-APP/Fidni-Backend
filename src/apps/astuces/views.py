@@ -32,6 +32,7 @@ from config.permissions import is_admin
 from .models import Astuce, ReglageAstuces
 
 URL_TYPE = {'exercise': '/exercises', 'exam': '/exams', 'lesson': '/lessons'}
+NIVEAUX = ('Tronc commun Sciences', '1ère Bac SM', '2ème Bac SM', '2ème Bac PC/SVT')
 TEXTES = ('titre', 'resume', 'type_question', 'technique', 'pourquoi', 'exemple_enonce', 'exemple_solution', 'piege')
 LONGUEURS = {'titre': 200, 'resume': 300, 'type_question': 120, 'technique': 80}
 TEXTE_MAX = 8000
@@ -233,9 +234,14 @@ def liste(request):
     qs = Astuce.objects.select_related('niveau', 'chapitre', 'modifiee_par')
     if not equipe:
         qs = qs.filter(publie=True)
+    # Nombre d'astuces par niveau (sélecteur de niveau de la page, 30/11/2026 : tous les niveaux).
+    par_niveau = Counter(qs.values_list('niveau__name', flat=True))
     niveau = request.query_params.get('niveau')
+    nom_niveau = ''
     if niveau:
         qs = qs.filter(niveau_id=int(niveau)) if niveau.isdigit() else qs.filter(niveau__name=niveau)
+        nom_niveau = (ClassLevel.objects.filter(id=int(niveau)).values_list('name', flat=True).first() or ''
+                      if niveau.isdigit() else niveau)
     astuces = list(qs)
     par_cle, par_id = _contenus(astuces)
     rangs_par_niveau = {}
@@ -249,6 +255,9 @@ def liste(request):
         'astuces': cartes,
         'ouvert': ReglageAstuces.courant().ouvert_a_tous,
         'peut_modifier': equipe,
+        'niveau': nom_niveau,
+        # Niveaux du programme, dans l'ordre, avec leur nombre d'astuces (0 = pas encore d'astuces).
+        'niveaux': [{'nom': n, 'nombre': par_niveau.get(n, 0)} for n in NIVEAUX],
         'filtres': {
             'niveaux': sorted({c['niveau'] for c in cartes}),
             'chapitres': [{'nom': nom, 'nombre': n} for (_, nom), n in sorted(chapitres.items())],
@@ -258,7 +267,7 @@ def liste(request):
     }
     if equipe:
         # Chapitres proposés dans l'éditeur (ordre du programme).
-        reponse['chapitres_niveau'] = [c.name for c in programme.chapitres_du_niveau('2ème Bac SM')]
+        reponse['chapitres_niveau'] = [c.name for c in programme.chapitres_du_niveau(nom_niveau or '2ème Bac SM')]
     return Response(reponse)
 
 
