@@ -6,6 +6,8 @@ from rest_framework import serializers
 from .models import Document
 
 ENTETE_TEXTES = ('type', 'etablissement', 'professeur', 'classe', 'annee', 'duree', 'consignes')
+ENTETE_MODELES = ('fidni', 'tableau', 'sobre')
+ENTETE_BORDS = ('aucun', 'cadre', 'double', 'marge')
 # Un document fait au plus ~2 Mo de HTML (les images sont des liens, jamais du base64).
 MAX_HTML = 2_000_000
 _TAGS = re.compile(r'<[^>]+>')
@@ -51,6 +53,11 @@ class DocumentSerializer(serializers.ModelSerializer):
         for key in ('actif', 'nom_prenom'):
             if key in value:
                 out[key] = bool(value[key])
+        # Mise en page (03/12/2026) : modèle d'en-tête et bordure des pages, valeurs connues seulement.
+        if value.get('modele') in ENTETE_MODELES:
+            out['modele'] = value['modele']
+        if value.get('bord') in ENTETE_BORDS:
+            out['bord'] = value['bord']
         return out
 
     def validate_html(self, value):
