@@ -101,6 +101,16 @@ check('dupliquer (avec l’en-tête)', r.status_code == 201 and r.data['title'] 
       and r.data['entete'].get('classe') == '2 Bac SM', r.data)
 r = client(bob).post(f'/api/documents/{doc_id}/dupliquer/')
 check('dupliquer le document d’un autre : refusé', r.status_code == 404, r.status_code)
+r = client(alice).post(f'/api/documents/{doc_id}/dupliquer/', {'title': ' DS n° 2 '}, format='json')
+check('dupliquer sous un nom choisi', r.status_code == 201 and r.data['title'] == 'DS n° 2', r.data)
+
+# Mise en page (03/12/2026) : modèle d'en-tête et bordure, valeurs connues seulement.
+r = client(alice).patch(f'/api/documents/{doc_id}/', {'entete': {'actif': True, 'classe': '2 Bac SM', 'modele': 'tableau', 'bord': 'double'}}, format='json')
+e = r.data.get('entete', {}) if r.status_code == 200 else {}
+check('en-tête : modèle et bordure gardés', e.get('modele') == 'tableau' and e.get('bord') == 'double', r.data)
+r = client(alice).patch(f'/api/documents/{doc_id}/', {'entete': {'actif': True, 'modele': 'fluo', 'bord': '<b>'}}, format='json')
+e = r.data.get('entete', {}) if r.status_code == 200 else {}
+check('en-tête : modèle ou bordure inconnus retirés', r.status_code == 200 and 'modele' not in e and 'bord' not in e, r.data)
 
 # ── Word (.docx) : export puis réimport (pandoc)
 import io  # noqa: E402

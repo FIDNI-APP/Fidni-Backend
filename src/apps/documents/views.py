@@ -45,7 +45,9 @@ class DocumentViewSet(viewsets.ModelViewSet):
         doc = self.get_object()
         if Document.objects.filter(user=request.user).count() >= MAX_DOCUMENTS:
             return Response({'detail': f'{MAX_DOCUMENTS} documents au plus.'}, status=status.HTTP_400_BAD_REQUEST)
-        copy = Document.objects.create(user=request.user, title=f'{doc.title} (copie)'[:200], html=doc.html,
+        # Nom choisi par le prof dans la fenêtre « Faire une copie » (03/12/2026), sinon « … (copie) ».
+        titre = str(request.data.get('title') or '').strip()
+        copy = Document.objects.create(user=request.user, title=(titre or f'{doc.title} (copie)')[:200], html=doc.html,
                                        orientation=doc.orientation, marges=doc.marges, entete=doc.entete)
         return Response(DocumentSerializer(copy).data, status=status.HTTP_201_CREATED)
 
