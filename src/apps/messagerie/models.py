@@ -152,3 +152,22 @@ class PresenceAppel(models.Model):
 
     def __str__(self):
         return f'{self.user_id} dans l’appel {self.appel_id}'
+
+
+class DefiAmis(models.Model):
+    """Défi entre amis (04/12/2026, Natsu : « sans messagerie réelle ») : un élève lance le défi du jour ou le quiz d'un
+    chapitre à des abonnés mutuels ; ils sont prévenus par une notification, et chacun voit où en sont les autres
+    (Membres › Défis). Le détail d'un autre (essais, score) n'est visible qu'une fois qu'on a soi-même fini."""
+    lanceur = models.ForeignKey(User, on_delete=models.CASCADE, related_name='defis_amis_lances')
+    participants = models.ManyToManyField(User, related_name='defis_amis_recus')
+    # Mêmes données qu'un message « defi » (partages.defi) : {genre: 'jour' | 'quiz', url, ...}.
+    donnees = models.JSONField(default=dict)
+    # Ceux dont la fin a déjà été annoncée aux autres (une seule notification « a relevé le défi » par personne).
+    finis = models.JSONField(default=list, blank=True)
+    created_at = models.DateTimeField(default=timezone.now)
+
+    class Meta:
+        indexes = [models.Index(fields=['-created_at'], name='defi_amis_date')]
+
+    def __str__(self):
+        return f'Défi {self.pk} de {self.lanceur_id}'

@@ -114,6 +114,10 @@ def _creer(request):
             if contenu is not None:
                 services.ecrire(conv, request.user, '', type=Message.INVITATION,
                                 donnees={'contenu': _contenu(contenu, request)})
+                # Sans messagerie (04/12/2026) : l'invitation arrive par la cloche (amis.py).
+                from .amis import inviter_salle
+                inviter_salle(conv, request.user, [u for u in membres if u.id != request.user.id],
+                              _contenu(contenu, request))
     except Refus as e:
         return _refus(e)
     except (TypeError, ValueError):

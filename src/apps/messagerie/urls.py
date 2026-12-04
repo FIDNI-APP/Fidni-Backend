@@ -1,8 +1,11 @@
 from django.urls import path
 
-from . import views
+from . import amis, views
 
 urlpatterns = [
+    # Entre amis, sans messagerie (04/12/2026) : envoyer, défier (amis.py).
+    path('amis/envoyer/', amis.envoyer_vue, name='amis-envoyer'),
+    path('amis/defis/', amis.defis_vue, name='amis-defis'),
     path('messagerie/conversations/', views.conversations, name='messagerie-conversations'),
     path('messagerie/conversations/<int:pk>/', views.conversation, name='messagerie-conversation'),
     path('messagerie/conversations/<int:pk>/messages/', views.messages, name='messagerie-messages'),
