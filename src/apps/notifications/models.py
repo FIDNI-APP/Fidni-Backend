@@ -17,6 +17,9 @@ class Notification(models.Model):
       suit), « mention » (il est cité avec @pseudo).
     - Communauté (09/11/2026, apps/communaute/services.py) : « abonne » (nouvel abonné), « demande » (demande
       d'abonnement à valider), « accepte » (sa demande a été acceptée), « badge » (palier de badge gagné).
+    - Entre amis (04/12/2026, apps/messagerie/amis.py) : « envoi » (un ami lui envoie un contenu ou une question),
+      « defi_ami » (un ami le défie), « releve » (un ami a fini un défi commun), « salle » (invitation à faire un
+      sujet ensemble, « Avec des amis »).
     Tant qu'il ne l'a pas lue, les nouveaux commentaires du même contenu s'ajoutent à la même notification
     (`count`) au lieu d'en créer une par commentaire.
     """
@@ -33,13 +36,19 @@ class Notification(models.Model):
     KIND_DEMANDE = 'demande'
     KIND_ACCEPTE = 'accepte'
     KIND_BADGE = 'badge'
+    KIND_ENVOI = 'envoi'
+    KIND_DEFI_AMI = 'defi_ami'
+    KIND_RELEVE = 'releve'
+    KIND_SALLE = 'salle'
     KIND_CHOICES = [(KIND_COMMENT, 'Nouveau commentaire'), (KIND_REPLY, 'Réponse à son commentaire'),
                     (KIND_REPORT, 'Signalement traité'), (KIND_QUIZ, 'Nouveau quiz de chapitre'),
                     (KIND_COPIE, 'Copie corrigée'), (KIND_MESSAGE, 'Message de l’équipe'),
                     (KIND_DISCUSSION, 'Nouvelle discussion'), (KIND_REPONSE, 'Réponse dans une discussion suivie'),
                     (KIND_MENTION, 'Mention dans une discussion'), (KIND_ABONNE, 'Nouvel abonné'),
                     (KIND_DEMANDE, 'Demande d’abonnement'), (KIND_ACCEPTE, 'Demande d’abonnement acceptée'),
-                    (KIND_BADGE, 'Badge gagné')]
+                    (KIND_BADGE, 'Badge gagné'), (KIND_ENVOI, 'Envoyé par un ami'),
+                    (KIND_DEFI_AMI, 'Défi d’un ami'), (KIND_RELEVE, 'Défi relevé par un ami'),
+                    (KIND_SALLE, 'Invitation à faire un sujet ensemble')]
 
     recipient = models.ForeignKey(User, on_delete=models.CASCADE, related_name='notifications')
     kind = models.CharField(max_length=10, choices=KIND_CHOICES)
