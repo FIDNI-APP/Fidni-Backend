@@ -35,8 +35,24 @@ def _squash(value):
     return re.sub(r'\s+', ' ', str(value or '')).strip()
 
 
+def majuscules_initiales(name):
+    """Initiale de chaque partie du nom en majuscule, le reste tel qu'écrit (Natsu, 04/12/2026) :
+    « el amrani » → « El Amrani », « ait-ben ali » → « Ait-Ben Ali ». Une partie commence au début, après une
+    espace ou un trait d'union, et après une apostrophe seulement derrière une lettre seule (O'Neil, pas Ma'Mun).
+    L'arabe n'a pas de majuscules : inchangé."""
+    s = list(name or '')
+    for i, c in enumerate(s):
+        if not c.isalpha():
+            continue
+        avant = s[i - 1] if i else ' '
+        debut = avant in ' -' or (avant in "'’" and i >= 2 and s[i - 2].isalpha() and (i == 2 or s[i - 3] in ' -'))
+        if debut:
+            s[i] = c.upper()
+    return ''.join(s)
+
+
 def clean_person_name(value, label):
-    name = _squash(value)
+    name = majuscules_initiales(_squash(value))
     if not name:
         return None, f'{label} obligatoire.'
     if len(name) > 60:

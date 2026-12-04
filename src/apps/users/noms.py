@@ -9,8 +9,9 @@ from django.db.models import Q
 
 
 def nom_complet(user):
-    """« Prénom Nom », vide si le compte n'a pas encore rempli son identité."""
-    return f'{(user.first_name or "").strip()} {(user.last_name or "").strip()}'.strip()
+    """« Prénom Nom », initiales en majuscules, vide si le compte n'a pas encore rempli son identité."""
+    from .identity import majuscules_initiales
+    return majuscules_initiales(f'{(user.first_name or "").strip()} {(user.last_name or "").strip()}'.strip())
 
 
 def voit_les_noms(viewer):

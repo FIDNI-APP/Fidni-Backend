@@ -134,6 +134,27 @@ check('accents, tirets et apostrophes acceptés', r.status_code == 200, r.data)
 r = c.patch('/api/auth/user/update/', {'first_name': 'سامي'}, format='json')
 check('prénom en arabe accepté', r.status_code == 200, r.data)
 
+# Initiales en majuscules (Natsu, 04/12/2026) : à l'enregistrement, et à l'affichage pour les anciens comptes.
+from apps.users.identity import majuscules_initiales  # noqa: E402
+from apps.users.noms import nom_complet  # noqa: E402
+cas = {'el amrani': 'El Amrani', 'ait-ben ali': 'Ait-Ben Ali', "o'neil": "O'Neil", "ma'moun": "Ma'moun",
+       'aïcha': 'Aïcha', 'éric': 'Éric', 'HADDAR': 'HADDAR', 'mcDonald': 'McDonald', 'سامي': 'سامي', '': ''}
+for avant, apres in cas.items():
+    check(f'initiales : « {avant} » → « {apres} »', majuscules_initiales(avant) == apres, majuscules_initiales(avant))
+r = c.patch('/api/auth/user/update/', {'first_name': 'sami', 'last_name': 'el idrissi'}, format='json')
+u.refresh_from_db()
+check('nom saisi en minuscules enregistré avec ses initiales', r.status_code == 200
+      and (u.first_name, u.last_name) == ('Sami', 'El Idrissi'), (u.first_name, u.last_name))
+User.objects.filter(pk=u.pk).update(first_name='sami', last_name='el idrissi')  # ancien compte, d'avant la règle
+u.refresh_from_db()
+check('ancien compte affiché avec ses initiales', nom_complet(u) == 'Sami El Idrissi', nom_complet(u))
+import importlib  # noqa: E402
+from django.apps import apps as registre  # noqa: E402
+importlib.import_module('apps.users.migrations.0020_noms_majuscules').majuscules(registre, None)
+u.refresh_from_db()
+check('migration 0020 : anciens comptes corrigés', (u.first_name, u.last_name) == ('Sami', 'El Idrissi'),
+      (u.first_name, u.last_name))
+
 # Page « Modifier mon profil » : présentation publique et objectifs de notes privés.
 from apps.caracteristics.models import Subject  # noqa: E402
 maths = Subject.objects.create(name='Mathématiques (test)')
