@@ -179,6 +179,11 @@ class MessagerieConsumer(AsyncJsonWebsocketConsumer):
                 await self.channel_layer.group_send(groupe(uid), {'type': 'evenement', 'donnees': {
                     'type': 'salle.question', 'conversation': conv, 'user': self.user.id, 'question': question}})
         elif t == 'appel.rejoindre' and conv:
+            from .regles import ecriture_libre
+            if not ecriture_libre():   # appels abandonnés le 04/12/2026
+                await self.send_json({'type': 'appel.erreur', 'conversation': conv, 'detail': 'Les appels sont fermés.',
+                                      'code': 'appels-fermes'})
+                return
             await self._rejoindre(conv, bool(contenu.get('video')), str(contenu.get('appareil') or ''))
         elif t == 'appel.signal':
             await self._signal(contenu)

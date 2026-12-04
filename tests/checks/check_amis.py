@@ -31,7 +31,7 @@ from apps.communaute.models import Abonnement  # noqa: E402
 from apps.defis.models import Defi, TentativeDefi  # noqa: E402
 from apps.defis.views import aujourdhui  # noqa: E402
 from apps.messagerie import amis as A  # noqa: E402
-from apps.messagerie.models import DefiAmis  # noqa: E402
+from apps.messagerie.models import DefiAmis, Message  # noqa: E402
 from apps.notifications.models import Notification  # noqa: E402
 from apps.skilliq.models import SkillAssessment  # noqa: E402
 from apps.things.models import Content  # noqa: E402
@@ -61,6 +61,11 @@ def lier(a, b):
         Abonnement.objects.update_or_create(abonne=x, suivi=y, defaults={'statut': Abonnement.ACCEPTE})
 
 
+def fil(a, b):
+    """Les messages de la conversation directe entre a et b."""
+    return list(Message.objects.filter(conversation__cle_directe=f'{min(a.id, b.id)}:{max(a.id, b.id)}').order_by('id'))
+
+
 def notifs(u, kind):
     return list(Notification.objects.filter(recipient=u, kind=kind).order_by('id'))
 
@@ -78,39 +83,58 @@ exo = Content.objects.create(type='exercise', title='Suites adjacentes', author=
         {'id': 's1', 'content': {'html': '<p>Calculer $v_0$.</p>'}}]},
 ]})
 
-print('--- Envoyer à un ami')
+print('--- Envoyer à un ami : une carte dans le fil de chaque ami')
 r = client(ali).post('/api/amis/envoyer/', {'a': ['badr', 'emma'], 'genre': 'question', 'id': exo.id,
                                             'ancre': 'question-b2-s1'}, format='json')
-check('Question envoyée à deux amis', r.status_code == 201 and r.json()['envoyes'] == 2, r.content[:200])
-n = notifs(badr, 'envoi')
-check('Badr est prévenu, avec le lien vers la question et son numéro',
-      len(n) == 1 and n[0].link == f'/exercises/{exo.id}#question-b2-s1' and n[0].excerpt == 'Question 2. a)'
-      and n[0].actor_id == ali.id and n[0].title == 'Suites adjacentes', n and (n[0].link, n[0].excerpt))
+check('Question envoyée à deux amis', r.status_code == 201 and r.json()['envoyes'] == 2
+      and len(r.json()['conversations']) == 2, r.content[:200])
+f = fil(ali, badr)
+check('Dans le fil Ali–Badr : la carte de la question, avec son numéro et son lien',
+      len(f) == 1 and f[0].type == 'partage' and f[0].auteur_id == ali.id and f[0].donnees.get('numero') == 'Question 2. a)'
+      and f[0].donnees['contenu']['url'] == f'/exercises/{exo.id}#question-b2-s1' and f[0].texte == '',
+      f and f[0].donnees)
+check('Plus de notification « envoi » dans la cloche (le fil la remplace)', not notifs(badr, 'envoi'))
+r = client(badr).get(f"/api/messagerie/conversations/{r.json()['conversations'][0]}/messages/")
+check('Badr retrouve la carte dans le fil', r.status_code == 200 and r.json()['results'][0]['type'] == 'partage', r.content[:200])
+check('Badr a un échange non lu', client(badr).get('/api/messagerie/non-lus/').json().get('count') == 1)
 r = client(ali).post('/api/amis/envoyer/', {'a': ['badr'], 'genre': 'contenu', 'id': exo.id}, format='json')
-check('Contenu entier envoyé', r.status_code == 201 and notifs(badr, 'envoi')[-1].link == f'/exercises/{exo.id}')
+check('Contenu entier envoyé', r.status_code == 201 and fil(ali, badr)[-1].donnees['contenu']['url'] == f'/exercises/{exo.id}')
 r = client(ali).post('/api/amis/envoyer/', {'a': ['chama'], 'genre': 'contenu', 'id': exo.id}, format='json')
-check('Pas abonnés mutuels : refusé', r.status_code == 403 and not notifs(chama, 'envoi'), r.content[:200])
+check('Pas abonnés mutuels : refusé', r.status_code == 403 and not fil(ali, chama), r.content[:200])
 r = client(ali).post('/api/amis/envoyer/', {'a': ['badr', 'chama'], 'genre': 'contenu', 'id': exo.id}, format='json')
-check('Un non-mutuel dans la liste : rien n’est envoyé', r.status_code == 403 and len(notifs(badr, 'envoi')) == 2)
+check('Un non-mutuel dans la liste : rien n’est envoyé', r.status_code == 403 and len(fil(ali, badr)) == 2)
 check('Question inconnue refusée', client(ali).post('/api/amis/envoyer/', {'a': ['badr'], 'genre': 'question',
       'id': exo.id, 'ancre': 'question-zz'}, format='json').status_code == 404)
 check('Personne choisie : refusé', client(ali).post('/api/amis/envoyer/', {'a': [], 'genre': 'contenu', 'id': exo.id},
                                                    format='json').status_code == 400)
 check('Visiteur refusé', client().post('/api/amis/envoyer/', {'a': ['badr'], 'genre': 'contenu', 'id': exo.id},
                                        format='json').status_code in (401, 403))
-Notification.objects.bulk_create([Notification(recipient=badr, kind='envoi', target='x', title='x', link='/', actor=emma)
-                                  for _ in range(A.ENVOIS_PAR_JOUR)])
+conv_ea = fil(ali, emma)[0].conversation
+Message.objects.bulk_create([Message(conversation=conv_ea, auteur=emma, type='partage', donnees={})
+                             for _ in range(A.ENVOIS_PAR_JOUR)])
 check('Plus de 40 envois en 24 h : refusé', client(emma).post('/api/amis/envoyer/', {'a': ['ali'], 'genre': 'contenu',
       'id': exo.id}, format='json').status_code == 429)
+Message.objects.filter(conversation=conv_ea, auteur=emma).delete()
 
+print('--- On ne peut pas écrire : seulement envoyer')
+base = f'/api/messagerie/conversations/{fil(ali, badr)[0].conversation_id}'
+r = client(ali).post(f'{base}/messages/', {'texte': 'salut'}, format='json')
+check('Texte libre refusé', r.status_code == 403 and r.json().get('code') == 'ecriture-fermee', r.content[:200])
+check('Photo refusée', client(ali).post(f'{base}/fichier/', {'genre': 'image'}).status_code == 403)
+check('Résultat refusé', client(ali).post(f'{base}/resultat/', {'genre': 'defi', 'id': 'x'}, format='json').status_code == 403)
+check('Minuteur refusé', client(ali).post(f'{base}/minuteur/', {'action': 'lancer'}, format='json').status_code == 403)
+r = client(ali).post(f'{base}/partager/', {'genre': 'contenu', 'id': exo.id, 'texte': 'un texte glissé'}, format='json')
+check('Envoi depuis le fil : la carte passe, le texte est ignoré', r.status_code == 201 and r.json()['texte'] == '', r.content[:200])
 print('--- Défier des amis')
 Defi.objects.create(cle='d-amis', date=aujourdhui(), titre='Le nombre mystère', theme='algebre', difficulte='easy',
                     enonce='x', consigne='Un entier.', reponse='12', solution='s', valide=True)
 r = client(ali).post('/api/amis/defis/', {'a': ['badr', 'emma'], 'genre': 'jour'}, format='json')
 check('Défi du jour lancé', r.status_code == 201 and r.json()['titre'] == 'Défi du jour : Le nombre mystère', r.content[:300])
 did = r.json()['id']
-n = notifs(badr, 'defi_ami')
-check('Badr est prévenu, lien vers Membres › Défis', len(n) == 1 and n[0].link == f'/membres?onglet=defis#defi-{did}', n)
+m = fil(ali, badr)[-1]
+check('Le défi est dans le fil d’Ali et de Badr', m.type == Message.DEFI and m.donnees.get('defi_amis') == did, m.donnees)
+check('Et dans celui d’Ali et d’Emma', fil(ali, emma)[-1].donnees.get('defi_amis') == did)
+check('Plus de notification « defi_ami »', not notifs(badr, 'defi_ami'))
 check('Chama ne peut pas être défiée', client(ali).post('/api/amis/defis/', {'a': ['chama'], 'genre': 'jour'},
                                                         format='json').status_code == 403)
 liste = client(badr).get('/api/amis/defis/').json()
@@ -149,7 +173,16 @@ d = next(x for x in client(emma).get('/api/amis/defis/').json()['results'] if x[
 le = next(x for x in d['resultats'] if x['user'] == emma.id)
 check('Quiz passé par Emma : score dans le défi', le['etat'] == 'fini' and le['score'] == 8, le)
 check('Ali prévenu qu’Emma a relevé le quiz', any(n.target == f'defi-ami:{qid}' for n in notifs(ali, 'releve')))
-DefiAmis.objects.filter(lanceur=ali).update()
+from apps.messagerie import services as S  # noqa: E402
+lier(badr, emma)
+conv_be = S.directe(badr, emma).id
+r = client(badr).post(f'/api/messagerie/conversations/{conv_be}/defi/', {'genre': 'jour'}, format='json')
+dfil = DefiAmis.objects.filter(lanceur=badr).order_by('-id').first()
+check('Depuis le fil : un défi entre amis est lancé', r.status_code == 201 and dfil is not None
+      and list(dfil.participants.values_list('username', flat=True)) == ['emma']
+      and r.json().get('donnees', {}).get('defi_amis') == dfil.id, r.content[:300])
+check('Il apparaît dans Membres › Défis d’Emma',
+      any(x['id'] == dfil.id for x in client(emma).get('/api/amis/defis/').json()['results']))
 for _ in range(A.DEFIS_PAR_JOUR):
     DefiAmis.objects.create(lanceur=emma, donnees={'genre': 'jour'})
 check('Plus de 10 défis en 24 h : refusé', client(emma).post('/api/amis/defis/', {'a': ['ali'], 'genre': 'jour'},

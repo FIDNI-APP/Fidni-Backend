@@ -165,6 +165,8 @@ def _trop(request):
 
 
 def _ecrire(request, conv):
+    if not regles.ecriture_libre():
+        return _ferme()
     if (r := _trop(request)):
         return r
     try:
@@ -257,10 +259,18 @@ def inviter(request, pk):
 
 # ── Échanges du 04/12/2026 : photos, notes vocales, partages, défis, résultats, réactions, minuteur ────────────────
 
+def _ferme():
+    """Écriture libre fermée (regles.ecriture_libre) : la réponse des routes de texte, fichier, résultat, minuteur."""
+    return Response({'detail': regles.FERME, 'code': 'ecriture-fermee'}, status=403)
+
+
 def _publier(request, conv, type_, donnees, texte=''):
-    """Un message construit ici (jamais à partir d'une carte venue du navigateur)."""
+    """Un message construit ici (jamais à partir d'une carte venue du navigateur). Sans écriture libre, aucun texte
+    n'accompagne la carte."""
     if (r := _trop(request)):
         return r
+    if not regles.ecriture_libre():
+        texte = ''
     try:
         m = services.ecrire(conv, request.user, texte, type=type_, donnees=donnees)
     except Refus as e:
@@ -273,6 +283,8 @@ def _publier(request, conv, type_, donnees, texte=''):
 @parser_classes([MultiPartParser, FormParser])
 def fichier(request, pk):
     """Photo (genre=image) ou note vocale (genre=vocal, duree en secondes), avec un texte facultatif."""
+    if not regles.ecriture_libre():
+        return _ferme()
     conv, err = _conversation(request, pk)
     if err:
         return err
@@ -341,6 +353,19 @@ def lancer_defi(request, pk):
     conv, err = _conversation(request, pk)
     if err:
         return err
+    if conv.type == Conversation.DIRECTE:
+        # Entre deux amis : un vrai défi entre amis (Membres › Défis, « a relevé le défi »), écrit dans ce fil.
+        from .amis import lancer_defi as lancer
+        autre = conv.participants.exclude(user=request.user).select_related('user').first()
+        if (r := _trop(request)):
+            return r
+        try:
+            defi = lancer(request.user, [autre.user.username] if autre else [], request.data.get('genre'),
+                          request.data.get('chapitre'), request.data.get('niveau'), request.data.get('type') or 'cours')
+        except Refus as e:
+            return _refus(e)
+        m = Message.objects.filter(conversation=conv, type=Message.DEFI, donnees__defi_amis=defi.id).first()
+        return Response({**message_dict(m), 'client_id': request.data.get('client_id')}, status=201)
     try:
         donnees = partages.defi(request.data.get('genre'), request.data.get('chapitre'), request.data.get('niveau'),
                                 request.data.get('type') or 'cours')
@@ -368,6 +393,8 @@ def mes_resultats(request):
 @permission_classes([IsAuthenticated])
 def partager_resultat(request, pk):
     """{genre: defi | serie | quiz, id} : seulement un résultat de l'élève, choisi par lui."""
+    if not regles.ecriture_libre():
+        return _ferme()
     conv, err = _conversation(request, pk)
     if err:
         return err
@@ -395,6 +422,8 @@ def reaction(request, pk):
 @permission_classes([IsAuthenticated])
 def minuteur(request, pk):
     """{action: lancer, travail?, pause?} ou {action: arreter}"""
+    if not regles.ecriture_libre():
+        return _ferme()
     conv, err = _conversation(request, pk)
     if err:
         return err
