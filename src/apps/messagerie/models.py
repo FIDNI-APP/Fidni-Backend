@@ -10,6 +10,12 @@ acceptés), jamais quelqu'un qui a bloqué ou qu'on a bloqué (regles.py). Beauc
 - Message : texte (2000 caractères au plus), invitation à travailler, compte rendu d'appel, ou message du site.
   Supprimé par son auteur : le texte disparaît, la ligne reste (« message supprimé »). Gardé 12 mois (purger_messages).
 - SignalementMessage : un message signalé à l'équipe (Pilotage).
+- Reaction : « Bravo » ou « Merci » sur un message (04/12/2026).
+
+Refonte du 04/12/2026 (panneau à droite sur toutes les pages) : on échange aussi des photos (brouillon), des notes
+vocales, des contenus du site (leçon, exercice, devoir, question précise, théorème, astuce), des défis entre amis et
+des résultats choisis par l'élève ; une conversation peut lancer un minuteur de révision commun (25 min / 5 min).
+Les fichiers sont privés (COPIES_ROOT/messagerie, refusé par nginx) et servis aux membres par liens signés.
 - Appel / PresenceAppel : appel en cours dans une conversation et qui y est connecté (un appareil = une présence,
   identifiée par son canal WebSocket). Rien de l'audio ni de la vidéo ne passe par le serveur ni n'est enregistré.
 """
@@ -34,6 +40,8 @@ class Conversation(models.Model):
     cle_directe = models.CharField(max_length=40, null=True, blank=True, unique=True)
     created_at = models.DateTimeField(default=timezone.now)
     dernier_message_at = models.DateTimeField(default=timezone.now, db_index=True)
+    # Séance de révision commune : {debut, travail, pause, par} (minutes) ; {} quand il n'y en a pas.
+    minuteur = models.JSONField(default=dict, blank=True)
 
     def __str__(self):
         return f'Conversation {self.pk} ({self.type})'
@@ -58,13 +66,20 @@ class Participant(models.Model):
 
 class Message(models.Model):
     TEXTE, INVITATION, APPEL, SYSTEME = 'texte', 'invitation', 'appel', 'systeme'
-    TYPES = [(TEXTE, 'Texte'), (INVITATION, 'Invitation à travailler'), (APPEL, 'Appel'), (SYSTEME, 'Message du site')]
+    PARTAGE, IMAGE, VOCAL, DEFI, RESULTAT = 'partage', 'image', 'vocal', 'defi', 'resultat'
+    TYPES = [(TEXTE, 'Texte'), (INVITATION, 'Invitation à travailler'), (APPEL, 'Appel'), (SYSTEME, 'Message du site'),
+             (PARTAGE, 'Contenu partagé'), (IMAGE, 'Photo'), (VOCAL, 'Note vocale'), (DEFI, 'Défi'),
+             (RESULTAT, 'Résultat partagé')]
+    # Ceux que leur auteur peut supprimer (pas les comptes rendus d'appel ni les messages du site).
+    DE_L_AUTEUR = (TEXTE, INVITATION, PARTAGE, IMAGE, VOCAL, DEFI, RESULTAT)
 
     conversation = models.ForeignKey(Conversation, on_delete=models.CASCADE, related_name='messages')
     auteur = models.ForeignKey(User, null=True, blank=True, on_delete=models.CASCADE, related_name='messages_envoyes')
     type = models.CharField(max_length=10, choices=TYPES, default=TEXTE)
     texte = models.TextField(blank=True, default='')
-    # Invitation : {contenu: {...}} ; appel : {video, duree} ; système : {code, ...}.
+    # Invitation : {contenu: {...}} ; appel : {video, duree} ; système : {code, ...} ; partage : {genre, ...} (carte
+    # construite par le serveur) ; image / vocal : {fichier (jamais envoyé au navigateur), largeur, hauteur, duree} ;
+    # défi : {genre: 'jour' | 'quiz', ...} ; résultat : {genre, ...} lu dans les vraies données de l'élève.
     donnees = models.JSONField(default=dict, blank=True)
     created_at = models.DateTimeField(default=timezone.now)
     supprime_le = models.DateTimeField(null=True, blank=True)
@@ -91,6 +106,22 @@ class SignalementMessage(models.Model):
 
     def __str__(self):
         return f'Signalement du message {self.message_id}'
+
+
+class Reaction(models.Model):
+    BRAVO, MERCI = 'bravo', 'merci'
+    GENRES = [(BRAVO, 'Bravo'), (MERCI, 'Merci')]
+
+    message = models.ForeignKey(Message, on_delete=models.CASCADE, related_name='reactions')
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='+')
+    genre = models.CharField(max_length=8, choices=GENRES)
+    created_at = models.DateTimeField(default=timezone.now)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['message', 'user', 'genre'], name='reaction_unique')]
+
+    def __str__(self):
+        return f'{self.genre} de {self.user_id} sur {self.message_id}'
 
 
 class Appel(models.Model):

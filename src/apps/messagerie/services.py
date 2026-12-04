@@ -8,7 +8,9 @@ from django.db.models.functions import Coalesce
 from django.utils import timezone
 
 from . import regles
-from .models import MEMBRES_MAX, TEXTE_MAX, TITRE_MAX, Appel, Conversation, Message, Participant, PresenceAppel
+from . import fichiers
+from .models import (MEMBRES_MAX, TEXTE_MAX, TITRE_MAX, Appel, Conversation, Message, Participant, PresenceAppel,
+                     Reaction, SignalementMessage)
 from .temps_reel import envoyer
 
 
@@ -23,12 +25,28 @@ def _ids_actifs(conversation):
                 .values_list('user_id', flat=True))
 
 
+def _donnees(m):
+    """Données envoyées au navigateur : le chemin d'un fichier devient un lien signé (6 h)."""
+    d = dict(m.donnees or {})
+    if d.pop('fichier', None):
+        d['url'] = fichiers.lien(m.id)
+    return d
+
+
+def _reactions(m):
+    out = {}
+    for r in m.reactions.all():
+        out.setdefault(r.genre, []).append(r.user_id)
+    return out
+
+
 def message_dict(m):
     supprime = m.supprime_le is not None
     return {
         'id': m.id, 'conversation': m.conversation_id, 'auteur': m.auteur_id, 'type': m.type,
-        'texte': '' if supprime else m.texte, 'donnees': {} if supprime else m.donnees,
+        'texte': '' if supprime else m.texte, 'donnees': {} if supprime else _donnees(m),
         'created_at': m.created_at.isoformat(), 'supprime': supprime,
+        'reactions': {} if supprime or m.pk is None else _reactions(m),
     }
 
 
@@ -140,13 +158,63 @@ def systeme(conversation, acteur, code, donnees=None):
 
 
 def supprimer(message, user):
-    if message.auteur_id != user.id or message.type != Message.TEXTE:
+    if message.auteur_id != user.id or message.type not in Message.DE_L_AUTEUR:
         raise Refus('Tu ne peux supprimer que tes messages.', 'interdit', 403)
     if message.supprime_le is None:
         message.supprime_le = timezone.now()
-        message.save(update_fields=['supprime_le'])
+        champs = ['supprime_le']
+        # Photo ou note vocale : effacée tout de suite, sauf si elle est signalée (l'équipe doit pouvoir la voir).
+        if (message.donnees or {}).get('fichier') and not SignalementMessage.objects.filter(
+                message=message, traite_le__isnull=True).exists():
+            fichiers.effacer(message.donnees['fichier'])
+            message.donnees = {k: v for k, v in message.donnees.items() if k != 'fichier'}
+            champs.append('donnees')
+        message.save(update_fields=champs)
         envoyer(_ids_actifs(message.conversation), {'type': 'message.maj', 'message': message_dict(message)})
     return message
+
+
+def reagir(message, user, genre):
+    """« Bravo » ou « Merci » sur le message d'un autre membre : un clic le pose, un second le retire."""
+    if genre not in dict(Reaction.GENRES):
+        raise Refus('Réaction inconnue.', 'genre')
+    if message.auteur_id == user.id or message.supprime_le or message.type in (Message.SYSTEME, Message.APPEL):
+        raise Refus('Impossible ici.', 'interdit', 403)
+    if not regles.peut_parler(user, message.conversation):
+        raise Refus('Conversation fermée.', 'lecture-seule', 403)
+    r, cree = Reaction.objects.get_or_create(message=message, user=user, genre=genre)
+    if not cree:
+        r.delete()
+    envoyer(_ids_actifs(message.conversation), {'type': 'message.maj', 'message': message_dict(message)})
+    return cree
+
+
+def minuteur(conversation, user, action, travail=25, pause=5):
+    """Séance de révision commune : tout le monde voit le même minuteur (calculé par chaque navigateur à partir du
+    début). `action` : 'lancer' | 'arreter'."""
+    if not regles.peut_parler(user, conversation):
+        raise Refus('Conversation fermée.', 'lecture-seule', 403)
+    if action == 'lancer':
+        try:
+            travail = min(90, max(5, int(travail)))
+            pause = min(30, max(1, int(pause)))
+        except (TypeError, ValueError):
+            raise Refus('Durées invalides.', 'invalide')
+        conversation.minuteur = {'debut': timezone.now().isoformat(), 'travail': travail, 'pause': pause,
+                                 'par': user.id}
+        conversation.save(update_fields=['minuteur'])
+        systeme(conversation, user, 'minuteur', {'membre': user.username, 'travail': travail, 'pause': pause})
+    elif action == 'arreter':
+        if not conversation.minuteur:
+            return conversation
+        conversation.minuteur = {}
+        conversation.save(update_fields=['minuteur'])
+        systeme(conversation, user, 'minuteur-fin', {'membre': user.username})
+    else:
+        raise Refus('Action inconnue.', 'invalide')
+    envoyer(_ids_actifs(conversation), {'type': 'minuteur', 'conversation': conversation.id,
+                                        'minuteur': conversation.minuteur or None})
+    return conversation
 
 
 def marquer_lu(conversation, user):
