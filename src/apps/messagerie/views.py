@@ -12,11 +12,13 @@ from django.conf import settings
 from django.contrib.auth.models import User
 from django.core import signing
 from django.db.models import Prefetch
+from django.http import FileResponse, Http404
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework import status
-from rest_framework.decorators import api_view, permission_classes, throttle_classes
-from rest_framework.permissions import IsAdminUser, IsAuthenticated
+from rest_framework.decorators import api_view, parser_classes, permission_classes, throttle_classes
+from rest_framework.parsers import FormParser, MultiPartParser
+from rest_framework.permissions import AllowAny, IsAdminUser, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.throttling import UserRateThrottle
 
@@ -24,7 +26,7 @@ from apps.discussions.presenters import author, content_tag
 from apps.things.models import Content
 from apps.users.noms import nom_affiche, recherche_nom
 
-from . import regles, services
+from . import fichiers, partages, regles, services
 from .models import Conversation, Message, Participant, SignalementMessage
 from .services import Refus, message_dict
 
@@ -72,6 +74,7 @@ def conversation_dict(conv, viewer, request, non_lus=None, dernier=None):
         'lecture_seule': regles.raison_lecture_seule(viewer, conv),
         'createur': conv.createur_id,
         'appel': services.etat_appel(conv),
+        'minuteur': conv.minuteur or None,
     }
 
 
@@ -143,7 +146,7 @@ def messages(request, pk):
         return err
     if request.method == 'POST':
         return _ecrire(request, conv)
-    qs = Message.objects.filter(conversation=conv).order_by('-id')
+    qs = Message.objects.filter(conversation=conv).prefetch_related('reactions').order_by('-id')
     avant = request.query_params.get('avant')
     if avant and avant.isdigit():
         qs = qs.filter(id__lt=int(avant))
@@ -151,10 +154,15 @@ def messages(request, pk):
     return Response({'results': [message_dict(m) for m in reversed(lot[:PAGE])], 'suite': len(lot) > PAGE})
 
 
-def _ecrire(request, conv):
-    t = MessageThrottle()
-    if not t.allow_request(request, None):
+def _trop(request):
+    if not MessageThrottle().allow_request(request, None):
         return Response({'detail': 'Trop de messages d’un coup. Attends un peu.'}, status=429)
+    return None
+
+
+def _ecrire(request, conv):
+    if (r := _trop(request)):
+        return r
     try:
         m = services.ecrire(conv, request.user, request.data.get('texte', ''))
     except Refus as e:
@@ -243,6 +251,157 @@ def inviter(request, pk):
     return Response(message_dict(m), status=201)
 
 
+# ── Échanges du 04/12/2026 : photos, notes vocales, partages, défis, résultats, réactions, minuteur ────────────────
+
+def _publier(request, conv, type_, donnees, texte=''):
+    """Un message construit ici (jamais à partir d'une carte venue du navigateur)."""
+    if (r := _trop(request)):
+        return r
+    try:
+        m = services.ecrire(conv, request.user, texte, type=type_, donnees=donnees)
+    except Refus as e:
+        return _refus(e)
+    return Response({**message_dict(m), 'client_id': request.data.get('client_id')}, status=201)
+
+
+@api_view(['POST'])
+@permission_classes([IsAuthenticated])
+@parser_classes([MultiPartParser, FormParser])
+def fichier(request, pk):
+    """Photo (genre=image) ou note vocale (genre=vocal, duree en secondes), avec un texte facultatif."""
+    conv, err = _conversation(request, pk)
+    if err:
+        return err
+    if not regles.peut_parler(request.user, conv):
+        return Response({'detail': regles.raison_lecture_seule(request.user, conv)}, status=403)
+    f = request.FILES.get('fichier')
+    genre = request.data.get('genre')
+    if f is None or genre not in ('image', 'vocal'):
+        return Response({'detail': 'Requête invalide.'}, status=400)
+    if (r := _trop(request)):
+        return r
+    try:
+        donnees = (fichiers.image(conv.id, f) if genre == 'image'
+                   else fichiers.vocal(conv.id, f, request.data.get('duree')))
+    except fichiers.FichierRefuse as e:
+        return Response({'detail': str(e)}, status=400)
+    try:
+        m = services.ecrire(conv, request.user, request.data.get('texte', ''),
+                            type=Message.IMAGE if genre == 'image' else Message.VOCAL, donnees=donnees)
+    except Refus as e:
+        fichiers.effacer(donnees['fichier'])
+        return _refus(e)
+    return Response({**message_dict(m), 'client_id': request.data.get('client_id')}, status=201)
+
+
+@api_view(['GET'])
+@permission_classes([AllowAny])
+def fichier_message(request, pk):
+    """Le fichier d'un message, sur lien signé (les balises <img> et <audio> n'envoient pas le jeton)."""
+    if not fichiers.lien_valide(pk, request.query_params.get('s')):
+        raise Http404
+    m = Message.objects.filter(pk=pk).first()  # fichier gardé après suppression seulement s'il est signalé
+    rel = (m.donnees or {}).get('fichier') if m else None
+    if not rel:
+        raise Http404
+    try:
+        f = open(fichiers.chemin(rel), 'rb')
+    except (OSError, fichiers.FichierRefuse):
+        raise Http404
+    rep_ = FileResponse(f, content_type=m.donnees.get('mime') or 'application/octet-stream')
+    rep_['Cache-Control'] = 'private, max-age=21600'
+    rep_['X-Content-Type-Options'] = 'nosniff'
+    rep_['Content-Disposition'] = 'inline'
+    return rep_
+
+
+@api_view(['POST'])
+@permission_classes([IsAuthenticated])
+def partager(request, pk):
+    """{genre: contenu | question | theoreme | astuce, id, ancre?, texte?}"""
+    conv, err = _conversation(request, pk)
+    if err:
+        return err
+    try:
+        donnees = partages.carte(request.user, request.data.get('genre'), request.data.get('id'),
+                                 request.data.get('ancre', ''))
+    except Refus as e:
+        return _refus(e)
+    return _publier(request, conv, Message.PARTAGE, donnees, request.data.get('texte', ''))
+
+
+@api_view(['POST'])
+@permission_classes([IsAuthenticated])
+def lancer_defi(request, pk):
+    """{genre: jour} ou {genre: quiz, chapitre, niveau?, type?}"""
+    conv, err = _conversation(request, pk)
+    if err:
+        return err
+    try:
+        donnees = partages.defi(request.data.get('genre'), request.data.get('chapitre'), request.data.get('niveau'),
+                                request.data.get('type') or 'cours')
+    except Refus as e:
+        return _refus(e)
+    return _publier(request, conv, Message.DEFI, donnees)
+
+
+@api_view(['GET'])
+@permission_classes([IsAuthenticated])
+def resultats_defi(request, pk):
+    m = get_object_or_404(Message.objects.select_related('conversation'), pk=pk, type=Message.DEFI)
+    if regles.participation(request.user, m.conversation_id) is None:
+        return Response({'detail': 'Message introuvable.'}, status=404)
+    return Response(partages.resultats_defi(m, regles.actifs(m.conversation), request.user))
+
+
+@api_view(['GET'])
+@permission_classes([IsAuthenticated])
+def mes_resultats(request):
+    return Response({'results': partages.mes_resultats(request.user), 'quiz': partages.quiz_possibles(request.user)})
+
+
+@api_view(['POST'])
+@permission_classes([IsAuthenticated])
+def partager_resultat(request, pk):
+    """{genre: defi | serie | quiz, id} : seulement un résultat de l'élève, choisi par lui."""
+    conv, err = _conversation(request, pk)
+    if err:
+        return err
+    try:
+        donnees = partages.resultat(request.user, request.data.get('genre'), request.data.get('id'))
+    except Refus as e:
+        return _refus(e)
+    return _publier(request, conv, Message.RESULTAT, donnees, request.data.get('texte', ''))
+
+
+@api_view(['POST'])
+@permission_classes([IsAuthenticated])
+def reaction(request, pk):
+    m = get_object_or_404(Message.objects.select_related('conversation'), pk=pk)
+    if regles.participation(request.user, m.conversation_id) is None:
+        return Response({'detail': 'Message introuvable.'}, status=404)
+    try:
+        pose = services.reagir(m, request.user, request.data.get('genre'))
+    except Refus as e:
+        return _refus(e)
+    return Response({'pose': pose})
+
+
+@api_view(['POST'])
+@permission_classes([IsAuthenticated])
+def minuteur(request, pk):
+    """{action: lancer, travail?, pause?} ou {action: arreter}"""
+    conv, err = _conversation(request, pk)
+    if err:
+        return err
+    try:
+        services.minuteur(conv, request.user, request.data.get('action'), request.data.get('travail', 25),
+                          request.data.get('pause', 5))
+    except Refus as e:
+        return _refus(e)
+    return Response({'minuteur': conv.minuteur or None})
+
+
 @api_view(['GET'])
 @permission_classes([IsAuthenticated])
 def non_lus(request):
@@ -321,6 +480,7 @@ def signalements(request):
             'traite_le': s.traite_le.isoformat() if s.traite_le else None,
             'par': author(s.auteur, request), 'auteur': author(m.auteur, request) if m.auteur else None,
             'message': message_dict(m),
+            'fichier_url': fichiers.lien(m.id) if (m.donnees or {}).get('fichier') else None,
             'contexte': [{**message_dict(x), 'auteur_nom': x.auteur.username if x.auteur else ''}
                          for x in reversed(list(contexte))],
         })
@@ -338,4 +498,9 @@ def traiter_signalement(request, pk):
         if m.supprime_le is None:
             m.supprime_le = timezone.now()
             m.save(update_fields=['supprime_le'])
+    m = s.message
+    if m.supprime_le and (m.donnees or {}).get('fichier') and not m.signalements.filter(traite_le__isnull=True).exists():
+        fichiers.effacer(m.donnees['fichier'])
+        m.donnees = {k: v for k, v in m.donnees.items() if k != 'fichier'}
+        m.save(update_fields=['donnees'])
     return Response({'ok': True})

@@ -309,6 +309,138 @@ check('Rejoindre retire la présence muette', [a.user_id for a in autres] == [ba
 S.quitter_appel('canal-3'); S.quitter_appel('canal-4')
 check('Appel terminé quand tout le monde est parti', S.appel_en_cours(conv_d) is None)
 
+print('--- Échanges (04/12/2026) : photos, notes vocales, partages, défis, résultats, réactions, minuteur')
+import io as _io  # noqa: E402
+from django.core.files.uploadedfile import SimpleUploadedFile  # noqa: E402
+from PIL import Image as _Image  # noqa: E402
+from apps.messagerie import fichiers as F  # noqa: E402
+settings.COPIES_ROOT = tempfile.mkdtemp()
+cache.clear()
+base = f'/api/messagerie/conversations/{directe}'
+
+
+def photo(exif=True):
+    img = _Image.new('RGB', (3000, 2000), 'white')
+    out = _io.BytesIO()
+    ex = _Image.Exif()
+    ex[0x010f] = 'MarqueTelephone'  # Make
+    img.save(out, format='JPEG', exif=ex.tobytes() if exif else b'')
+    return SimpleUploadedFile('photo.jpg', out.getvalue(), content_type='image/jpeg')
+
+
+r = client(ali).post(f'{base}/fichier/', {'genre': 'image', 'fichier': photo(), 'texte': 'Mon brouillon'}, format='multipart')
+check('Photo envoyée', r.status_code == 201 and r.json()['type'] == 'image', r.content[:300])
+ph = r.json()
+check('Photo : chemin jamais envoyé, lien signé à la place', 'fichier' not in ph['donnees'] and '?s=' in ph['donnees'].get('url', ''))
+check('Photo réduite à 1600 px', max(ph['donnees']['largeur'], ph['donnees']['hauteur']) == 1600)
+m_ph = Message.objects.get(pk=ph['id'])
+chemin_ph = F.chemin(m_ph.donnees['fichier'])
+check('Photo rangée dans le dossier privé', chemin_ph.startswith(settings.COPIES_ROOT) and os.path.exists(chemin_ph))
+check('Photo : données EXIF retirées', 'MarqueTelephone'.encode() not in open(chemin_ph, 'rb').read())
+r = client().get('/api/' + ph['donnees']['url'])
+check('Lien signé : photo servie (même sans connexion, le lien est la clé)', r.status_code == 200 and r['Content-Type'] == 'image/jpeg')
+check('Lien d’un autre message refusé', client().get(f'/api/messagerie/fichiers/{ph["id"] + 1}/?s=' + ph['donnees']['url'].split('?s=')[1]).status_code == 404)
+check('Lien sans signature refusé', client().get(f'/api/messagerie/fichiers/{ph["id"]}/').status_code == 404)
+faux = SimpleUploadedFile('x.jpg', b'pas une image', content_type='image/jpeg')
+check('Faux fichier image refusé', client(ali).post(f'{base}/fichier/', {'genre': 'image', 'fichier': faux}, format='multipart').status_code == 400)
+check('Chama ne peut pas envoyer de photo dans la conversation des autres',
+      client(chama).post(f'{base}/fichier/', {'genre': 'image', 'fichier': photo()}, format='multipart').status_code == 404)
+webm = SimpleUploadedFile('note.webm', b'\x1a\x45\xdf\xa3' + b'\x00' * 2000, content_type='audio/webm')
+r = client(badr).post(f'{base}/fichier/', {'genre': 'vocal', 'fichier': webm, 'duree': '12.4'}, format='multipart')
+check('Note vocale envoyée', r.status_code == 201 and r.json()['donnees'].get('duree') == 12, r.content[:300])
+vocal_id = r.json()['id']
+trop = SimpleUploadedFile('n.webm', b'\x1a\x45\xdf\xa3' + b'\x00' * 100, content_type='audio/webm')
+check('Note vocale de plus de 2 min refusée',
+      client(badr).post(f'{base}/fichier/', {'genre': 'vocal', 'fichier': trop, 'duree': '400'}, format='multipart').status_code == 400)
+mp3 = SimpleUploadedFile('n.mp3', b'ID3' + b'\x00' * 100, content_type='audio/mpeg')
+check('Format audio inconnu refusé', client(badr).post(f'{base}/fichier/', {'genre': 'vocal', 'fichier': mp3}, format='multipart').status_code == 400)
+check('Suppression de la photo par Ali', client(ali).delete(f'/api/messagerie/messages/{ph["id"]}/').status_code == 204)
+check('Photo supprimée : fichier effacé', not os.path.exists(chemin_ph))
+check('Photo supprimée : lien mort', client().get('/api/' + ph['donnees']['url']).status_code == 404)
+
+print('--- Partages')
+exo = Content.objects.create(type='exercise', title='Suites adjacentes', author=equipe, subject=maths, json_content={'blocks': [
+    {'id': 'b1', 'type': 'question', 'content': {'html': '<p>Montrer que $u_n$ est croissante.</p>'}},
+    {'id': 'b2', 'type': 'question', 'content': {'html': '<p>Soit $v_n = u_n + 1$.</p>'}, 'subQuestions': [
+        {'id': 's1', 'content': {'html': '<p>Calculer $v_0$.</p>'}}, {'id': 's2', 'content': {'html': '<p>Conclure.</p>'}}]},
+]})
+r = client(ali).post(f'{base}/partager/', {'genre': 'contenu', 'id': exo.id}, format='json')
+check('Partage d’un contenu : carte du serveur', r.status_code == 201 and r.json()['donnees']['contenu']['url'] == f'/exercises/{exo.id}', r.content[:300])
+r = client(ali).post(f'{base}/partager/', {'genre': 'question', 'id': exo.id, 'ancre': 'question-b2-s1'}, format='json')
+d = r.json().get('donnees', {})
+check('Question précise : numéro et énoncé avec formules', r.status_code == 201 and d.get('numero') == 'Question 2. a)'
+      and d.get('extrait') == 'Soit $v_n = u_n + 1$. Calculer $v_0$.' and d['contenu']['url'].endswith('#question-b2-s1'), d)
+check('Question inconnue : 404', client(ali).post(f'{base}/partager/', {'genre': 'question', 'id': exo.id, 'ancre': 'question-zz'},
+                                                format='json').status_code == 404)
+r = client(ali).post(f'{base}/partager/', {'genre': 'contenu', 'id': exo.id, 'donnees': {'contenu': {'title': 'piège'}}}, format='json')
+check('Carte envoyée par le navigateur ignorée', r.json()['donnees']['contenu']['title'] == 'Suites adjacentes')
+check('Chama ne partage pas dans la conversation des autres',
+      client(chama).post(f'{base}/partager/', {'genre': 'contenu', 'id': exo.id}, format='json').status_code == 404)
+from apps.messagerie.partages import coupe  # noqa: E402
+check('Extrait coupé hors d’une formule', coupe('abc $x+y+z$ fin', 8).count('$') % 2 == 0)
+
+print('--- Réactions')
+mid = client(ali).post(f'{base}/messages/', {'texte': 'J’ai trouvé la 2.a'}, format='json').json()['id']
+r = client(badr).post(f'/api/messagerie/messages/{mid}/reaction/', {'genre': 'bravo'}, format='json')
+check('Bravo posé par Badr', r.status_code == 200 and r.json()['pose'] is True)
+msgs = {m['id']: m for m in client(ali).get(f'{base}/messages/').json()['results']}
+check('Réaction visible dans l’historique', msgs[mid]['reactions'] == {'bravo': [badr.id]}, msgs.get(mid))
+client(badr).post(f'/api/messagerie/messages/{mid}/reaction/', {'genre': 'bravo'}, format='json')
+check('Second clic : bravo retiré', client(ali).get(f'{base}/messages/').json()['results'] and
+      {m['id']: m for m in client(ali).get(f'{base}/messages/').json()['results']}[mid]['reactions'] == {})
+check('Pas de bravo sur son propre message', client(ali).post(f'/api/messagerie/messages/{mid}/reaction/', {'genre': 'bravo'},
+                                                             format='json').status_code == 403)
+check('Réaction inconnue refusée', client(badr).post(f'/api/messagerie/messages/{mid}/reaction/', {'genre': 'coeur'},
+                                                    format='json').status_code == 400)
+
+print('--- Défis entre amis et résultats')
+from apps.defis.models import Defi, TentativeDefi  # noqa: E402
+from apps.defis.views import aujourdhui  # noqa: E402
+defi_j = Defi.objects.create(cle='d-msg', date=aujourdhui(), titre='Le nombre mystère', theme='algebre', difficulte='easy',
+                             enonce='x', consigne='Un entier.', reponse='12', solution='s', valide=True)
+r = client(ali).post(f'{base}/defi/', {'genre': 'jour'}, format='json')
+check('Défi du jour lancé', r.status_code == 201 and r.json()['donnees']['titre'] == 'Le nombre mystère', r.content[:300])
+defi_msg = r.json()['id']
+TentativeDefi.objects.create(user=badr, defi=defi_j, statut=TentativeDefi.TROUVE, essais=2)
+res = client(ali).get(f'/api/messagerie/messages/{defi_msg}/defi/').json()
+lb = next(x for x in res['resultats'] if x['user'] == badr.id)
+check('Avant d’avoir joué : on voit que Badr a fini, pas son détail', lb['etat'] == 'fini' and 'essais' not in lb and lb.get('cache'), lb)
+TentativeDefi.objects.create(user=ali, defi=defi_j, statut=TentativeDefi.TROUVE, essais=1)
+res = client(ali).get(f'/api/messagerie/messages/{defi_msg}/defi/').json()
+lb = next(x for x in res['resultats'] if x['user'] == badr.id)
+check('Après avoir fini : détail visible', lb.get('essais') == 2 and lb.get('trouve') is True and res['moi_fini'], lb)
+check('Chama ne voit pas les résultats du défi', client(chama).get(f'/api/messagerie/messages/{defi_msg}/defi/').status_code == 404)
+from apps.caracteristics.models import Chapter, ClassLevel  # noqa: E402
+ch = Chapter.objects.first()
+nv = ClassLevel.objects.first()
+r = client(ali).post(f'{base}/defi/', {'genre': 'quiz', 'chapitre': ch.id, 'niveau': nv.id}, format='json')
+check('Défi sur un quiz par chapitre', r.status_code == 201 and r.json()['donnees']['url'] == f'/skill-iq?chapitre={ch.id}&niveau={nv.id}', r.content[:300])
+mes = client(ali).get('/api/messagerie/mes-resultats/').json()['results']
+check('Mes résultats : défi du jour trouvé', any(x['genre'] == 'defi' for x in mes), mes)
+r = client(ali).post(f'{base}/resultat/', {'genre': 'defi', 'id': aujourdhui().isoformat(), 'essais': 0}, format='json')
+check('Résultat partagé, relu dans les données (essais = 1, pas le chiffre envoyé)', r.status_code == 201 and r.json()['donnees']['essais'] == 1, r.content[:300])
+check('Résultat inventé refusé', client(ali).post(f'{base}/resultat/', {'genre': 'quiz', 'id': 999999}, format='json').status_code == 404)
+
+print('--- Minuteur de révision commun')
+r = client(ali).post(f'{base}/minuteur/', {'action': 'lancer', 'travail': 25, 'pause': 5}, format='json')
+check('Minuteur lancé', r.status_code == 200 and r.json()['minuteur']['travail'] == 25, r.content[:200])
+conv_b = client(badr).get(f'{base}/').json()
+check('Badr voit le même minuteur', (conv_b.get('minuteur') or {}).get('par') == ali.id, conv_b.get('minuteur'))
+check('Durées bornées', client(ali).post(f'{base}/minuteur/', {'action': 'lancer', 'travail': 500, 'pause': 0},
+                                       format='json').json()['minuteur'] == {**Conversation.objects.get(pk=directe).minuteur, 'travail': 90, 'pause': 1})
+check('Chama ne lance pas de minuteur chez les autres', client(chama).post(f'{base}/minuteur/', {'action': 'lancer'},
+                                                                         format='json').status_code == 404)
+client(badr).post(f'{base}/minuteur/', {'action': 'arreter'}, format='json')
+check('Minuteur arrêté', not Conversation.objects.get(pk=directe).minuteur)
+
+print('--- Purge : fichiers effacés avec leurs messages')
+m_v = Message.objects.get(pk=vocal_id)
+chemin_v = F.chemin(m_v.donnees['fichier'])
+Message.objects.filter(pk=vocal_id).update(created_at=timezone.now() - timedelta(days=400))
+call_command('purger_messages', verbosity=0)
+check('Note vocale de plus de 12 mois : message et fichier effacés', not Message.objects.filter(pk=vocal_id).exists()
+      and not os.path.exists(chemin_v))
+
 print('--- Purge et suppression de compte')
 vieux = Message.objects.create(conversation_id=directe, auteur=ali, texte='vieux',
                                created_at=timezone.now() - timedelta(days=400))
