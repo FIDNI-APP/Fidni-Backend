@@ -84,3 +84,14 @@ def raison_lecture_seule(user, conversation):
     if conversation.type == Conversation.DIRECTE:
         return 'Vous ne vous suivez plus tous les deux : la conversation est en lecture seule.'
     return 'Plus personne d’autre dans ce groupe.'
+
+
+def ecriture_libre():
+    """Texte libre, photos, notes vocales, résultats, minuteur et appels : FERMÉS depuis le 04/12/2026 (Natsu : « pas
+    besoin de messagerie réelle ni d'appels »). Les conversations ne gardent que ce qu'on s'envoie : contenus, questions,
+    défis, invitations (amis.py). Rouvert seulement avec MESSAGERIE_ECRITURE_LIBRE=1 (tests de l'ancienne messagerie)."""
+    import os
+    return os.environ.get('MESSAGERIE_ECRITURE_LIBRE') == '1'
+
+
+FERME = 'On ne peut pas écrire ici : envoie un exercice ou un défi.'

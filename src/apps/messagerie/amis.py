@@ -1,14 +1,18 @@
-"""Entre amis, sans messagerie (04/12/2026, Natsu : « pas besoin de messagerie réelle ni d'appels vidéo, WhatsApp et
-Instagram font mieux »). Il reste trois gestes, tous entre **abonnés mutuels** (regles.peut_ecrire) et tous annoncés
-par une notification de la cloche, sans conversation à lire :
+"""Entre amis (04/12/2026, Natsu : « pas besoin de messagerie réelle ni d'appels vidéo, WhatsApp et Instagram font
+mieux », puis le soir même : « une interface qui ressemble à de la messagerie, où l'on ne peut pas écrire », pour
+garder l'historique). Tout se passe entre **abonnés mutuels** (regles.peut_ecrire) et s'écrit comme une carte dans la
+conversation directe avec chaque ami (_dans_le_fil) ; le texte libre est fermé (regles.ecriture_libre) :
 
-- **Envoyer à un ami** un contenu ou une question précise : notification « envoi » qui mène au contenu, à la
-  question (ancre). La carte (titre, numéro de la question) est construite par le serveur (partages.carte).
-- **Défier des amis** sur le défi du jour ou le quiz d'un chapitre : un `DefiAmis`, notification « defi_ami » vers
-  Membres › Défis, où chacun voit où en sont les autres (détail caché tant qu'on n'a pas fini soi-même). Quand un
-  participant finit, les autres reçoivent « releve » (une fois par personne, signals.py).
-- **Avec des amis** sur un sujet : la salle de travail (groupe lié au contenu, views._creer) ; les invités reçoivent
-  « salle », qui ouvre le sujet avec la salle.
+- **Envoyer à un ami** un contenu ou une question précise : message « partage » (carte construite par le serveur,
+  partages.carte) dans le fil de chaque ami.
+- **Défier des amis** sur le défi du jour ou le quiz d'un chapitre : un `DefiAmis` (Membres › Défis, où chacun voit où
+  en sont les autres, détail caché tant qu'on n'a pas fini soi-même) et un message « defi » dans le fil de chaque ami
+  (`donnees.defi_amis`). Quand un participant finit, les autres reçoivent « releve » dans la cloche (une fois par
+  personne, signals.py).
+- **Avec des amis** sur un sujet : la salle de travail (groupe lié au contenu, views._creer, son invitation dans le fil
+  du groupe) ; les invités reçoivent aussi « salle » dans la cloche, qui ouvre le sujet avec la salle.
+Les notifications « envoi » et « defi_ami » ne partent plus (le fil et son compteur de non-lus les remplacent) ; les
+anciennes s'affichent toujours.
 """
 from datetime import timedelta
 
@@ -23,12 +27,12 @@ from rest_framework.throttling import UserRateThrottle
 from apps.discussions.presenters import author
 from apps.notifications.models import Notification
 
-from . import partages, regles
-from .models import DefiAmis
+from . import partages, regles, services
+from .models import DefiAmis, Message
 from .services import Refus, membres_par_noms
 
 AMIS_MAX = 5              # destinataires d'un envoi ou d'un défi
-ENVOIS_PAR_JOUR = 40      # notifications « envoi » qu'un membre peut faire partir en 24 h
+ENVOIS_PAR_JOUR = 40      # cartes « partage » qu'un membre peut envoyer en 24 h
 DEFIS_PAR_JOUR = 10
 DEFIS_LISTE_JOURS = 30
 
@@ -66,23 +70,27 @@ def _notifier(destinataires, kind, *, target, title, link, actor, excerpt=''):
     ])
 
 
-def _depuis_24h(user, kind):
-    return Notification.objects.filter(actor=user, kind=kind, created_at__gte=timezone.now() - timedelta(days=1)).count()
-
-
 # ── Envoyer à un ami ─────────────────────────────────────────────────────────────────────────────────────────────
 
+def _dans_le_fil(user, ami, type_, donnees):
+    """Écrit la carte dans la conversation directe avec cet ami (créée au besoin) : c'est l'historique des échanges
+    (Natsu, 04/12/2026 : « retrouver ce qui lui a été envoyé il y a 5 mois »). Renvoie la conversation."""
+    conv = services.directe(user, ami)
+    services.ecrire(conv, user, '', type=type_, donnees=donnees)
+    return conv
+
+
 def envoyer(user, noms, genre, ident, ancre=''):
+    """Renvoie les ids des conversations où la carte a été écrite (une par ami)."""
     if genre not in ('contenu', 'question'):
         raise Refus('Envoi inconnu.', 'genre')
     amis = amis_choisis(user, noms)
-    if _depuis_24h(user, Notification.KIND_ENVOI) + len(amis) > ENVOIS_PAR_JOUR:
+    recents = Message.objects.filter(auteur=user, type=Message.PARTAGE,
+                                     created_at__gte=timezone.now() - timedelta(days=1)).count()
+    if recents + len(amis) > ENVOIS_PAR_JOUR:
         raise Refus('Tu as déjà beaucoup envoyé aujourd’hui. Réessaie demain.', 'trop', 429)
     c = partages.carte(user, genre, ident, ancre)
-    contenu = c['contenu']
-    _notifier(amis, Notification.KIND_ENVOI, target=f"envoi:{contenu['id']}", title=contenu['title'],
-              link=contenu['url'], actor=user, excerpt=c.get('numero') or '')
-    return len(amis)
+    return [_dans_le_fil(user, ami, Message.PARTAGE, c).id for ami in amis]
 
 
 @api_view(['POST'])
@@ -91,10 +99,10 @@ def envoyer(user, noms, genre, ident, ancre=''):
 def envoyer_vue(request):
     d = request.data
     try:
-        n = envoyer(request.user, d.get('a'), str(d.get('genre') or ''), d.get('id'), str(d.get('ancre') or ''))
+        convs = envoyer(request.user, d.get('a'), str(d.get('genre') or ''), d.get('id'), str(d.get('ancre') or ''))
     except Refus as e:
         return _refus(e)
-    return Response({'envoyes': n}, status=201)
+    return Response({'envoyes': len(convs), 'conversations': convs}, status=201)
 
 
 # ── Défis entre amis ────────────────────────────────────────────────────────────────────────────────────────────
@@ -117,8 +125,8 @@ def lancer_defi(user, noms, genre, chapitre=None, niveau=None, type_quiz='cours'
     donnees = partages.defi(genre, chapitre, niveau, type_quiz)
     defi = DefiAmis.objects.create(lanceur=user, donnees=donnees)
     defi.participants.set(amis)
-    _notifier(amis, Notification.KIND_DEFI_AMI, target=f'defi-ami:{defi.id}', title=titre_defi(donnees),
-              link=lien_defi(defi), actor=user)
+    for ami in amis:
+        _dans_le_fil(user, ami, Message.DEFI, {**donnees, 'defi_amis': defi.id})
     return defi
 
 

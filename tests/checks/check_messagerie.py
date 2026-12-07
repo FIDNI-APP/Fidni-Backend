@@ -18,7 +18,10 @@ sys.path.insert(0, BACKEND + '/src')
 sys.path.insert(0, BACKEND)
 DB = os.path.join(tempfile.gettempdir(), 'fidni-messagerie.sqlite3')
 os.environ.update({'DJANGO_SETTINGS_MODULE': 'config.settings', 'DJANGO_ENV': 'development', 'DB_ENGINE': 'sqlite',
-                   'SQLITE_PATH': DB, 'AWS_STORAGE_ENABLED': 'false'})
+                   'SQLITE_PATH': DB, 'AWS_STORAGE_ENABLED': 'false',
+                   # L'ancienne messagerie (texte, photos, vocaux, appels) est fermée depuis le 04/12/2026 ; on la
+                   # vérifie quand même, rouverte pour ce test (regles.ecriture_libre).
+                   'MESSAGERIE_ECRITURE_LIBRE': '1'})
 os.environ.pop('REDIS_URL', None)
 if os.path.exists(DB):
     os.remove(DB)
