@@ -116,7 +116,50 @@ def carte(user, genre, ident, ancre=''):
         return {'genre': 'astuce', 'astuce': {
             'slug': a.slug, 'titre': a.titre, 'resume': coupe(a.resume, 200), 'niveau': a.niveau.name,
             'chapitre': a.chapitre.name, 'url': '/astuces?' + urlencode({'chapitre': a.chapitre.name, 'q': a.titre})}}
+    if genre == 'liste':
+        return carte_liste(user, ident)
     raise Refus('Partage inconnu.', 'genre')
+
+
+# ── Listes de révision (08/12/2026, Natsu : « s'envoyer les listes de révision, les imprimer directement, les
+# rajouter dans sa propre liste ») ────────────────────────────────────────────────────────────────────────────────
+
+LISTE_MAX = 60   # exercices gardés dans une liste envoyée
+
+
+def carte_liste(user, ident):
+    """Une liste de révision de l'élève (jamais celle d'un autre), FIGÉE au moment de l'envoi : ce que l'ami reçoit
+    ne change pas si l'élève modifie sa liste ensuite. Seuls les exercices et devoirs encore en ligne sont gardés."""
+    from apps.interactions.models import RevisionList
+    try:
+        rl = RevisionList.objects.get(pk=int(ident), user=user)
+    except (RevisionList.DoesNotExist, TypeError, ValueError):
+        raise Refus('Liste introuvable.', 'introuvable', 404)
+    ids = list(rl.items.order_by('position', 'added_at', 'id').values_list('object_id', flat=True))
+    vivants = {c.id: c for c in Content.objects.filter(id__in=ids, type__in=('exercise', 'exam'))
+               .prefetch_related('chapters')}
+    gardes = [i for i in dict.fromkeys(ids) if i in vivants][:LISTE_MAX]
+    if not gardes:
+        raise Refus('Cette liste est vide.', 'vide')
+    chapitres = []
+    for i in gardes:
+        for ch in vivants[i].chapters.all():
+            if ch.name not in chapitres:
+                chapitres.append(ch.name)
+    return {'genre': 'liste', 'liste': {
+        'nom': rl.name[:120], 'description': coupe(rl.description or '', 200), 'nb': len(gardes),
+        'devoirs': sum(vivants[i].type == 'exam' for i in gardes),
+        'contenus': gardes, 'apercu': [vivants[i].title for i in gardes[:3]], 'chapitres': chapitres[:4]}}
+
+
+def liste_recue(message):
+    """(données de la liste, contenus en ligne dans l'ordre) d'un message « partage » de liste, sinon Refus."""
+    d = (message.donnees or {}).get('liste') if (message.donnees or {}).get('genre') == 'liste' else None
+    if not d:
+        raise Refus('Liste introuvable.', 'introuvable', 404)
+    ids = [i for i in d.get('contenus') or [] if isinstance(i, int)]
+    par_id = {c.id: c for c in Content.objects.filter(id__in=ids, type__in=('exercise', 'exam'))}
+    return d, [par_id[i] for i in ids if i in par_id]
 
 
 # ── Défis entre amis ──────────────────────────────────────────────────────────────────────────────────────────────

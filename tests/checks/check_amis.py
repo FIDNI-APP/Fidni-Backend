@@ -188,6 +188,46 @@ for _ in range(A.DEFIS_PAR_JOUR):
 check('Plus de 10 défis en 24 h : refusé', client(emma).post('/api/amis/defis/', {'a': ['ali'], 'genre': 'jour'},
                                                               format='json').status_code == 429)
 
+print('--- Listes de révision envoyées')
+from django.contrib.contenttypes.models import ContentType  # noqa: E402
+from apps.interactions.models import RevisionList, RevisionListItem  # noqa: E402
+exo2 = Content.objects.create(type='exercise', title='Récurrence', author=equipe, subject=maths, json_content={'blocks': []})
+lecon = Content.objects.create(type='lesson', title='Cours', author=equipe, subject=maths, json_content={'blocks': []})
+ct = ContentType.objects.get_for_model(Content)
+rl = RevisionList.objects.create(user=ali, name='Avant le DS', description='Les suites')
+for n, c in enumerate([exo2, exo, lecon]):
+    RevisionListItem.objects.create(revision_list=rl, content_type=ct, object_id=c.id, position=n + 1)
+vide = RevisionList.objects.create(user=ali, name='Vide')
+rl_badr = RevisionList.objects.create(user=badr, name='À badr')
+RevisionListItem.objects.create(revision_list=rl_badr, content_type=ct, object_id=exo.id, position=1)
+r = client(ali).post('/api/amis/envoyer/', {'a': ['badr'], 'genre': 'liste', 'id': rl.id}, format='json')
+m = fil(ali, badr)[-1]
+L = m.donnees.get('liste') or {}
+check('Liste envoyée : carte figée, exercices dans l’ordre, leçon écartée', r.status_code == 201
+      and m.donnees.get('genre') == 'liste' and L.get('contenus') == [exo2.id, exo.id] and L.get('nb') == 2
+      and L.get('nom') == 'Avant le DS', r.content[:300])
+check('Liste vide refusée', client(ali).post('/api/amis/envoyer/', {'a': ['badr'], 'genre': 'liste', 'id': vide.id},
+                                             format='json').status_code == 400)
+check('Liste d’un autre refusée', client(ali).post('/api/amis/envoyer/', {'a': ['badr'], 'genre': 'liste',
+      'id': rl_badr.id}, format='json').status_code == 404)
+RevisionListItem.objects.filter(revision_list=rl, object_id=exo2.id).delete()   # Ali modifie sa liste ensuite
+r = client(badr).get(f'/api/messagerie/messages/{m.id}/liste/')
+check('Badr ouvre la liste reçue (impression) : telle qu’envoyée', r.status_code == 200
+      and [x['id'] for x in r.json()['items']] == [exo2.id, exo.id] and r.json()['nom'] == 'Avant le DS', r.content[:300])
+check('Chama ne peut pas l’ouvrir', client(chama).get(f'/api/messagerie/messages/{m.id}/liste/').status_code == 404)
+RevisionList.objects.create(user=badr, name='Avant le DS')   # même nom, autres exercices
+r = client(badr).post(f'/api/messagerie/messages/{m.id}/liste/ajouter/')
+copie = RevisionList.objects.filter(user=badr, name='Avant le DS (2)').first()
+check('Ajoutée à ses listes, sous « Avant le DS (2) », dans l’ordre', r.status_code == 201 and copie is not None
+      and list(copie.items.order_by('position').values_list('object_id', flat=True)) == [exo2.id, exo.id]
+      and r.json()['id'] == copie.id, r.content[:300])
+r = client(badr).post(f'/api/messagerie/messages/{m.id}/liste/ajouter/')
+check('Deuxième clic : pas de doublon', r.status_code == 200 and r.json()['deja'] and r.json()['id'] == copie.id
+      and RevisionList.objects.filter(user=badr, name__startswith='Avant le DS').count() == 2, r.content[:200])
+check('Chama ne peut pas l’ajouter', client(chama).post(f'/api/messagerie/messages/{m.id}/liste/ajouter/').status_code == 404)
+check('Un message qui n’est pas une liste : 404',
+      client(badr).get(f'/api/messagerie/messages/{fil(ali, badr)[0].id}/liste/').status_code == 404)
+
 print('--- Avec des amis : invitation par la cloche')
 r = client(ali).post('/api/messagerie/conversations/', {'membres': ['badr', 'emma'], 'contenu': exo.id, 'groupe': True},
                      format='json')
