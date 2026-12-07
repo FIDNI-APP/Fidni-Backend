@@ -99,6 +99,7 @@ PAGE_PATTERNS = [
     ('/revisions/ds/:id', 'Plan de révision d’un DS'),
     ('/revisions/ds/:id/blanc', 'DS blanc'),
     ('/revision-lists/:id/pdf', 'Liste de révision : impression'),
+    ('/messages/liste/:id/pdf', 'Liste reçue : impression'),
     ('/profile/revision-lists/:id', 'Une liste de révision'),
     ('/saved', 'Favoris'),
     ('/profile/:username/edit', 'Modifier mon profil'),

@@ -148,6 +148,7 @@ def carte_liste(user, ident):
                 chapitres.append(ch.name)
     return {'genre': 'liste', 'liste': {
         'nom': rl.name[:120], 'description': coupe(rl.description or '', 200), 'nb': len(gardes),
+        'devoirs': sum(vivants[i].type == 'exam' for i in gardes),
         'contenus': gardes, 'apercu': [vivants[i].title for i in gardes[:3]], 'chapitres': chapitres[:4]}}
 
 
