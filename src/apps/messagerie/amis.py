@@ -82,7 +82,7 @@ def _dans_le_fil(user, ami, type_, donnees):
 
 def envoyer(user, noms, genre, ident, ancre=''):
     """Renvoie les ids des conversations où la carte a été écrite (une par ami)."""
-    if genre not in ('contenu', 'question'):
+    if genre not in ('contenu', 'question', 'liste'):
         raise Refus('Envoi inconnu.', 'genre')
     amis = amis_choisis(user, noms)
     recents = Message.objects.filter(auteur=user, type=Message.PARTAGE,

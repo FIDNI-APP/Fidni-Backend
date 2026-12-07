@@ -383,6 +383,67 @@ def resultats_defi(request, pk):
     return Response(partages.resultats_defi(m, regles.actifs(m.conversation), request.user))
 
 
+def _message_liste(request, pk):
+    """Le message « liste de révision » d'une conversation du membre (sinon Refus 404)."""
+    m = Message.objects.filter(pk=pk, type=Message.PARTAGE, supprime_le__isnull=True).first()
+    if m is None or regles.participation(request.user, m.conversation_id) is None:
+        raise Refus('Liste introuvable.', 'introuvable', 404)
+    return (m, *partages.liste_recue(m))
+
+
+@api_view(['GET'])
+@permission_classes([IsAuthenticated])
+def liste_recue(request, pk):
+    """Une liste de révision envoyée dans les échanges : ses exercices en cartes complètes, dans l'ordre (page
+    d'impression). Sans les notes ni la progression de celui qui l'a envoyée."""
+    from apps.things.listing import serialize_content_list, with_list_relations
+    try:
+        m, d, contenus = _message_liste(request, pk)
+    except Refus as e:
+        return _refus(e)
+    ids = [c.id for c in contenus]
+    cartes = {c['id']: c for c in serialize_content_list(
+        list(with_list_relations(Content.objects.filter(id__in=ids), request.user)), request)}
+    return Response({'id': m.id, 'nom': d.get('nom', ''), 'description': d.get('description', ''),
+                     'auteur': author(m.auteur, request) if m.auteur_id else None,
+                     'items': [cartes[i] for i in ids if i in cartes]})
+
+
+@api_view(['POST'])
+@permission_classes([IsAuthenticated])
+def ajouter_liste(request, pk):
+    """Ajoute la liste reçue aux listes de révision du membre (une copie à lui, modifiable). Même nom ; s'il en a
+    déjà une de ce nom avec d'autres exercices : « nom (2) ». Déjà ajoutée (mêmes exercices) : rien de nouveau."""
+    from django.contrib.contenttypes.models import ContentType
+    from django.db import transaction
+    from apps.interactions.models import RevisionList, RevisionListItem
+    from apps.interactions.views import RevisionListViewSet
+    try:
+        _m, d, contenus = _message_liste(request, pk)
+    except Refus as e:
+        return _refus(e)
+    if not contenus:
+        return Response({'detail': 'Cette liste est vide.', 'code': 'vide'}, status=400)
+    ids = [c.id for c in contenus]
+    base = (d.get('nom') or 'Liste reçue').strip()[:180]
+    mes = {rl.name: rl for rl in RevisionList.objects.filter(user=request.user, name__startswith=base)}
+    for nom, rl in mes.items():
+        if (nom == base or (nom.startswith(f'{base} (') and nom.endswith(')'))) and \
+                list(rl.items.values_list('object_id', flat=True)) == ids:
+            return Response({'id': rl.id, 'name': rl.name, 'deja': True})
+    nom, k = base, 2
+    while nom in mes:
+        nom, k = f'{base} ({k})', k + 1
+    ct = ContentType.objects.get_for_model(Content)
+    with transaction.atomic():
+        rl = RevisionList.objects.create(user=request.user, name=nom, description=d.get('description', ''))
+        RevisionListItem.objects.bulk_create([RevisionListItem(revision_list=rl, content_type=ct, object_id=i,
+                                                               position=n + 1) for n, i in enumerate(ids)])
+        RevisionListViewSet._label_from_contents(
+            rl, Content.objects.filter(id__in=ids).prefetch_related('class_levels', 'chapters'))
+    return Response({'id': rl.id, 'name': rl.name, 'deja': False}, status=201)
+
+
 @api_view(['GET'])
 @permission_classes([IsAuthenticated])
 def mes_resultats(request):
