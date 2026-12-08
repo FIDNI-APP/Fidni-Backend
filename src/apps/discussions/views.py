@@ -9,6 +9,7 @@ POST /api/discussions/<id>/utile/          vote « utile » (bascule)
 POST /api/discussions/<id>/suivre/         suivre / ne plus suivre (bascule)
 PATCH|DELETE /api/discussions/reponses/<id>/      auteur ou équipe
 POST /api/discussions/reponses/<id>/utile/
+POST /api/discussions/<id>/ia/, /api/discussions/reponses/<id>/ia/   {ia: bool} « Généré par IA » (auteur ou équipe)
 GET  /api/discussions/panneau/             salons, contenus les plus discutés, membres les plus utiles
 GET  /api/discussions/compteur/            discussions sans réponse à son niveau (barre de navigation)
 GET  /api/discussions/contenus/?q=         contenus à taguer (recherche par titre, ou n° du contenu)
@@ -38,7 +39,9 @@ from config.throttling import (ApiMembreThrottle, ApiVisiteurThrottle, ContenuVi
 
 from . import presenters
 from .moderation import doit_valider, refus_compte_recent, visibles
-from .models import COMMENTAIRE, FORUM, GENRE_KEYS, SALON_KEYS, SALONS, Discussion, Follow, Reply, plain_text
+from .models import (
+    COMMENTAIRE, FORUM, GENRE_KEYS, IA_AUTEUR, IA_EQUIPE, SALON_KEYS, SALONS, Discussion, Follow, Reply, plain_text,
+)
 from .services import delete_files, later, notify_new_comment, notify_new_discussion, notify_new_reply
 
 PAGE = 20
@@ -237,7 +240,7 @@ def _create_comment(request):
     level = Content.objects.get(pk=ids[0]).class_levels.order_by('order').first()
     attente = doit_valider(request.user)
     with transaction.atomic():
-        d = Discussion.objects.create(author=request.user, genre=COMMENTAIRE, body=body, class_level=level,
+        d = Discussion.objects.create(author=request.user, genre=COMMENTAIRE, body=body, class_level=level, ia=_ia_demande(request),
                                       en_attente=attente)
         d.contents.set(ids)
         Follow.objects.get_or_create(discussion=d, user=request.user)
@@ -281,7 +284,8 @@ def _create(request):
     content_ids = values.pop('content_ids')
     attente = doit_valider(request.user)
     with transaction.atomic():
-        d = Discussion.objects.create(author=request.user, class_level_id=level, en_attente=attente, **values)
+        d = Discussion.objects.create(author=request.user, class_level_id=level, en_attente=attente, ia=_ia_demande(request),
+                                      **values)
         d.contents.set(content_ids)
         Follow.objects.get_or_create(discussion=d, user=request.user)
         _attach(d, request.data.get('file_ids'), request.user)
@@ -350,7 +354,8 @@ def repondre(request, pk):
             return Response({'reply_to': 'Réponse introuvable dans cette discussion.'}, status=400)
     attente = doit_valider(request.user)
     with transaction.atomic():
-        r = Reply.objects.create(discussion=d, author=request.user, body=body, reply_to=reply_to, en_attente=attente)
+        r = Reply.objects.create(discussion=d, author=request.user, body=body, reply_to=reply_to, en_attente=attente,
+                                 ia=_ia_demande(request))
         _attach(r, request.data.get('file_ids'), request.user)
         if not attente:  # en attente : compté et prévenu à la validation (pilotage_views.py)
             Discussion.objects.filter(pk=d.pk).update(reply_count=F('reply_count') + 1, last_activity_at=r.created_at)
@@ -383,6 +388,40 @@ def reponse(request, pk):
     r.save(update_fields=['body', 'edited_at'])
     utiles, mine = presenters.utile_counts(Reply, [r.id], request.user)
     return Response(presenters.reply_data(r, request, utiles, mine))
+
+
+def _ia_demande(request):
+    """« Écrit avec l'IA » coché par l'auteur en écrivant : 'auteur', sinon ''."""
+    return IA_AUTEUR if request.data.get('ia') in (True, 'true', '1', 1) else ''
+
+
+def _poser_ia(request, obj):
+    """« Généré par IA » (09/12/2026) : l'auteur le déclare ou le retire ; l'équipe le pose ou le retire sur tout
+    message. Ce que l'équipe a posé, l'auteur ne peut pas l'enlever."""
+    if not _owner_or_staff(request, obj):
+        return Response({'error': 'Réservé à son auteur.'}, status=403)
+    oui = request.data.get('ia') in (True, 'true', '1', 1)
+    equipe = request.user.is_staff or request.user.is_superuser
+    if equipe and obj.author_id != request.user.id:
+        nouveau = (obj.ia or IA_EQUIPE) if oui else ''
+    elif obj.ia == IA_EQUIPE and not equipe:
+        return Response({'error': 'L’équipe a indiqué ce message comme généré par IA.'}, status=403)
+    else:
+        nouveau = IA_AUTEUR if oui else ''
+    type(obj).objects.filter(pk=obj.pk).update(ia=nouveau)
+    return Response({'ia': nouveau or None})
+
+
+@api_view(['POST'])
+@permission_classes([IsAuthenticated])
+def discussion_ia(request, pk):
+    return _poser_ia(request, get_object_or_404(Discussion, pk=pk))
+
+
+@api_view(['POST'])
+@permission_classes([IsAuthenticated])
+def reponse_ia(request, pk):
+    return _poser_ia(request, get_object_or_404(Reply, pk=pk))
 
 
 def _toggle_utile(request, obj):

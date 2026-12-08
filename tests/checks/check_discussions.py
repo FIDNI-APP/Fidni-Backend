@@ -484,5 +484,35 @@ check('réponse avec deux photos : rattachées', r.status_code == 201 and len(r.
 check('identifiant de fichier illisible : ignoré sans erreur',
       client(ikram).post(f'/api/discussions/{d_photo}/repondre/', {'body': 'x', 'file_ids': ['../x', 12, None]}, format='json').status_code == 201)
 
+print('--- Généré par IA')
+r = client(amina).post('/api/discussions/', {'title': 'Un résumé des limites', 'body': '<p>Fait avec l’IA</p>',
+                                             'salon': 'methodes', 'ia': True}, format='json')
+check('discussion déclarée « générée par IA » par son auteur', r.status_code == 201 and r.data['ia'] == 'auteur', getattr(r, 'data', r))
+d_ia = r.data['id']
+r = client(badr).post(f'/api/discussions/{d_ia}/repondre/', {'body': '<p>Merci</p>'}, format='json')
+check('réponse sans la case : pas de mention', r.status_code == 201 and r.data['ia'] is None, getattr(r, 'data', r))
+rid = r.data['id']
+r = client(badr).post(f'/api/discussions/{d_ia}/repondre/', {'body': '<p>Explication</p>', 'ia': True}, format='json')
+check('réponse déclarée', r.status_code == 201 and r.data['ia'] == 'auteur')
+check('dans la liste et le détail', next(x for x in client(badr).get('/api/discussions/?niveau=tous').data['results']
+                                         if x['id'] == d_ia)['ia'] == 'auteur'
+      and [x['ia'] for x in client().get(f'/api/discussions/{d_ia}/').data['replies']][-2:] == [None, 'auteur'])
+check('un autre membre ne peut pas la poser', client(chaima).post(f'/api/discussions/{d_ia}/ia/', {'ia': False},
+                                                                  format='json').status_code == 403)
+check('visiteur refusé', client().post(f'/api/discussions/{d_ia}/ia/', {'ia': True}, format='json').status_code in (401, 403))
+r = client(amina).post(f'/api/discussions/{d_ia}/ia/', {'ia': False}, format='json')
+check('l’auteur retire sa déclaration', r.status_code == 200 and r.data['ia'] is None
+      and Discussion.objects.get(pk=d_ia).ia == '')
+r = client(equipe).post(f'/api/discussions/reponses/{rid}/ia/', {'ia': True}, format='json')
+check('l’équipe signale une réponse', r.status_code == 200 and r.data['ia'] == 'equipe')
+r = client(badr).post(f'/api/discussions/reponses/{rid}/ia/', {'ia': False}, format='json')
+check('l’auteur ne peut pas retirer ce que l’équipe a posé', r.status_code == 403
+      and Reply.objects.get(pk=rid).ia == 'equipe')
+r = client(equipe).post(f'/api/discussions/reponses/{rid}/ia/', {'ia': False}, format='json')
+check('l’équipe peut le retirer', r.status_code == 200 and Reply.objects.get(pk=rid).ia == '')
+r = client(amina).post('/api/discussions/', {'genre': 'commentaire', 'body': '<p>Résumé</p>', 'content_ids': [ex.id],
+                                             'ia': True}, format='json')
+check('commentaire déclaré aussi', r.status_code == 201 and r.data['ia'] == 'auteur', getattr(r, 'data', r))
+
 print(f'\n{sum(results)}/{len(results)} vérifications réussies')
 sys.exit(0 if all(results) else 1)
