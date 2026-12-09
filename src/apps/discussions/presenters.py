@@ -106,6 +106,8 @@ def cards(discussions, request):
             'id': d.id,
             # Premier message d'un compte, pas encore validé par l'équipe : montré seulement à son auteur.
             'en_attente': d.en_attente,
+            # « Généré par IA » : 'auteur' (déclaré) ou 'equipe' (signalé par l'équipe), sinon None.
+            'ia': d.ia or None,
             'genre': d.genre,
             'url': link(d),
             'title': d.title,
@@ -140,6 +142,7 @@ def reply_data(r, request, utiles, mine):
     return {
         'id': r.id,
         'en_attente': r.en_attente,
+        'ia': r.ia or None,
         'author': author(r.author, request),
         'body': r.body,
         'created_at': r.created_at,

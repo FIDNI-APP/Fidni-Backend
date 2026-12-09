@@ -29,6 +29,10 @@ FORUM, COMMENTAIRE = 'forum', 'commentaire'
 GENRES = [(FORUM, 'Discussion du forum'), (COMMENTAIRE, 'Commentaire sous un contenu')]
 GENRE_KEYS = {k for k, _ in GENRES}
 
+# « Généré par IA » (09/12/2026, Natsu) : déclaré par l'auteur en écrivant, ou posé par l'équipe ; vide = rien.
+IA_AUTEUR, IA_EQUIPE = 'auteur', 'equipe'
+IA_CHOIX = [(IA_AUTEUR, 'Déclaré par l’auteur'), (IA_EQUIPE, 'Signalé par l’équipe')]
+
 
 def plain_text(body):
     """Texte d'un message écrit avec l'éditeur (HTML, maths en $…$) : sans balises, espaces simples."""
@@ -55,6 +59,7 @@ class Discussion(VotableMixin, models.Model):
     search_text = models.TextField(blank=True, default='')
     # Premiers messages d'un compte : invisibles aux autres tant que l'équipe ne les a pas validés (moderation.py).
     en_attente = models.BooleanField(default=False, db_index=True)
+    ia = models.CharField(max_length=8, choices=IA_CHOIX, blank=True, default='')
     # Commentaire repris lors du passage au forum (migration 0002) : une seule reprise par commentaire.
     legacy_comment_id = models.PositiveIntegerField(null=True, blank=True, unique=True)
 
@@ -89,6 +94,7 @@ class Reply(VotableMixin, models.Model):
     created_at = models.DateTimeField(default=timezone.now)
     edited_at = models.DateTimeField(null=True, blank=True)
     en_attente = models.BooleanField(default=False, db_index=True)
+    ia = models.CharField(max_length=8, choices=IA_CHOIX, blank=True, default='')
     legacy_comment_id = models.PositiveIntegerField(null=True, blank=True, unique=True)
 
     class Meta:
