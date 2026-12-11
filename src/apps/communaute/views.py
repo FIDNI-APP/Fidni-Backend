@@ -194,7 +194,7 @@ def membres(request):
     if matiere and matiere.isdigit():
         qs = qs.filter(profile__teaching_subjects__id=int(matiere))
     if q:
-        # Pseudo, prénom ou nom (les membres connectés voient les noms, users/noms.py).
+        # Pseudo, prénom ou nom (les noms sont affichés à tous, users/noms.py).
         qs = qs.filter(recherche_nom(q)).annotate(debut=Case(
             When(Q(username__istartswith=q) | Q(first_name__istartswith=q) | Q(last_name__istartswith=q), then=Value(0)),
             default=Value(1), output_field=IntegerField()))

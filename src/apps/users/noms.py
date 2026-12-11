@@ -1,9 +1,11 @@
 """Nom montré pour un membre (Natsu, 13/11/2026 : « plutôt le nom + prénom que le nom d'utilisateur »).
 
-Un membre CONNECTÉ voit le prénom et le nom des autres, partout où un membre est affiché (profil, auteur d'un
-contenu ou d'un message, membres, abonnés, notifications). Un visiteur non connecté, et donc Google, ne voit que
-le nom d'utilisateur. Le nom d'utilisateur reste l'identifiant des adresses (/profile/<pseudo>) et des @mentions.
-Politique de confidentialité modifiée en conséquence (date seule : TERMS_VERSION inchangé, Natsu ne veut pas de réacceptation).
+Le prénom et le nom remplacent le nom d'utilisateur partout où un membre est affiché (profil, auteur d'un contenu
+ou d'un message, membres, abonnés, notifications). Du 13/11 au 11/12/2026, seuls les membres CONNECTÉS les voyaient ;
+depuis le 11/12/2026 (Natsu, choix « 3 » : « nom + prénom pour tout le monde, Google compris »), les visiteurs aussi.
+Prénom et nom séparés, civilité, date de naissance et établissement restent privés. Le nom d'utilisateur reste
+l'identifiant des adresses (/profile/<pseudo>) et des @mentions. Politique de confidentialité modifiée en conséquence
+(date seule : TERMS_VERSION inchangé, comme le 13/11).
 """
 from django.db.models import Q
 
@@ -15,11 +17,12 @@ def nom_complet(user):
 
 
 def voit_les_noms(viewer):
-    return bool(viewer is not None and getattr(viewer, 'is_authenticated', False))
+    """Tout le monde voit les noms depuis le 11/12/2026, visiteurs compris (gardé pour un éventuel retour)."""
+    return True
 
 
 def nom_affiche(user, viewer):
-    """Nom à afficher pour `user` à la personne `viewer` (None ou anonyme : le nom d'utilisateur)."""
+    """Nom à afficher pour `user` à la personne `viewer` (connectée ou non) : « Prénom Nom », sinon le pseudo."""
     if user is None:
         return ''
     from .account_deletion import is_deleted_account
