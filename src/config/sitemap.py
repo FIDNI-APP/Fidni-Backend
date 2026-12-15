@@ -27,9 +27,12 @@ def sitemap(request):
     # Rubriques seulement quand elles ont du contenu (une page « … arrivent bientôt » n'a rien à indexer).
     if ConcoursExam.objects.exists():
         urls.append((f'{site}/concours', None))
-    years = [y['year'] for y in national_years()['years'] if y['year'] is not None]
+    nationaux = national_years()
+    years = [y['year'] for y in nationaux['years'] if y['year'] is not None]
     if years:
         urls.append((f'{site}/exams/nationaux', None))
+        # Une page par filière (15/12/2026), puis les anciennes pages par année (toujours en ligne).
+        urls.extend((f'{site}/exams/nationaux/{f["slug"]}', None) for f in nationaux['filieres'])
         urls.extend((f'{site}/exams/nationaux/{y}', None) for y in years)
     rows = Content.objects.order_by('-updated_at').values_list('id', 'type', 'updated_at')[:45000]
     # Pages par niveau et par chapitre (seulement celles qui ont du contenu).
