@@ -375,22 +375,37 @@ def levels(section):
     return {'section': section, 'type': kind, 'subject': _subject_name(), 'label': SECTION_LABEL[section], 'levels': out}
 
 
+def _annees_triees(items):
+    """La plus récente d'abord, les sujets sans année (None) à la fin."""
+    return sorted(items, key=lambda y: (y['year'] is None, -(y['year'] or 0)))
+
+
 def national_years():
-    """Dossiers du Bac national, un par année (la plus récente d'abord) ; les sujets sans année à part (year=None)."""
+    """Dossiers du Bac national, un par année (la plus récente d'abord) ; les sujets sans année à part (year=None).
+    `filieres` (15/12/2026, Natsu : « d'abord choisir sa filière, puis filtrer par date ») : une entrée par niveau qui a
+    des sujets, dans l'ordre du programme, avec son nombre de sujets et ses années (nombre de sujets par année)."""
     from apps.things.models import Content
     rows = (Content.objects.filter(type='exam', is_national_exam=True).order_by()
-            .values('id', 'national_year', 'class_levels__name').distinct())
+            .values('id', 'national_year', 'class_levels__id', 'class_levels__name').distinct())
     years = {}
+    filieres = {}
     for r in rows:
         y = years.setdefault(r['national_year'], {'ids': set(), 'levels': set()})
         y['ids'].add(r['id'])
         if r['class_levels__name']:
             y['levels'].add(r['class_levels__name'])
+            f = filieres.setdefault(r['class_levels__id'], {'name': r['class_levels__name'], 'ids': set(), 'years': {}})
+            f['ids'].add(r['id'])
+            f['years'].setdefault(r['national_year'], set()).add(r['id'])
     order = {lv.name: lv.order for lv in ClassLevel.objects.all()}
-    out = [{'year': year, 'count': len(v['ids']), 'levels': sorted(v['levels'], key=lambda n: (order.get(n, 99), n))}
-           for year, v in years.items()]
-    out.sort(key=lambda y: (y['year'] is None, -(y['year'] or 0)))
-    return {'subject': _subject_name(), 'years': out}
+    out = _annees_triees([{'year': year, 'count': len(v['ids']),
+                           'levels': sorted(v['levels'], key=lambda n: (order.get(n, 99), n))}
+                          for year, v in years.items()])
+    out_f = [{'id': lid, 'name': f['name'], 'slug': slug(f['name']), 'count': len(f['ids']),
+              'years': _annees_triees([{'year': y, 'count': len(ids)} for y, ids in f['years'].items()])}
+             for lid, f in filieres.items()]
+    out_f.sort(key=lambda f: (order.get(f['name'], 99), f['name']))
+    return {'subject': _subject_name(), 'years': out, 'filieres': out_f}
 
 
 def resolve(section, level_slug, chapter_slug=None, user=None):

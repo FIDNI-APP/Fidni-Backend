@@ -224,6 +224,25 @@ years = r.json().get('years', []) if r.status_code == 200 else []
 check('Bac national : une année par dossier, la plus récente d’abord, sans année à la fin',
       [(y['year'], y['count']) for y in years] == [(2023, 1), (2019, 1), (None, 1)], years)
 check('Bac national : niveaux de chaque année', years and years[0]['levels'] == ['2ème Bac SM', '2ème Bac PC/SVT'], years[:1])
+fil = r.json().get('filieres', []) if r.status_code == 200 else []
+check('Bac national : filières dans l’ordre du programme, sujets et années de chacune',
+      [(f['slug'], f['count'], [(y['year'], y['count']) for y in f['years']]) for f in fil]
+      == [('2eme-bac-sm', 3, [(2023, 1), (2019, 1), (None, 1)]), ('2eme-bac-pc-svt', 1, [(2023, 1)])]
+      and fil[0]['id'] == sm2.id and fil[0]['name'] == '2ème Bac SM', fil)
+from django.core.cache import cache as _cache  # noqa: E402
+_cache.clear()  # le sitemap est gardé une heure (cache_page)
+xml = cl.get('/sitemap.xml').content.decode()
+check('sitemap : une page par filière du Bac national', 'https://fidni.fr/exams/nationaux/2eme-bac-sm</loc>' in xml
+      and 'https://fidni.fr/exams/nationaux/2eme-bac-pc-svt</loc>' in xml and 'https://fidni.fr/exams/nationaux/2023</loc>' in xml)
+def _compte_chapitre(**extra):
+    rows = cl.get('/api/chapters/', {'class_level[]': sm2.id, 'content_type': 'exam', **extra}).json()
+    rows = rows.get('results', rows) if isinstance(rows, dict) else rows
+    return next((c['content_count'] for c in rows if c['id'] == lim.id), None)
+
+
+check('filtre Chapitre : compteurs du Bac national seul (national=1), des devoirs seuls (national=0)',
+      (_compte_chapitre(national=1), _compte_chapitre(national=0), _compte_chapitre()) == (3, 1, 4),
+      (_compte_chapitre(national=1), _compte_chapitre(national=0), _compte_chapitre()))
 r = cl.get('/api/contents/', {'type': 'exam', 'is_national_exam': 'true', 'national_year': 'aucune'})
 check('Bac national : sujets sans année (dossier à part)', ids(r) == {sans.id}, ids(r))
 r = cl.get('/api/contents/', {'type': 'exam', 'is_national_exam': 'true', 'national_year': '2023'})

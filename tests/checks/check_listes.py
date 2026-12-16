@@ -129,6 +129,27 @@ r = c.get('/api/contents/', {'type': 'exam', 'view': 'card'})
 row = next(x for x in r.data['results'] if x['id'] == sujet.id)
 check('mode Cartes : nombre de parties d’un examen sur tout l’énoncé (section_count)',
       row['section_count'] == 4 and len(row['json_content']['blocks']) == 6, row.get('section_count'))
+check('devoir : pas de synthèse par exercice (Bac national seulement)', 'exercices' not in row, row.get('exercices'))
+from apps.things.structure_utils import exam_exercises  # noqa: E402
+
+
+def _sujet(*parties):
+    return {'blocks': [b for i, (titre, declares, pts) in enumerate(parties) for b in (
+        {'id': f'p{i}', 'type': 'section', 'points': declares, 'content': {'html': f'<p>{titre}</p>'}},
+        *({'id': f'q{i}{j}', 'type': 'question', 'points': x} for j, x in enumerate(pts)))]}
+
+
+check('Bac national : parties regroupées par exercice, points additionnés, domaine lu dans le titre',
+      exam_exercises(_sujet(('Exercice 1 — Partie I', 2, [1, 1]), ('Exercice 1 — Partie II', 8, [8]),
+                            ('Exercice 2 — Nombres complexes', None, [3, 0.5]), ('Probl&egrave;me — Partie I', 6, [])))
+      == [{'nom': 'Exercice 1', 'domaine': None, 'points': 10}, {'nom': 'Exercice 2', 'domaine': 'Nombres complexes', 'points': 3.5},
+          {'nom': 'Problème', 'domaine': None, 'points': 6}])
+check('Bac national : titres d’une autre forme, pas de synthèse', exam_exercises(_sujet(('Première partie', 4, [4]))) == [])
+sujet.is_national_exam = True
+sujet.save()
+row = next(x for x in c.get('/api/contents/', {'type': 'exam', 'view': 'card'}).data['results'] if x['id'] == sujet.id)
+check('Bac national : exercices dans les cartes, même structure tronquée', [e['nom'] for e in row['exercices']]
+      == [f'Exercice {i}' for i in range(1, 5)], row.get('exercices'))
 sujet.delete()
 
 # ── user_progress (visiteur : null ; élève : une requête groupée)

@@ -29,6 +29,19 @@ CONTENT_TYPE_RELATED = {
 }
 
 
+def _filtre_national(request, related, content_type):
+    """Examens : `national=1` compte les sujets du Bac national, `national=0` les devoirs (15/12/2026) ;
+    sans paramètre, les deux (comme avant)."""
+    if content_type != 'exam':
+        return Q()
+    v = request.query_params.get('national', '')
+    if v in ('1', 'true'):
+        return Q(**{f'{related}__is_national_exam': True})
+    if v in ('0', 'false'):
+        return Q(**{f'{related}__is_national_exam': False})
+    return Q()
+
+
 #----------------------------PAGINATION-------------------------------
 
 
@@ -129,6 +142,7 @@ class SubfieldViewSet(viewsets.ReadOnlyModelViewSet):
         related = CONTENT_TYPE_RELATED.get(content_type_param)
         if related:
             count_filter = Q(**{f'{related}__type': content_type_param})
+            count_filter &= _filtre_national(self.request, related, content_type_param)
             if class_level_ids:
                 count_filter &= Q(**{f'{related}__class_levels__id__in': class_level_ids})
             if subject_ids:
@@ -179,6 +193,7 @@ class TheoremViewSet(viewsets.ReadOnlyModelViewSet):
         related = CONTENT_TYPE_RELATED.get(content_type_param)
         if related:
             count_filter = Q(**{f'{related}__type': content_type_param})
+            count_filter &= _filtre_national(self.request, related, content_type_param)
             if class_level_ids:
                 count_filter &= Q(**{f'{related}__class_levels__id__in': class_level_ids})
             if subject_ids:
@@ -229,6 +244,7 @@ class ChapterViewSet(viewsets.ReadOnlyModelViewSet):
         related = CONTENT_TYPE_RELATED.get(content_type_param)
         if related:
             count_filter = Q(**{f'{related}__type': content_type_param})
+            count_filter &= _filtre_national(self.request, related, content_type_param)
             if class_level_ids:
                 count_filter &= Q(**{f'{related}__class_levels__id__in': class_level_ids})
             if subject_ids:

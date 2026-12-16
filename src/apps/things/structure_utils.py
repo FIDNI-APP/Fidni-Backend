@@ -62,6 +62,44 @@ def get_section_count(structure: dict) -> int:
     )
 
 
+def exam_exercises(structure: dict) -> list[dict]:
+    """Sujet du Bac national (16/12/2026) : ses exercices, parties regroupées (« Exercice 1 — Partie I » et « — Partie II »
+    = un seul exercice), avec domaine (« Nombres complexes », None si les parties ne le disent pas) et points.
+    Vide si un titre n'a pas cette forme. Même lecture côté front : components/content/national/sujetNational.ts."""
+    import html as _html
+    import re
+    out, parties = [], {}
+    courant = None
+    for b in (structure or {}).get('blocks', []) or []:
+        if b.get('type') == 'section':
+            titre = re.sub(r'<[^>]+>', ' ', (b.get('content') or {}).get('html') or '')
+            titre = ' '.join(_html.unescape(titre).split())
+            m = re.match(r'^(Exercice\s*\d+|Probl[eè]me)\s*(?:[—–:-]\s*(.+))?$', titre, re.IGNORECASE)
+            if not m:
+                return []
+            n = re.search(r'\d+', m.group(1))
+            nom = f'Exercice {n.group()}' if n else 'Problème'
+            if nom not in parties:
+                parties[nom] = []
+                out.append({'nom': nom, 'domaine': None, 'points': 0})
+            if m.group(2):
+                parties[nom].append(m.group(2).strip())
+            courant = {'ligne': next(x for x in out if x['nom'] == nom), 'declares': float(b.get('points') or 0), 'lus': 0.0}
+            courant['ligne']['points'] += courant['declares']
+        elif b.get('type') == 'question' and courant:
+            # Les points des questions priment sur ceux annoncés par la partie.
+            pts = get_total_points({'blocks': [b]})
+            ligne = courant['ligne']
+            ligne['points'] += pts - (courant['declares'] if pts and not courant['lus'] else 0)
+            courant['lus'] += pts
+    for ligne in out:
+        noms = parties[ligne['nom']]
+        if noms and not any(re.match(r'partie\b', x, re.IGNORECASE) for x in noms):
+            ligne['domaine'] = ', '.join(noms)
+        ligne['points'] = round(ligne['points'], 2)
+    return out
+
+
 
 # --------------------------------------------------------------------------- indication (« Méthode »)
 # Une solution commence par « <p><strong>Méthode :</strong> l'idée</p> » (règle de rédaction de l'import et de

@@ -93,6 +93,8 @@ ACTIONS = {
     'connexion-google',   # bouton « Continuer avec Google » utilisé
     # Dossiers des listes (10/10/2026) : Maths › niveau › chapitre, Bac national par année.
     'dossier-niveau', 'dossier-chapitre', 'dossier-annee',
+    # Bac national par filière (15/12/2026) : filière ouverte ou changée, une année, un intervalle d'années.
+    'dossier-filiere', 'bac-filiere', 'bac-annee', 'bac-periode', 'bac-synthese',
     # Devoirs par semestre et par numéro (16/11/2026) : dossier ouvert, rangement choisi sur la page d'un niveau.
     'dossier-devoir', 'devoirs-par-numero', 'devoirs-par-chapitre', 'recherche-liste',
     # Filtres des listes (exercices, examens, leçons) : un filtre ajouté, le tri, « Tout effacer ».
