@@ -51,8 +51,7 @@ def type_devoir(titre: str, national: bool = False):
 
 # ───────────── Rangement par semestre et par numéro (Natsu, 16/11/2026) ─────────────
 # Les élèves cherchent « le DS n° 2 du semestre 1 », pas un chapitre : sur la page d'un niveau, les devoirs sont
-# rangés par semestre puis par numéro (hubs.py `devoirs`), les chapitres restant un second choix. Au Maroc, la
-# numérotation repart à 1 à chaque semestre (« devoir n° 1 du semestre 2 »).
+# rangés par semestre puis par numéro (hubs.py `devoirs`), les chapitres restant un second choix.
 
 # Genres numérotés comme un devoir surveillé : un devoir maison (ou libre) n° 1 va avec le DS n° 1 (Natsu, 17/11/2026) ;
 # un bac blanc va dans « Autres devoirs ».
@@ -84,9 +83,21 @@ def semestre_de_periode(periode: str):
     return int(m.group(1)) if m and m.group(1) in '12' else None
 
 
-def rang(titre: str, periodes=()):
-    """(semestre, numéro) d'un devoir de classe. Semestre : titre, puis mois, puis période du programme de son chapitre
-    (`periodes`, dernier chapitre d'abord), sinon 1. Numéro : None pour un devoir non numéroté (« Autres devoirs »)."""
+# Nombre de devoirs du 1er semestre par niveau (Natsu, 17/12/2026 : « que 3 devoirs au 1er semestre pour la 2ème Bac PC,
+# et 4 pour SM »). La numérotation court sur l'année : le n° 5 de 2ème Bac SM est le premier du semestre 2. Un numéro
+# n'est donc jamais dans les deux semestres. Tronc commun : le n° 3 est l'examen normalisé de janvier.
+DEVOIRS_SEMESTRE_1 = {'Tronc commun Sciences': 3, '1ère Bac SM': 4, '2ème Bac SM': 4, '2ème Bac PC/SVT': 3}
+
+
+def _semestre_ecrit(titre: str):
+    """1 ou 2 si le titre écrit « semestre 1 », « S2 »… (le mois ne compte pas)."""
+    return next((sem for sem, motif in _SEMESTRE if motif.search(titre or '')), None)
+
+
+def rang(titre: str, periodes=(), niveau: str = ''):
+    """(semestre, numéro) d'un devoir de classe. Numéro : None pour un devoir non numéroté (« Autres devoirs »).
+    Semestre d'un devoir numéroté : son numéro, d'après `niveau` (DEVOIRS_SEMESTRE_1). Sinon : titre, puis mois, puis
+    période du programme de son chapitre (`periodes`, dernier chapitre d'abord), sinon 1."""
     td = type_devoir(titre) or {}
     numero = td.get('numero') if td.get('genre') in GENRES_NUMEROTES else None
     # « CC2 », « DS 3 », « Devoir n° 1 » (sans « surveillé ») : numérotés aussi, sauf un bac blanc.
@@ -94,6 +105,15 @@ def rang(titre: str, periodes=()):
         m = _NUMERO_COURT.search(titre or '')
         numero = int(m.group(1) or m.group(2)) if m else None
     sem = semestre_du_titre(titre)
+    maxi = DEVOIRS_SEMESTRE_1.get(niveau)
+    if numero and maxi:
+        if numero > maxi:
+            return 2, numero
+        # Professeur qui repart à 1 au semestre 2 (« n° 1 du semestre 2 », « n° 1 (mars 2026) ») : à la suite de ceux du
+        # semestre 1. Le dernier du semestre 1 donné en retard (« n° 3 (février 2021) ») garde son numéro.
+        if sem == 2 and (numero < maxi or _semestre_ecrit(titre) == 2):
+            return 2, maxi + numero
+        return 1, numero
     if sem is None:
         sem = next((s for s in map(semestre_de_periode, periodes) if s), None) or 1
     return sem, numero
