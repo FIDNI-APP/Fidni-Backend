@@ -7,7 +7,7 @@ from apps.caracteristics.theoremes import ajouter_au_contenu
 from apps.users.serializers import AuthorSerializer
 from apps.caracteristics.serializers import ChapterSerializer, ClassLevelSerializer, SubjectSerializer, SubfieldSerializer, TheoremSerializer
 from apps.uploads.serializers import FileAttachmentSerializer
-from .structure_utils import get_total_points, get_item_count, get_section_count
+from .structure_utils import exam_exercises, get_total_points, get_item_count, get_section_count
 import logging
 
 logger = logging.getLogger('django')
@@ -294,6 +294,8 @@ class ContentListSerializer(serializers.ModelSerializer):
         data['item_count'] = get_item_count(json_content)
         # Parties d'un examen : lues par la carte, dont la structure est tronquée en mode Cartes (view=card).
         data['section_count'] = get_section_count(json_content)
+        if instance.is_national_exam:
+            data['exercices'] = exam_exercises(json_content)
         data['expected_minutes'] = expected_minutes(json_content)
         _enseignants_et_devoir(self, instance, data)
         return data
