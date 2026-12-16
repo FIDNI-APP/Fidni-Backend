@@ -291,7 +291,7 @@ def _rangs_devoirs(level):
     rangs = {}
     for cid, d in par_id.items():
         d['chapitres'].sort(reverse=True)  # dernier chapitre du programme d'abord
-        rangs[cid] = rang(d['titre'], [p for _, _, p in d['chapitres']])
+        rangs[cid] = rang(d['titre'], [p for _, _, p in d['chapitres']], level.name)
 
     # Devoirs numérotés, par chapitre principal : [(ordre du chapitre, semestre, numéro)].
     numerotes = [(par_id[cid]['chapitres'][0][0], par_id[cid]['chapitres'][0][1], sem, num)
@@ -427,6 +427,11 @@ def resolve(section, level_slug, chapter_slug=None, user=None):
     from apps.things.devoir import lire_slug_devoir
     devoir = lire_slug_devoir(chapter_slug) if section == 'exams' and chapter_slug else None
     if devoir:
+        # Ancienne adresse d'un numéro rangé dans l'autre semestre (17/12/2026) : on y conduit.
+        sem, numero = devoir
+        if numero and not ids_devoir(level, sem, numero) and ids_devoir(level, 3 - sem, numero):
+            from apps.things.devoir import slug_devoir
+            return {'redirect': f'{hub_url(section, level)}/{slug_devoir(3 - sem, numero)}'}
         return _resolve_devoir(section, level, chapters, *devoir, user=user)
     chapter = None
     if chapter_slug:

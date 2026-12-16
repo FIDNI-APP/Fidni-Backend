@@ -57,6 +57,21 @@ check('rang : devoir maison ou libre numéroté → même numéro que le DS',
       and rang('Devoir libre n° 1 — 2ème Bac SM (Lycée Riad Ezzahia) : limites') == (1, 1))
 check('rang : sans mois, période du chapitre', rang('Devoir surveillé n° 2 — M. X', ['Semestre 2 (semaines 1–3)']) == (2, 2)
       and rang('Devoir surveillé n° 2 — M. X') == (1, 2))
+# Un numéro = un seul semestre (Natsu, 17/12/2026 : 3 devoirs au semestre 1 en 2ème Bac PC/SVT, 4 en SM).
+PC, SM, TC = '2ème Bac PC/SVT', '2ème Bac SM', 'Tronc commun Sciences'
+check('numéro unique : PC n° 4 et 5 → semestre 2, sans mois ou avec',
+      rang('Devoir surveillé n° 4 — 2ème Bac PC/SVT (2018-2019)', ['Semestre 1'], PC) == (2, 4)
+      and rang('Devoir surveillé n° 4 — 2ème Bac PC/SVT (mars 2016)', (), PC) == (2, 4)
+      and rang('Devoir surveillé n° 5 — 2ème Bac PC/SVT (2018)', ['Semestre 1'], PC) == (2, 5)
+      and rang('Devoir surveillé n° 4 — 2ème Bac PC/SVT (janvier 2018)', (), PC) == (2, 4))
+check('numéro unique : PC n° 3 → semestre 1', rang('Devoir surveillé n° 3 — 2ème Bac PC/SVT', ['Semestre 2'], PC) == (1, 3))
+check('numéro unique : SM n° 4 → semestre 1, n° 5 → semestre 2',
+      rang('Devoir surveillé n° 4 — 2ème Bac SM (janvier 2026)', (), SM) == (1, 4)
+      and rang('Devoir surveillé n° 5 — 2ème Bac SM (2008-2009)', ['Semestre 1'], SM) == (2, 5))
+check('numérotation qui repart au semestre 2 : à la suite',
+      rang('Devoir n° 1 du 2ème semestre', (), SM) == (2, 5) and rang('Devoir surveillé n° 1 (mars 2026)', (), PC) == (2, 4))
+check('dernier devoir du semestre 1 donné en février : garde son numéro',
+      rang('Devoir surveillé n° 3 (février 2021)', (), TC) == (1, 3))
 check('période : premier semestre cité', semestre_de_periode('Semestre 1 (semaines 12–15) puis semestre 2') == 1)
 check('adresse d\'un dossier', lire_slug_devoir('devoir-2-semestre-1') == (1, 2)
       and lire_slug_devoir('autres-devoirs-semestre-2') == (2, None)
@@ -104,29 +119,32 @@ check('niveau : devoirs rangés par semestre', [g['semestre'] for g in dv] == [1
 s1 = dv[0]['folders'] if dv else []
 check('semestre 1 : n° 1 (avec le devoir maison n° 1), n° 2 (avec le devoir sans numéro sur les suites), puis le bac blanc',
       [(f['name'], f['count']) for f in s1]
-      == [('Devoir surveillé n° 1', 2), ('Devoir surveillé n° 2', 3), ('Autres devoirs', 1)], s1)
+      == [('Devoir surveillé n° 1', 2), ('Devoir surveillé n° 2', 4 if s2 else 3), ('Autres devoirs', 1)], s1)
 check('adresse du dossier', s1 and s1[1]['url'] == '/exams/niveau/2eme-bac-sm/devoir-2-semestre-1', s1)
 s2f = dv[1]['folders'] if len(dv) > 1 else []
-check('semestre 2 : février et devoir sans mois d\'un chapitre du semestre 2',
-      [(f['numero'], f['count']) for f in s2f] == ([(1, 1), (2, 1)] if s2 else [(1, 1)]), s2f)
+check('semestre 2 : le n° 1 de février vient après les 4 du semestre 1', [(f['numero'], f['count']) for f in s2f] == [(5, 1)], s2f)
+nums = [f['numero'] for g in dv for f in g['folders'] if f['numero']]
+check('aucun numéro dans les deux semestres', len(nums) == len(set(nums)), nums)
+r = cl.get('/api/hubs/', {'section': 'exams', 'level': '2eme-bac-sm', 'chapter': 'devoir-5-semestre-1'}).json()
+check('ancienne adresse : conduit à l\'autre semestre', r == {'redirect': '/exams/niveau/2eme-bac-sm/devoir-5-semestre-2'}, r)
 check('Bac national exclu', sum(f['count'] for g in dv for f in g['folders']) == (8 if s2 else 7))
 check('exercices : pas de devoirs', cl.get('/api/hubs/', {'section': 'exercises', 'level': '2eme-bac-sm'}).json().get('devoirs') is None)
 
 r = cl.get('/api/hubs/', {'section': 'exams', 'level': '2eme-bac-sm', 'chapter': 'devoir-2-semestre-1'})
 d = r.json()
-check('dossier : 200, textes', r.status_code == 200 and d['count'] == 3
+check('dossier : 200, textes', r.status_code == 200 and d['count'] == (4 if s2 else 3)
       and d['h1'] == 'Devoir surveillé n° 2 du semestre 1 – 2ème Bac SM' and d['chapter'] is None, d)
 check('dossier : chapitres de ses devoirs (filtre)', sorted(c['name'] for c in d['devoir']['chapters'])
-      == sorted([lim.name, suites.name]), d.get('devoir'))
+      == sorted([lim.name, suites.name] + ([s2.name] if s2 else [])), d.get('devoir'))
 check('dossier inconnu des exercices : 404',
       cl.get('/api/hubs/', {'section': 'exercises', 'level': '2eme-bac-sm', 'chapter': 'devoir-2-semestre-1'}).status_code == 404)
-vide = cl.get('/api/hubs/', {'section': 'exams', 'level': '2eme-bac-sm', 'chapter': 'devoir-5-semestre-2'}).json()
+vide = cl.get('/api/hubs/', {'section': 'exams', 'level': '2eme-bac-sm', 'chapter': 'devoir-8-semestre-2'}).json()
 check('dossier vide : non indexé', vide['count'] == 0 and not vide['indexable'])
 
 # ── Liste et compteurs
 r = cl.get('/api/contents/', {'type': 'exam', 'class_levels': sm2.id, 'is_national_exam': 'false', 'devoir': 'devoir-2-semestre-1'})
 ids = sorted(x['id'] for x in r.json()['results'])
-check('liste : seulement les devoirs du dossier', ids == sorted([b.id, c2.id, autre.id]), ids)
+check('liste : seulement les devoirs du dossier', ids == sorted([b.id, c2.id, autre.id] + ([sans_mois.id] if s2 else [])), ids)
 r = cl.get('/api/contents/', {'type': 'exam', 'class_levels': sm2.id, 'devoir': 'devoir-2-semestre-1', 'chapters[]': lim.id})
 check('liste : dossier + chapitre', [x['id'] for x in r.json()['results']] == [c2.id])
 r = cl.get('/api/contents/', {'type': 'exam', 'devoir': 'devoir-2-semestre-1'})
@@ -148,9 +166,9 @@ check('sitemap : dossiers de devoirs', '/exams/niveau/2eme-bac-sm/devoir-2-semes
 # ── Devoir sans numéro sur un chapitre sans devoir numéroté : le chapitre numéroté le plus proche du programme
 from apps.caracteristics.hubs import _rangs_devoirs  # noqa: E402
 ordre = {ch.name: (programme.chapitre(sm2.name, ch.name) or {}).get('ordre') or 0 for ch in chapitres}
-numerotes = {lim.name: [(1, 1), (1, 1), (1, 2), (2, 1)], suites.name: [(1, 2)]}
+numerotes = {lim.name: [(1, 1), (1, 1), (1, 2), (2, 5)], suites.name: [(1, 2)]}
 if s2:
-    numerotes[s2.name] = [(2, 2)]
+    numerotes[s2.name] = [(1, 2)]
 autre_ch = next(ch for ch in chapitres if ch.name not in numerotes and ordre.get(ch.name))
 ecart = min(abs(ordre[n] - ordre[autre_ch.name]) for n in numerotes)
 proche_nom = min((n for n in numerotes if abs(ordre[n] - ordre[autre_ch.name]) == ecart), key=lambda n: ordre[n])
@@ -160,7 +178,7 @@ check('sans numéro, chapitre sans devoir numéroté : celui du chapitre le plus
       _rangs_devoirs(sm2)[proche.id] == attendu, (autre_ch.name, proche_nom, _rangs_devoirs(sm2)[proche.id], attendu))
 # Semestre écrit dans le titre : seulement les devoirs numérotés de ce semestre (ici le n° 1 de février sur lim).
 mars = make('Devoir surveillé — 2ème Bac SM (mars 2025)', lim)
-check('sans numéro, semestre du titre respecté', _rangs_devoirs(sm2)[mars.id] == (2, 1), _rangs_devoirs(sm2)[mars.id])
+check('sans numéro, semestre du titre respecté', _rangs_devoirs(sm2)[mars.id] == (2, 5), _rangs_devoirs(sm2)[mars.id])
 
 print(f'{sum(results)}/{len(results)} vérifications réussies')
 sys.exit(0 if all(results) else 1)
