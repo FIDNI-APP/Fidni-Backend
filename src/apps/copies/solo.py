@@ -105,11 +105,13 @@ def soumettre(request):
                             statut__in=(Copie.EN_ATTENTE, Copie.EN_COURS)).exists():
         return _err('Une de tes copies est déjà en cours de correction : attends qu’elle soit finie.', 409)
     pages = []
-    try:
-        for f in fichiers:
+    for i, f in enumerate(fichiers, 1):
+        try:
             pages += images.pages(f.read(), f.name, f.content_type, limite=settings.COPIES_PAGES_MAX - len(pages))
-    except images.FichierRefuse as exc:
-        return _err(str(exc))
+        except images.FichierRefuse as exc:
+            # Dire QUEL fichier bloque : avec plusieurs photos, « Image illisible. » seul ne disait rien.
+            nom = f.name if len(fichiers) == 1 else f'Photo {i} ({f.name})'
+            return _err(f'{nom} : {exc}')
     if not pages:
         return _err('Aucune page lisible.')
     with transaction.atomic():
