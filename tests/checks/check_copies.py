@@ -704,6 +704,28 @@ check('suppression par l’élève : copie, évaluation et scans effacés',
 c_ad.delete(f'/api/pilotage/correction-ia/acces/{eleve_t.id}/')
 check('retrait du droit', not AccesCorrection.objects.filter(user=eleve_t).exists())
 
+# ---------------------------------------------------------------- photos de téléphone (HEIC, 20/12/2026)
+# Une élève a eu quatre « Image illisible » d'affilée le 30/11/2026 : ses photos étaient en HEIC, acceptées puis
+# illisibles pour Pillow. pillow-heif les ouvre désormais, même sans extension ni type annoncé.
+from pillow_heif import register_heif_opener  # noqa: E402
+from apps.copies import images  # noqa: E402
+
+register_heif_opener()
+_b = io.BytesIO()
+Image.new('RGB', (3024, 4032), 'white').save(_b, format='HEIF')
+HEIC = _b.getvalue()
+_p = images.pages(HEIC, 'IMG_0412.HEIC', 'image/heic')
+check('photo HEIC d’iPhone : une page JPEG réduite', len(_p) == 1 and _p[0][0][:3] == b'\xff\xd8\xff'
+      and max(_p[0][1], _p[0][2]) == settings.COPIES_IMAGE_COTE)
+check('photo HEIC sans extension ni type (certains Android) : reconnue',
+      len(images.pages(HEIC, 'image', 'application/octet-stream')) == 1)
+try:
+    images.pages(b'\x00' * 200, 'IMG_1.HEIC', 'image/heic')
+    _msg = ''
+except images.FichierRefuse as exc:
+    _msg = str(exc)
+check('fichier abîmé : toujours refusé proprement', _msg == 'Image illisible.')
+
 # ---------------------------------------------------------------- reprise
 Copie.objects.filter(pk=copie_s.pk).update(statut=Copie.EN_COURS, heartbeat=None)
 traitement.reprendre()

@@ -31,6 +31,7 @@ django-storages==1.14.6
 # ── Features ────────────────────────────────────────────────────────────────
 openai==1.58.1          # AI correction
 Pillow==13.0.0          # image handling (uploads)
+pillow-heif==1.9.0      # photos HEIC/HEIF des téléphones (copies corrigées par l’IA)
 pymupdf==1.28.2         # IA (Pilotage) : nombre de pages, découpe des figures d'un PDF
 openpyxl==3.1.5         # copies des élèves : export des notes au format Excel
 pypandoc_binary==1.17   # IA (Pilotage) : lecture des documents Word (formules → LaTeX)
