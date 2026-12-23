@@ -47,19 +47,33 @@ f = {'format':'fidni-fiche/1','cle':'exemple-atelier','type':'exercice','titre':
      'blocs':[{'type':'question','html':'<p>Calculer une intégrale.</p>','solution':'<p>Une primitive suffit.</p>',
                'difficulte':'facile','theoremes':[]}]}
 original = b'%PDF-1.4 exemple'
-def envoyer(action, avec_source=True):
+def envoyer(action, avec_source=True, **champs):
     data = io.BytesIO()
     with zipfile.ZipFile(data,'w') as z:
         z.writestr('fiche.json', json.dumps(f))
         if avec_source:
             z.writestr('document/serie.pdf', original)
-    return client.post('/api/atelier/fiches/' + action + '/', {'fiche':SimpleUploadedFile('fiche.zip',data.getvalue())})
+    return client.post('/api/atelier/fiches/' + action + '/', {'fiche':SimpleUploadedFile('fiche.zip',data.getvalue()), **champs})
 assert 'apercu' in envoyer('verifier').json()
+assert envoyer('verifier').json()['brouillon'] is None
 assert envoyer('deposer', False).status_code == 400
 first = envoyer('deposer').json()['id']
 assert envoyer('deposer').json()['id'] == first
 job = IAJob.objects.get(pk=first)
 assert job.created_by == admin and bytes(job.files.get().data) == original and Content.objects.count() == 0
+# Modifié à la main dans l'éditeur : un nouveau dépôt ne l'efface pas sans accord.
+assert envoyer('verifier').json()['brouillon'] == {'id': first, 'modifie': False, 'version': None}
+job.result['editions'] = {f['cle']: {'title': 'Titre du professeur', 'json_content': {'blocks': []}, 'par': 'prof-test'}}
+job.save()
+vu = envoyer('verifier').json()['brouillon']
+assert vu['modifie'] and vu['version']['title'] == 'Titre du professeur'
+refus = envoyer('deposer')
+assert refus.status_code == 400 and 'modifié à la main' in refus.json()['detail']
+job.refresh_from_db()
+assert job.result['editions']
+assert envoyer('deposer', ecraser='1').json()['id'] == first
+job.refresh_from_db()
+assert not job.result.get('editions')
 admin.is_superuser = False
 admin.save()
 assert client.get('/api/atelier/etat/').status_code == 401
