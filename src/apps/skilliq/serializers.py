@@ -10,7 +10,7 @@ class SkillQuestionSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = SkillQuestion
-        fields = ['id', 'question', 'options', 'difficulty', 'nb_bonnes']
+        fields = ['id', 'question', 'options', 'difficulty', 'nb_bonnes', 'defi']
 
     def get_nb_bonnes(self, obj):
         return len(obj.bonnes())

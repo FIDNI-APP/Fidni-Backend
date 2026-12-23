@@ -1,0 +1,141 @@
+{
+ "niveau": "1ère Bac SM",
+ "chapitres": [
+  {
+   "chapitre": "Logique mathématique",
+   "questions": [
+    {
+     "question": "$a$, $b$, $c$ sont dans $[0\\,;1]$. Pour montrer que l’un des nombres $a(1 - b)$, $b(1 - c)$, $c(1 - a)$ est inférieur ou égal à $\\dfrac{1}{4}$, on suppose qu’ils sont tous strictement plus grands que $\\dfrac{1}{4}$. D’où vient la contradiction ?",
+     "bonne": "Leur produit dépasse $\\dfrac{1}{64}$, alors que $a(1 - a)\\,b(1 - b)\\,c(1 - c) \\leq \\dfrac{1}{64}$.",
+     "distracteurs": [
+      "Leur somme dépasse $\\dfrac{3}{4}$, alors que $a + b + c \\leq \\dfrac{3}{4}$.",
+      "Leur produit dépasse $\\dfrac{1}{64}$, alors que $abc \\leq \\dfrac{1}{64}$.",
+      "On obtient $a > \\dfrac{1}{4}$, $b > \\dfrac{1}{4}$ et $c > \\dfrac{1}{4}$, ce qui est impossible."
+     ],
+     "explication": "Le produit des trois nombres se regroupe en $a(1 - a) \\times b(1 - b) \\times c(1 - c)$, et $t(1 - t) \\leq \\dfrac{1}{4}$ car $\\left(t - \\dfrac{1}{2}\\right)^2 \\geq 0$. Donc il est à la fois $> \\dfrac{1}{64}$ et $\\leq \\dfrac{1}{64}$. Pièges : rien n’empêche $a$, $b$ et $c$ de dépasser $\\dfrac{1}{4}$ ; il faut regrouper autrement les facteurs.",
+     "difficulte": "hard",
+     "cible": "Exercice #67, question 2 : 33 % de réussite.",
+     "theoremes": [
+      "Raisonnement par l'absurde"
+     ],
+     "defi": true
+    },
+    {
+     "question": "On place $n + 1$ réels $x_1, \\dots, x_{n+1}$ dans $[0\\,;1]$ ($n \\in \\mathbb{N}^*$). Quel raisonnement prouve qu’il existe $i \\neq j$ tels que $|x_i - x_j| \\leq \\dfrac{1}{n}$ ?",
+     "bonne": "On partage $[0\\,;1]$ en $n$ intervalles de longueur $\\dfrac{1}{n}$ : l’un d’eux contient au moins deux des réels.",
+     "distracteurs": [
+      "On partage $[0\\,;1]$ en $n + 1$ intervalles : chacun contient exactement un des réels.",
+      "La distance moyenne entre deux réels de $[0\\,;1]$ est $\\dfrac{1}{n}$.",
+      "On prend $x_k = \\dfrac{k - 1}{n}$ : l’écart entre deux voisins est $\\dfrac{1}{n}$."
+     ],
+     "explication": "Il y a $n + 1$ réels pour $n$ intervalles. Si chaque intervalle en contenait au plus un, il y aurait au plus $n$ réels : contradiction. Donc deux réels sont dans le même intervalle, à une distance au plus $\\dfrac{1}{n}$. Pièges : vérifier un exemple ne prouve pas la propriété pour tous les choix.",
+     "difficulte": "hard",
+     "cible": "DS n° 1 d’octobre 2022, question 19 : 33 % de réussite.",
+     "theoremes": [
+      "Raisonnement par l'absurde"
+     ],
+     "defi": true
+    }
+   ]
+  },
+  {
+   "chapitre": "Ensembles et applications",
+   "questions": [
+    {
+     "question": "$A$, $B$, $C$ sont trois parties de $E$ avec $A \\subset C$. Pourquoi $(A \\cap B) \\cup (B \\cap C) = B \\cap C$ ?",
+     "bonne": "$A \\cap B \\subset B \\cap C$, et si $X \\subset Y$, alors $X \\cup Y = Y$.",
+     "distracteurs": [
+      "$A \\cap B = B \\cap C$, car $A \\subset C$.",
+      "$A \\cap B \\subset B \\cap C$, et si $X \\subset Y$, alors $X \\cup Y = X$.",
+      "$(A \\cap B) \\cup (B \\cap C) = A \\cap B \\cap C$, et $A \\cap C = C$."
+     ],
+     "explication": "Si $x \\in A \\cap B$, alors $x \\in A \\subset C$ et $x \\in B$, donc $x \\in B \\cap C$. La réunion d’une partie et d’un ensemble qui la contient est le plus grand des deux. Pièges : une inclusion n’est pas une égalité ; $A \\subset C$ donne $A \\cap C = A$ et $A \\cup C = C$.",
+     "difficulte": "hard",
+     "cible": "Exercice #289, question 2 : aucune bonne réponse.",
+     "theoremes": [
+      "Opérations sur les ensembles et lois de De Morgan"
+     ],
+     "defi": true
+    },
+    {
+     "question": "$f$ et $g$ sont définies de $\\mathbb{N}$ dans $\\mathbb{N}$ par $f(n) = 2n$, $g(n) = \\dfrac{n}{2}$ si $n$ est pair et $g(n) = \\dfrac{n - 1}{2}$ si $n$ est impair. Que peut-on conclure ?",
+     "bonne": "$g \\circ f = \\mathrm{Id}_{\\mathbb{N}}$, mais $f$ n’est pas bijective.",
+     "distracteurs": [
+      "$g \\circ f = \\mathrm{Id}_{\\mathbb{N}}$, donc $g = f^{-1}$.",
+      "$f \\circ g = \\mathrm{Id}_{\\mathbb{N}}$, mais $g \\circ f \\neq \\mathrm{Id}_{\\mathbb{N}}$.",
+      "$g \\circ f = f \\circ g = \\mathrm{Id}_{\\mathbb{N}}$."
+     ],
+     "explication": "$g(f(n)) = g(2n) = n$, mais $f(g(3)) = f(1) = 2 \\neq 3$. Donc $f$ est injective sans être surjective : aucun impair n’est atteint. Pièges : pour avoir $g = f^{-1}$, il faut les deux égalités $g \\circ f = \\mathrm{Id}$ et $f \\circ g = \\mathrm{Id}$.",
+     "difficulte": "hard",
+     "cible": "Exercice #258, question 4 : 33 % de réussite.",
+     "theoremes": [
+      "Caractérisation d'une injection, d'une surjection, d'une bijection",
+      "Application réciproque d'une bijection"
+     ],
+     "defi": true
+    }
+   ]
+  },
+  {
+   "chapitre": "Généralités sur les fonctions",
+   "questions": [
+    {
+     "question": "Soit $f(x) = x + \\dfrac{1}{x}$ sur $\\mathbb{R}^*$. Que vaut $f(\\mathbb{R}^*)$ ?",
+     "bonne": "$\\left]-\\infty\\,;-2\\right] \\cup \\left[2\\,;+\\infty\\right[$",
+     "distracteurs": [
+      "$\\left[2\\,;+\\infty\\right[$",
+      "$\\mathbb{R}^*$",
+      "$\\mathbb{R}$"
+     ],
+     "explication": "Pour $x > 0$, $x + \\dfrac{1}{x} - 2 = \\dfrac{(x - 1)^2}{x} \\geq 0$, et tout $y \\geq 2$ est atteint, car $x^2 - yx + 1 = 0$ a pour discriminant $y^2 - 4 \\geq 0$. $f$ est impaire : on complète par symétrie. Pièges : oublier les $x$ négatifs ; $1$, par exemple, n’a pas d’antécédent.",
+     "difficulte": "hard",
+     "cible": "DS n° 2 de 2026, « En déduire f(ℝ*) » : 31 % de réussite.",
+     "theoremes": [
+      "Extremums d'une fonction",
+      "Fonctions paires et impaires"
+     ],
+     "defi": true
+    },
+    {
+     "question": "Soit $f(x) = x^2 + 2x$. Que vaut l’image directe $f([-2\\,;1])$ ?",
+     "bonne": "$[-1\\,;3]$",
+     "distracteurs": [
+      "$[0\\,;3]$",
+      "$[-2\\,;3]$",
+      "$\\left[0\\,;+\\infty\\right[$"
+     ],
+     "explication": "$f(x) = (x + 1)^2 - 1$ : $f$ décroît sur $[-2\\,;-1]$ de $0$ à $-1$, puis croît sur $[-1\\,;1]$ de $-1$ à $3$. Donc $f([-2\\,;1]) = [-1\\,;3]$. Pièges : calculer seulement $f(-2) = 0$ et $f(1) = 3$ oublie le minimum atteint en $-1$, à l’intérieur de l’intervalle.",
+     "difficulte": "hard",
+     "cible": "DS n° 2 de préparation, « déterminer l’image directe f([−2, 1]) » : 32 % de réussite.",
+     "theoremes": [
+      "Extremums d'une fonction",
+      "Sens de variation et taux de variation"
+     ],
+     "defi": true
+    }
+   ]
+  },
+  {
+   "chapitre": "Barycentre dans le plan",
+   "questions": [
+    {
+     "question": "$ABC$ est un triangle et $J$ le barycentre de $\\{(A\\,;1),(B\\,;1),(C\\,;2)\\}$. Les droites $(BJ)$ et $(AC)$ se coupent en $K$. Alors $K$ est le barycentre de :",
+     "bonne": "$\\{(A\\,;1),(C\\,;2)\\}$",
+     "distracteurs": [
+      "$\\{(A\\,;2),(C\\,;1)\\}$",
+      "$\\{(A\\,;1),(C\\,;1)\\}$",
+      "$\\{(A\\,;1),(C\\,;3)\\}$"
+     ],
+     "explication": "Soit $G$ le barycentre de $\\{(A\\,;1),(C\\,;2)\\}$ : $G \\in (AC)$. Par associativité, $J$ est le barycentre de $\\{(G\\,;3),(B\\,;1)\\}$, donc $G \\in (BJ)$. Donc $G = K$. Pièges : chaque point garde son propre coefficient ; $K$ n’est pas le milieu de $[AC]$, il est plus proche de $C$.",
+     "difficulte": "hard",
+     "cible": "Exercice #389 : 50 % de réussite.",
+     "theoremes": [
+      "Associativité du barycentre",
+      "Barycentre de deux points et alignement"
+     ],
+     "defi": true
+    }
+   ]
+  }
+ ]
+}

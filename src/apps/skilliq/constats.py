@@ -276,7 +276,7 @@ def _propre(s):
 def controler(q, type_quiz=COURS):
     """Question du fichier → (champs SkillQuestion, None) ou (None, raison du refus).
     Une bonne réponse : {"question", "bonne", "distracteurs": [3], "explication", "difficulte", "cible",
-    "theoremes": [noms exacts]}.
+    "theoremes": [noms exacts], "defi": true (facultatif : posée à la fin du quiz, étiquette « Défi »)}.
     Plusieurs bonnes réponses (16/10/2026) : "bonnes": [2 ou plus] au lieu de "bonne", et des "distracteurs" ;
     3 à 6 réponses en tout (typiquement 2 bonnes + 3 distracteurs). L'élève doit cocher toutes les bonnes.
     `type_quiz` : longueurs admises (LONGUEURS)."""
@@ -317,7 +317,8 @@ def controler(q, type_quiz=COURS):
     justes = sorted(reponses.index(b) for b in bonnes)
     return {'question': question, 'options': reponses, 'correct_answer': justes[0],
             'correct_answers': justes if len(justes) > 1 else [],
-            'difficulty': difficulte, 'explanation': explication[:2000], 'motif': _propre(q.get('cible'))[:1000]}, None
+            'difficulty': difficulte, 'explanation': explication[:2000], 'motif': _propre(q.get('cible'))[:1000],
+            'defi': q.get('defi') is True}, None
 
 
 def _cle(s):

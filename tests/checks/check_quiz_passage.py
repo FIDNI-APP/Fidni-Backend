@@ -264,6 +264,28 @@ check('constats du quiz : réussite et « bonnes » réponses (plusieurs)', lign
       and all(b in ligne['bonne'] for b in BONNES) and ligne['eleves'] == 3, cq)
 User.objects.filter(username__startswith='multi_').delete()  # la suite ne compte que les élèves du début
 
+# ── Défis (23/12/2026) : posés à la fin du quiz, signalés, comptés avant de commencer
+from apps.skilliq import tirage  # noqa: E402
+SkillQuestion.objects.filter(pk__in=[QS[0].pk, QS[1].pk]).update(defi=True)
+en_ligne = tirage.disponibles(sm, lim.id)
+nb_defis = sum(q.defi for q in en_ligne)
+check('défis toujours à la fin du tirage', nb_defis >= 1 and all(
+    [q.defi for q in tirage.tirer(en_ligne)] == [False] * (len(en_ligne) - nb_defis) + [True] * nb_defis
+    for _ in range(20)), nb_defis)
+cl_f = eleve('defi_f')[1]
+r = cl_f.get(url)
+check('le quiz servi dit quelles questions sont des défis', [x['defi'] for x in r.data['questions']][-nb_defis:]
+      == [True] * nb_defis, r.data['questions'])
+r = v(cl_f, r.data['questions'][-1]['id'], 0)
+check('correction : défi signalé', r.data.get('defi') is True, r.data)
+r = cl_f.get('/api/skill-assessments/contenu/')
+c = r.data['cours'].get(str(lim.id), {})
+check('contenu des quiz : théorèmes et nombre de défis, aucune question', r.status_code == 200
+      and c.get('defis') == nb_defis and tvi.name in c.get('theoremes', []) and set(c) == {'theoremes', 'defis'}, r.data)
+SkillQuestion.objects.filter(chapter=lim, class_level=sm).update(a_relire=True)
+check('contenu : rien des questions à relire', str(lim.id) not in cl_f.get('/api/skill-assessments/contenu/').data['cours'])
+User.objects.filter(username='defi_f').delete()
+
 # ── Données personnelles
 check('export RGPD : passage en cours inclus', 'skilliq.QuizEnCours' in export_user_data(u))
 u.delete()

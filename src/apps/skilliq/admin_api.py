@@ -39,7 +39,7 @@ def _question(q):
             'correct_answers': q.bonnes(),
             'difficulty': q.difficulty, 'explanation': q.explanation, 'en_ligne': q.is_active,
             'source': q.source, 'a_relire': q.a_relire, 'motif': q.motif, 'updated_at': q.updated_at.isoformat(),
-            'niveau': q.class_level_id, 'type': q.type,
+            'niveau': q.class_level_id, 'type': q.type, 'defi': q.defi,
             'theoremes': [{'id': th.id, 'name': th.name} for th in q.theorems.all()]}
 
 
@@ -108,6 +108,10 @@ def _valider(data, partiel=False):
         out['difficulty'] = d
     if 'explanation' in data or not partiel:
         out['explanation'] = str(data.get('explanation') or '').strip()[:TEXTE_MAX]
+    if 'defi' in data:
+        if not isinstance(data['defi'], bool):
+            err['defi'] = 'true ou false.'
+        out['defi'] = data['defi']
     if 'en_ligne' in data:
         if not isinstance(data['en_ligne'], bool):
             err['en_ligne'] = 'true ou false.'

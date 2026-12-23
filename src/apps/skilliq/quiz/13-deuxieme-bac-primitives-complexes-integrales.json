@@ -1,0 +1,1050 @@
+{
+ "niveaux": [
+  "2ème Bac SM",
+  "2ème Bac PC/SVT"
+ ],
+ "chapitres": [
+  {
+   "chapitre": "Fonctions primitives",
+   "questions": [
+    {
+     "question": "$F$ et $G$ sont deux primitives d’une même fonction $f$ sur un intervalle $I$. Que peut-on affirmer ?",
+     "bonne": "$G - F$ est constante sur $I$.",
+     "distracteurs": [
+      "$G = F$ sur $I$.",
+      "$G - F$ est une fonction affine, pas forcément constante.",
+      "$G' - F'$ est une constante non nulle."
+     ],
+     "explication": "$(G - F)' = f - f = 0$ sur l’intervalle $I$. Donc $G - F$ est constante : $G(x) = F(x) + c$. Pièges : il y a une infinité de primitives, une pour chaque constante $c$ ; c’est la différence qui est constante, et $G' - F' = 0$.",
+     "difficulte": "easy",
+     "cible": "Exercices #513 et #624 : deux primitives d’une même fonction.",
+     "theoremes": [
+      "Primitive d'une fonction continue sur un intervalle"
+     ]
+    },
+    {
+     "question": "Quelle condition suffit pour que $f$ admette des primitives sur un intervalle $I$ ?",
+     "bonne": "$f$ est continue sur $I$.",
+     "distracteurs": [
+      "$f$ est définie sur $I$.",
+      "$f$ est bornée sur $I$.",
+      "$f$ est positive sur $I$."
+     ],
+     "explication": "Théorème du cours : toute fonction continue sur un intervalle $I$ admet des primitives sur $I$. Pièges : la fonction égale à $0$ pour $x < 0$ et à $1$ pour $x \\geq 0$ est définie, bornée et positive sur $\\mathbb{R}$, mais elle n’a pas de primitive sur $\\mathbb{R}$ ; ces conditions ne suffisent donc pas.",
+     "difficulte": "easy",
+     "cible": "Programme : existence des primitives.",
+     "theoremes": [
+      "Primitive d'une fonction continue sur un intervalle"
+     ]
+    },
+    {
+     "question": "Quelle fonction est une primitive de $f(x) = \\dfrac{1}{\\sqrt{x}} + 3x^2$ sur $\\left]0\\,;+\\infty\\right[$ ?",
+     "bonne": "$F(x) = 2\\sqrt{x} + x^3$",
+     "distracteurs": [
+      "$F(x) = \\sqrt{x} + x^3$",
+      "$F(x) = 2\\sqrt{x} + 6x$",
+      "$F(x) = -\\dfrac{1}{2x\\sqrt{x}} + 6x$"
+     ],
+     "explication": "$\\left(\\sqrt{x}\\right)' = \\dfrac{1}{2\\sqrt{x}}$, donc $\\left(2\\sqrt{x}\\right)' = \\dfrac{1}{\\sqrt{x}}$, et $\\left(x^3\\right)' = 3x^2$. Donc $F(x) = 2\\sqrt{x} + x^3$. Pièges : oublier le facteur $2$ devant $\\sqrt{x}$ ; $6x$ est la dérivée de $3x^2$, pas une primitive. On vérifie toujours en dérivant $F$.",
+     "difficulte": "easy",
+     "cible": "Exercices #769 et #809 : primitives usuelles.",
+     "theoremes": [
+      "Primitives des fonctions usuelles"
+     ]
+    },
+    {
+     "question": "Quelle fonction est une primitive de $f(x) = \\cos 3x$ sur $\\mathbb{R}$ ?",
+     "bonne": "$F(x) = \\dfrac{1}{3}\\sin 3x$",
+     "distracteurs": [
+      "$F(x) = 3\\sin 3x$",
+      "$F(x) = -\\dfrac{1}{3}\\sin 3x$",
+      "$F(x) = \\sin 3x$"
+     ],
+     "explication": "$(\\sin 3x)' = 3\\cos 3x$. Donc il faut diviser par $3$ : $F(x) = \\dfrac{1}{3}\\sin 3x$. Pièges : multiplier par $3$, c’est dériver ; le signe moins apparaît pour une primitive de $\\sin$, pas de $\\cos$.",
+     "difficulte": "easy",
+     "cible": "Exercices #773 et #804 : primitives de cos(ax + b).",
+     "theoremes": [
+      "Primitives des fonctions usuelles"
+     ]
+    },
+    {
+     "question": "Quelle fonction est une primitive de $f(x) = x\\left(x^2 + 1\\right)^3$ sur $\\mathbb{R}$ ?",
+     "bonne": "$F(x) = \\dfrac{\\left(x^2 + 1\\right)^4}{8}$",
+     "distracteurs": [
+      "$F(x) = \\dfrac{\\left(x^2 + 1\\right)^4}{4}$",
+      "$F(x) = \\dfrac{\\left(x^2 + 1\\right)^4}{2}$",
+      "$F(x) = \\dfrac{x^2\\left(x^2 + 1\\right)^4}{8}$"
+     ],
+     "explication": "Avec $u = x^2 + 1$ et $u' = 2x$ : $f = \\dfrac{1}{2}u'u^3$, donc $F = \\dfrac{1}{2} \\times \\dfrac{u^4}{4} = \\dfrac{u^4}{8}$. Pièges : le facteur $\\dfrac{1}{2}$, car $x = \\dfrac{1}{2} \\times 2x$ ; une primitive d’un produit n’est pas le produit des primitives.",
+     "difficulte": "medium",
+     "cible": "Exercices #771 et #802 : reconnaître u′uⁿ.",
+     "theoremes": [
+      "Primitives des fonctions usuelles"
+     ]
+    },
+    {
+     "question": "Quelle fonction est une primitive de $f(x) = \\dfrac{2x + 1}{\\left(x^2 + x + 1\\right)^2}$ sur $\\mathbb{R}$ ?",
+     "bonne": "$F(x) = -\\dfrac{1}{x^2 + x + 1}$",
+     "distracteurs": [
+      "$F(x) = \\dfrac{1}{x^2 + x + 1}$",
+      "$F(x) = -\\dfrac{1}{3\\left(x^2 + x + 1\\right)^3}$",
+      "$F(x) = \\dfrac{x^2 + x}{\\left(x^2 + x + 1\\right)^2}$"
+     ],
+     "explication": "$f$ est de la forme $\\dfrac{u'}{u^2}$ avec $u = x^2 + x + 1$, qui ne s’annule pas. Donc $F = -\\dfrac{1}{u}$. Pièges : $\\left(\\dfrac{1}{u}\\right)' = -\\dfrac{u'}{u^2}$, d’où le signe moins ; l’exposant $2$ au dénominateur descend à $1$, il ne monte pas à $3$.",
+     "difficulte": "medium",
+     "cible": "Exercices #772 et #806 : reconnaître u′/u².",
+     "theoremes": [
+      "Primitives des fonctions usuelles"
+     ]
+    },
+    {
+     "question": "Quelle est la primitive $F$ sur $\\mathbb{R}$ de $f(x) = 6x^2 - 2x + 1$ qui vérifie $F(1) = 0$ ?",
+     "bonne": "$F(x) = 2x^3 - x^2 + x - 2$",
+     "distracteurs": [
+      "$F(x) = 2x^3 - x^2 + x$",
+      "$F(x) = 2x^3 - x^2 + x + 2$",
+      "$F(x) = 2x^3 - x^2 + x - 1$"
+     ],
+     "explication": "Les primitives de $f$ sont les fonctions $2x^3 - x^2 + x + c$. $F(1) = 2 - 1 + 1 + c = 2 + c = 0$, donc $c = -2$. Pièges : oublier la constante ; se tromper de signe en résolvant $2 + c = 0$. On contrôle en calculant $F(1)$.",
+     "difficulte": "medium",
+     "cible": "Exercice #770, question 1 : 33 % de réussite.",
+     "theoremes": [
+      "Primitive prenant une valeur donnée en un point",
+      "Primitives des fonctions usuelles"
+     ]
+    },
+    {
+     "question": "Quelle est la primitive $G$ sur $\\mathbb{R}$ de $g(x) = \\cos x - 2\\sin x$ qui vérifie $G\\left(\\dfrac{\\pi}{2}\\right) = 1$ ?",
+     "bonne": "$G(x) = \\sin x + 2\\cos x$",
+     "distracteurs": [
+      "$G(x) = \\sin x - 2\\cos x$",
+      "$G(x) = -\\sin x + 2\\cos x + 2$",
+      "$G(x) = \\sin x + 2\\cos x + 1$"
+     ],
+     "explication": "Une primitive de $\\cos$ est $\\sin$, et une primitive de $-2\\sin$ est $2\\cos$ : $G(x) = \\sin x + 2\\cos x + c$. $G\\left(\\dfrac{\\pi}{2}\\right) = 1 + 0 + c = 1$, donc $c = 0$. Pièges : $\\sin x - 2\\cos x$ vaut aussi $1$ en $\\dfrac{\\pi}{2}$, mais sa dérivée est $\\cos x + 2\\sin x$ ; il faut dériver pour contrôler les signes.",
+     "difficulte": "medium",
+     "cible": "Exercice #770, question 2 : 33 % de réussite.",
+     "theoremes": [
+      "Primitive prenant une valeur donnée en un point",
+      "Primitives des fonctions usuelles"
+     ]
+    },
+    {
+     "question": "Quelle fonction est une primitive de $f(x) = \\tan^2 x$ sur $\\left]-\\dfrac{\\pi}{2}\\,;\\dfrac{\\pi}{2}\\right[$ ?",
+     "bonne": "$F(x) = \\tan x - x$",
+     "distracteurs": [
+      "$F(x) = \\dfrac{\\tan^3 x}{3}$",
+      "$F(x) = \\tan x$",
+      "$F(x) = \\tan x + x$"
+     ],
+     "explication": "$\\tan^2 x = (1 + \\tan^2 x) - 1$, et la dérivée de $\\tan$ est $1 + \\tan^2$. Donc $F(x) = \\tan x - x$. Pièges : $\\dfrac{\\tan^3 x}{3}$ a pour dérivée $(1 + \\tan^2 x)\\tan^2 x$ ; on fait apparaître $1 + \\tan^2 x$, puis on corrige avec $-1$.",
+     "difficulte": "medium",
+     "cible": "Exercices #774 et #817 : primitives avec la tangente.",
+     "theoremes": [
+      "Primitives des fonctions usuelles"
+     ]
+    },
+    {
+     "question": "Quelle fonction est une primitive de $f(x) = |x|$ sur $\\mathbb{R}$ ?",
+     "bonne": "$F(x) = \\dfrac{x\\,|x|}{2}$",
+     "distracteurs": [
+      "$F(x) = \\dfrac{x^2}{2}$",
+      "$F(x) = x\\,|x|$",
+      "Aucune : $f$ n’est pas dérivable en $0$."
+     ],
+     "explication": "Pour $x \\geq 0$, $F(x) = \\dfrac{x^2}{2}$, de dérivée $x$ ; pour $x \\leq 0$, $F(x) = -\\dfrac{x^2}{2}$, de dérivée $-x$ ; et $F'(0) = 0$. Donc $F' = f$ sur $\\mathbb{R}$. Pièges : $\\dfrac{x^2}{2}$ a pour dérivée $x$, pas $|x|$ ; une fonction continue a des primitives même si elle n’est pas dérivable.",
+     "difficulte": "medium",
+     "cible": "Exercices #784 et #811 : primitive d’une valeur absolue.",
+     "theoremes": [
+      "Primitives des fonctions usuelles"
+     ]
+    },
+    {
+     "question": "Quelle fonction est une primitive de $g(x) = \\dfrac{1 + \\tan^2 x}{\\tan^2 x}$ sur $\\left]0\\,;\\dfrac{\\pi}{2}\\right[$ ?",
+     "bonne": "$G(x) = -\\dfrac{1}{\\tan x}$",
+     "distracteurs": [
+      "$G(x) = \\dfrac{1}{\\tan x}$",
+      "$G(x) = x + \\tan x$",
+      "$G(x) = -\\dfrac{1}{3\\tan^3 x}$"
+     ],
+     "explication": "Avec $u = \\tan x$, $u' = 1 + \\tan^2 x$ : $g = \\dfrac{u'}{u^2}$. Donc $G = -\\dfrac{1}{u} = -\\dfrac{1}{\\tan x}$. Pièges : voir la forme $\\dfrac{u'}{u^2}$ avant de séparer la fraction ; ne pas oublier le signe moins.",
+     "difficulte": "hard",
+     "cible": "Exercice #774, question 3 : 50 % de réussite.",
+     "theoremes": [
+      "Primitives des fonctions usuelles"
+     ],
+     "defi": true
+    },
+    {
+     "question": "$f$ est continue et impaire sur $\\mathbb{R}$. Que peut-on dire de ses primitives sur $\\mathbb{R}$ ?",
+     "bonne": "Elles sont toutes paires.",
+     "distracteurs": [
+      "Elles sont toutes impaires.",
+      "Une seule est paire : celle qui s’annule en $0$.",
+      "Elles ne sont ni paires ni impaires en général."
+     ],
+     "explication": "Soit $F$ une primitive et $h(x) = F(-x) - F(x)$. $h'(x) = -f(-x) - f(x) = f(x) - f(x) = 0$, donc $h$ est constante, et $h(0) = 0$. Donc $F(-x) = F(x)$. Pièges : ajouter une constante à une fonction paire la laisse paire ; c’est pour $f$ paire qu’une seule primitive, nulle en $0$, est impaire.",
+     "difficulte": "hard",
+     "cible": "Exercice #787, question 2 : 33 % de réussite.",
+     "theoremes": [
+      "Primitive d'une fonction continue sur un intervalle"
+     ],
+     "defi": true
+    },
+    {
+     "question": "Quelle fonction est une primitive de $h(x) = \\dfrac{1}{\\sqrt[3]{(x - 1)^2}}$ sur $\\left]1\\,;+\\infty\\right[$ ?",
+     "bonne": "$H(x) = 3\\sqrt[3]{x - 1}$",
+     "distracteurs": [
+      "$H(x) = \\dfrac{1}{3}\\sqrt[3]{x - 1}$",
+      "$H(x) = 3\\sqrt[3]{(x - 1)^2}$",
+      "$H(x) = -\\dfrac{3}{5}(x - 1)^{-\\frac{5}{3}}$"
+     ],
+     "explication": "$h(x) = (x - 1)^{-\\frac{2}{3}}$. On ajoute $1$ à l’exposant : $-\\dfrac{2}{3} + 1 = \\dfrac{1}{3}$, puis on divise par $\\dfrac{1}{3}$. Donc $H(x) = 3(x - 1)^{\\frac{1}{3}} = 3\\sqrt[3]{x - 1}$. Pièges : diviser par $\\dfrac{1}{3}$, c’est multiplier par $3$ ; retirer $1$ à l’exposant, c’est dériver.",
+     "difficulte": "hard",
+     "cible": "Exercice #775, question 1 : 54 % de réussite.",
+     "theoremes": [
+      "Primitives des fonctions usuelles"
+     ],
+     "defi": true
+    },
+    {
+     "question": "Quelles fonctions sont des primitives de $f(x) = 2\\sin x\\cos x$ sur $\\mathbb{R}$ ?",
+     "bonnes": [
+      "$x \\mapsto \\sin^2 x$",
+      "$x \\mapsto -\\cos^2 x$"
+     ],
+     "distracteurs": [
+      "$x \\mapsto \\cos^2 x$",
+      "$x \\mapsto -2\\sin x\\cos x$",
+      "$x \\mapsto \\sin^2 x + \\cos^2 x$"
+     ],
+     "explication": "$(\\sin^2 x)' = 2\\cos x\\sin x$ et $(-\\cos^2 x)' = -2 \\times (-\\sin x)\\cos x = 2\\sin x\\cos x$. Donc les deux conviennent : leur différence $\\sin^2 x + \\cos^2 x = 1$ est constante. Pièges : deux primitives peuvent avoir des écritures très différentes ; $\\sin^2 x + \\cos^2 x$ est constante, sa dérivée est nulle.",
+     "difficulte": "medium",
+     "cible": "Exercices #783 et #813 : primitives de produits de sinus et cosinus.",
+     "theoremes": [
+      "Primitives des fonctions usuelles"
+     ]
+    },
+    {
+     "question": "Soit $f$ continue sur un intervalle $I$, $F$ une primitive de $f$ sur $I$ et $a \\in I$. Quelles affirmations sont vraies ?",
+     "bonnes": [
+      "$F$ est dérivable, donc continue sur $I$.",
+      "$x \\mapsto F(x) - F(a)$ est la primitive de $f$ sur $I$ qui s’annule en $a$."
+     ],
+     "distracteurs": [
+      "$x \\mapsto F(x) + x$ est une primitive de $f$ sur $I$.",
+      "Si $f$ est positive sur $I$, alors $F$ est positive sur $I$.",
+      "$F$ est la seule primitive de $f$ sur $I$."
+     ],
+     "explication": "$F' = f$ : $F$ est dérivable, donc continue. $F - F(a)$ a la même dérivée et vaut $0$ en $a$. Donc ces deux affirmations sont vraies. Pièges : $(F(x) + x)' = f(x) + 1$ ; si $f \\geq 0$, c’est $F$ qui est croissante, pas forcément positive.",
+     "difficulte": "medium",
+     "cible": "Exercices #785 et #815 : une primitive et ses propriétés.",
+     "theoremes": [
+      "Primitive d'une fonction continue sur un intervalle",
+      "Primitives des fonctions usuelles"
+     ]
+    }
+   ]
+  },
+  {
+   "chapitre": "Équations différentielles",
+   "questions": [
+    {
+     "question": "Quelles sont les solutions sur $\\mathbb{R}$ de l’équation $y' = 3y$ ?",
+     "bonne": "$y = Ce^{3x}$, avec $C \\in \\mathbb{R}$",
+     "distracteurs": [
+      "$y = e^{3x} + C$, avec $C \\in \\mathbb{R}$",
+      "$y = Ce^{-3x}$, avec $C \\in \\mathbb{R}$",
+      "$y = 3e^{x} + C$, avec $C \\in \\mathbb{R}$"
+     ],
+     "explication": "Les solutions de $y' = ay$ sont $x \\mapsto Ce^{ax}$. Donc ici $y = Ce^{3x}$. Pièges : la constante multiplie l’exponentielle, elle ne s’ajoute pas : avec $y = e^{3x} + C$, on a $y' = 3e^{3x} \\neq 3y$ si $C \\neq 0$ ; le signe moins apparaît seulement pour $y' + 3y = 0$.",
+     "difficulte": "easy",
+     "cible": "Exercices #1213 et #1217 : équation du premier ordre.",
+     "theoremes": [
+      "Équation y' = ay + b"
+     ]
+    },
+    {
+     "question": "Quelles sont les solutions sur $\\mathbb{R}$ de l’équation $y' = -2y + 6$ ?",
+     "bonne": "$y = Ce^{-2x} + 3$, avec $C \\in \\mathbb{R}$",
+     "distracteurs": [
+      "$y = Ce^{-2x} - 3$, avec $C \\in \\mathbb{R}$",
+      "$y = Ce^{-2x} + 6$, avec $C \\in \\mathbb{R}$",
+      "$y = Ce^{2x} + 3$, avec $C \\in \\mathbb{R}$"
+     ],
+     "explication": "Pour $y' = ay + b$, les solutions sont $Ce^{ax} - \\dfrac{b}{a}$. Ici $-\\dfrac{6}{-2} = 3$. Donc $y = Ce^{-2x} + 3$. Pièges : la solution constante vérifie $0 = -2y + 6$, soit $y = 3$ : c’est le contrôle le plus rapide.",
+     "difficulte": "easy",
+     "cible": "Exercice #1217 : y′ = ay + b.",
+     "theoremes": [
+      "Équation y' = ay + b"
+     ]
+    },
+    {
+     "question": "Quelle est la solution $f$ de $y' + 4y = 8$ telle que $f(0) = 1$ ?",
+     "bonne": "$f(x) = 2 - e^{-4x}$",
+     "distracteurs": [
+      "$f(x) = 2 - e^{4x}$",
+      "$f(x) = 2e^{-4x} - 1$",
+      "$f(x) = -2 + 3e^{-4x}$"
+     ],
+     "explication": "On écrit $y' = -4y + 8$ : $y = Ce^{-4x} + 2$. $f(0) = C + 2 = 1$, donc $C = -1$. Donc $f(x) = 2 - e^{-4x}$. Pièges : mettre d’abord l’équation sous la forme $y' = ay + b$, sinon le signe de $a$ est faux ; toutes les réponses valent $1$ en $0$, il faut aussi vérifier l’équation.",
+     "difficulte": "medium",
+     "cible": "Exercice #1220 : condition initiale.",
+     "theoremes": [
+      "Équation y' = ay + b"
+     ]
+    },
+    {
+     "question": "Quelle est la solution $u$ de $y' = 2y - 3$ telle que $u(0) = -3$ ?",
+     "bonne": "$u(x) = -\\dfrac{9}{2}e^{2x} + \\dfrac{3}{2}$",
+     "distracteurs": [
+      "$u(x) = -3e^{2x}$",
+      "$u(x) = -\\dfrac{3}{2}e^{2x} - \\dfrac{3}{2}$",
+      "$u(x) = -6e^{2x} + 3$"
+     ],
+     "explication": "$y = Ce^{2x} - \\dfrac{-3}{2} = Ce^{2x} + \\dfrac{3}{2}$. $u(0) = C + \\dfrac{3}{2} = -3$, donc $C = -\\dfrac{9}{2}$. Pièges : $C$ n’est pas $u(0)$ ; la constante est $-\\dfrac{b}{a}$, avec $b = -3$, donc $+\\dfrac{3}{2}$.",
+     "difficulte": "medium",
+     "cible": "Exercice #1214 : y′ = 2y − 3 et u(0) = −3.",
+     "theoremes": [
+      "Équation y' = ay + b"
+     ]
+    },
+    {
+     "question": "$f$ est dérivable sur $\\mathbb{R}$, $f'(x) = 2f(x)$ pour tout réel $x$ et $f(0) = 0$. Alors :",
+     "bonne": "$f$ est la fonction nulle.",
+     "distracteurs": [
+      "$f(x) = e^{2x}$",
+      "$f(x) = Ce^{2x}$, avec $C$ réel quelconque.",
+      "$f(x) = e^{2x} - 1$"
+     ],
+     "explication": "$f(x) = Ce^{2x}$ et $f(0) = C = 0$. Donc $f$ est nulle sur $\\mathbb{R}$. Pièges : une exponentielle ne s’annule jamais, seule la constante peut le faire ; $e^{2x} - 1$ s’annule en $0$, mais ne vérifie pas $f' = 2f$.",
+     "difficulte": "easy",
+     "cible": "Programme : unicité de la solution avec une condition initiale.",
+     "theoremes": [
+      "Équation y' = ay + b"
+     ]
+    },
+    {
+     "question": "Quelles sont les solutions sur $\\mathbb{R}$ de $y'' - 3y' + 2y = 0$ (avec $\\alpha, \\beta \\in \\mathbb{R}$) ?",
+     "bonne": "$y = \\alpha e^{x} + \\beta e^{2x}$",
+     "distracteurs": [
+      "$y = \\alpha e^{-x} + \\beta e^{-2x}$",
+      "$y = (\\alpha x + \\beta)e^{2x}$",
+      "$y = \\alpha\\left(e^{x} + e^{2x}\\right)$"
+     ],
+     "explication": "Équation caractéristique : $r^2 - 3r + 2 = 0$, de solutions $1$ et $2$. Donc $y = \\alpha e^{x} + \\beta e^{2x}$. Pièges : garder les signes de l’équation ; $(\\alpha x + \\beta)e^{rx}$ est le cas d’une racine double ; il faut deux constantes indépendantes.",
+     "difficulte": "easy",
+     "cible": "Exercices #1215, #1218 et #1221 : Δ > 0.",
+     "theoremes": [
+      "Équation y'' + ay' + by = 0"
+     ]
+    },
+    {
+     "question": "Quelles sont les solutions sur $\\mathbb{R}$ de $y'' - 4y' + 4y = 0$ (avec $\\alpha, \\beta \\in \\mathbb{R}$) ?",
+     "bonne": "$y = (\\alpha x + \\beta)e^{2x}$",
+     "distracteurs": [
+      "$y = \\alpha e^{2x} + \\beta e^{2x}$",
+      "$y = (\\alpha x + \\beta)e^{-2x}$",
+      "$y = \\alpha e^{2x} + \\beta e^{-2x}$"
+     ],
+     "explication": "$r^2 - 4r + 4 = (r - 2)^2$ : racine double $r = 2$. Donc $y = (\\alpha x + \\beta)e^{2x}$. Pièges : $\\alpha e^{2x} + \\beta e^{2x} = (\\alpha + \\beta)e^{2x}$ ne contient en fait qu’une seule constante, il manque les solutions en $xe^{2x}$.",
+     "difficulte": "medium",
+     "cible": "Exercice #1218 : Δ = 0.",
+     "theoremes": [
+      "Équation y'' + ay' + by = 0"
+     ]
+    },
+    {
+     "question": "Quelles sont les solutions sur $\\mathbb{R}$ de $y'' - 2y' + 5y = 0$ (avec $\\alpha, \\beta \\in \\mathbb{R}$) ?",
+     "bonne": "$y = e^{x}(\\alpha\\cos 2x + \\beta\\sin 2x)$",
+     "distracteurs": [
+      "$y = e^{2x}(\\alpha\\cos x + \\beta\\sin x)$",
+      "$y = e^{-x}(\\alpha\\cos 2x + \\beta\\sin 2x)$",
+      "$y = e^{x}(\\alpha\\cos 4x + \\beta\\sin 4x)$"
+     ],
+     "explication": "$r^2 - 2r + 5 = 0$ : $\\Delta = -16$, racines $1 \\pm 2i$. Donc la partie réelle $1$ va dans l’exponentielle, la partie imaginaire $2$ dans le cosinus et le sinus. Pièges : échanger les deux ; oublier de diviser $\\sqrt{16} = 4$ par $2$.",
+     "difficulte": "medium",
+     "cible": "Exercices #1218 et #1219 : Δ < 0.",
+     "theoremes": [
+      "Équation y'' + ay' + by = 0"
+     ]
+    },
+    {
+     "question": "Quelles sont les solutions sur $\\mathbb{R}$ de $y'' + 9y = 0$ (avec $\\alpha, \\beta \\in \\mathbb{R}$) ?",
+     "bonne": "$y = \\alpha\\cos 3x + \\beta\\sin 3x$",
+     "distracteurs": [
+      "$y = \\alpha e^{3x} + \\beta e^{-3x}$",
+      "$y = \\alpha\\cos 9x + \\beta\\sin 9x$",
+      "$y = (\\alpha x + \\beta)e^{-3x}$"
+     ],
+     "explication": "$r^2 + 9 = 0$ donne $r = \\pm 3i$ : partie réelle $0$, partie imaginaire $3$. Donc $y = \\alpha\\cos 3x + \\beta\\sin 3x$. Pièges : les exponentielles $e^{3x}$ et $e^{-3x}$ sont solutions de $y'' - 9y = 0$ ; on prend la racine carrée de $9$.",
+     "difficulte": "easy",
+     "cible": "Programme : y″ + ω²y = 0.",
+     "theoremes": [
+      "Équation y'' + ay' + by = 0"
+     ]
+    },
+    {
+     "question": "On sait que $y'' + ay' + by = 0$. Quelles données déterminent toujours une solution unique ?",
+     "bonne": "Les valeurs de $y(x_0)$ et de $y'(x_0)$ en un même point $x_0$.",
+     "distracteurs": [
+      "La valeur de $y(x_0)$ seulement.",
+      "Les limites de $y$ en $+\\infty$ et en $-\\infty$.",
+      "Aucune : il y a toujours une infinité de solutions."
+     ],
+     "explication": "La solution générale contient deux constantes, il faut donc deux conditions : $y(x_0)$ et $y'(x_0)$ donnent un système qui a une solution unique. Pièges : une seule condition suffit pour le premier ordre $y' = ay + b$, pas pour le second ordre.",
+     "difficulte": "medium",
+     "cible": "Exercices #1219 et #1220 : conditions initiales.",
+     "theoremes": [
+      "Équation y'' + ay' + by = 0"
+     ]
+    },
+    {
+     "question": "Quelles solutions de $y'' - y' - 2y = 0$ ont pour limite $0$ en $+\\infty$ ?",
+     "bonne": "Les fonctions $x \\mapsto \\beta e^{-x}$, avec $\\beta \\in \\mathbb{R}$",
+     "distracteurs": [
+      "Toutes les solutions.",
+      "La fonction nulle seulement.",
+      "Les fonctions $x \\mapsto \\alpha e^{2x}$, avec $\\alpha \\in \\mathbb{R}$"
+     ],
+     "explication": "$r^2 - r - 2 = (r - 2)(r + 1)$, donc $y = \\alpha e^{2x} + \\beta e^{-x}$. Si $\\alpha \\neq 0$, $e^{2x}$ l’emporte et $y$ tend vers $+\\infty$ ou $-\\infty$. Donc $\\alpha = 0$ et $y = \\beta e^{-x}$. Pièges : la fonction nulle convient, mais ce n’est pas la seule.",
+     "difficulte": "hard",
+     "cible": "Exercices #1215 et #1218 : équation du second ordre et limite.",
+     "theoremes": [
+      "Équation y'' + ay' + by = 0"
+     ],
+     "defi": true
+    },
+    {
+     "question": "On considère $(E) : y' - y = x + 1$. On cherche une solution de la forme $x \\mapsto ax + b$, puis on résout $z' = z$ avec $z = y - (ax + b)$. Quelles sont les solutions de $(E)$ ?",
+     "bonne": "$y = Ce^{x} - x - 2$, avec $C \\in \\mathbb{R}$",
+     "distracteurs": [
+      "$y = Ce^{x} - x - 1$, avec $C \\in \\mathbb{R}$",
+      "$y = Ce^{x} + x + 1$, avec $C \\in \\mathbb{R}$",
+      "$y = Ce^{x} + x + 2$, avec $C \\in \\mathbb{R}$"
+     ],
+     "explication": "$a - (ax + b) = x + 1$ pour tout $x$ : $a = -1$ et $a - b = 1$, donc $b = -2$. Puis $z = Ce^{x}$. Donc $y = Ce^{x} - x - 2$. Pièges : la dérivée de $ax + b$ est $a$, elle compte dans le terme constant ; la formule $-\\dfrac{b}{a}$ ne marche que si le second membre est constant.",
+     "difficulte": "hard",
+     "cible": "Exercice #1224 : y′ − y = x + 1, guidé par une solution particulière.",
+     "theoremes": [
+      "Équation y' = ay + b"
+     ],
+     "defi": true
+    },
+    {
+     "question": "$f$ et $g$ sont deux solutions de $(E) : y'' + 4y = 0$ sur $\\mathbb{R}$. Quelles fonctions sont aussi des solutions de $(E)$ ?",
+     "bonnes": [
+      "$x \\mapsto 3f(x) - g(x)$",
+      "$x \\mapsto f'(x)$"
+     ],
+     "distracteurs": [
+      "$x \\mapsto f(x) \\times g(x)$",
+      "$x \\mapsto f(x) + 1$",
+      "$x \\mapsto f(2x)$"
+     ],
+     "explication": "$(3f - g)'' + 4(3f - g) = 3(f'' + 4f) - (g'' + 4g) = 0$, et en dérivant $f'' + 4f = 0$ on obtient $(f')'' + 4f' = 0$. Donc ces deux fonctions conviennent. Pièges : $(f + 1)'' + 4(f + 1) = 4 \\neq 0$ ; un produit de solutions n’est pas une solution en général : $\\cos 2x\\sin 2x = \\dfrac{\\sin 4x}{2}$ ne convient pas.",
+     "difficulte": "medium",
+     "cible": "Exercice #1215 : opérations sur les solutions.",
+     "theoremes": [
+      "Équation y'' + ay' + by = 0"
+     ]
+    },
+    {
+     "question": "Soit $f$ une solution non constante de $y' = -y + 2$ sur $\\mathbb{R}$. Quelles affirmations sont vraies ?",
+     "bonnes": [
+      "$\\lim\\limits_{x \\to +\\infty} f(x) = 2$",
+      "$f$ est strictement monotone sur $\\mathbb{R}$."
+     ],
+     "distracteurs": [
+      "$\\lim\\limits_{x \\to +\\infty} f(x) = -2$",
+      "$f$ est bornée sur $\\mathbb{R}$.",
+      "$f(0) = 2$"
+     ],
+     "explication": "$f(x) = Ce^{-x} + 2$ avec $C \\neq 0$. Donc $f(x) \\to 2$ en $+\\infty$, et $f'(x) = -Ce^{-x}$ garde un signe constant. Pièges : $-\\dfrac{b}{a} = -\\dfrac{2}{-1} = 2$ ; en $-\\infty$, $e^{-x} \\to +\\infty$, donc $f$ n’est pas bornée ; $f(0) = C + 2 \\neq 2$.",
+     "difficulte": "medium",
+     "cible": "Exercices #1213 et #1217 : lire le comportement d’une solution.",
+     "theoremes": [
+      "Équation y' = ay + b"
+     ]
+    }
+   ]
+  },
+  {
+   "chapitre": "Nombres complexes",
+   "questions": [
+    {
+     "question": "Quelle est la forme algébrique de $z = \\dfrac{2 + i}{1 - i}$ ?",
+     "bonne": "$\\dfrac{1}{2} + \\dfrac{3}{2}i$",
+     "distracteurs": [
+      "$\\dfrac{3}{2} + \\dfrac{1}{2}i$",
+      "$1 + 3i$",
+      "$2 - i$"
+     ],
+     "explication": "On multiplie par le conjugué $1 + i$ : $\\dfrac{(2 + i)(1 + i)}{1^2 + 1^2} = \\dfrac{2 + 2i + i - 1}{2} = \\dfrac{1 + 3i}{2}$. Pièges : $i^2 = -1$ change la partie réelle ; ne pas oublier de diviser par $2$ ; on ne divise pas séparément les parties réelles et les parties imaginaires.",
+     "difficulte": "easy",
+     "cible": "Exercices #713 et #714 : quotient de complexes.",
+     "theoremes": [
+      "Conjugué d'un nombre complexe et propriétés"
+     ]
+    },
+    {
+     "question": "Pour tout nombre complexe $z$, quelles égalités sont vraies ?",
+     "bonnes": [
+      "$z\\,\\overline{z} = |z|^2$",
+      "$z - \\overline{z} = 2i\\,\\mathrm{Im}(z)$"
+     ],
+     "distracteurs": [
+      "$|z|^2 = z^2$",
+      "$z + \\overline{z} = 2\\,\\mathrm{Im}(z)$",
+      "$\\overline{iz} = i\\,\\overline{z}$"
+     ],
+     "explication": "Avec $z = x + iy$ : $z\\overline{z} = x^2 + y^2$ et $z - \\overline{z} = 2iy$. Donc ces deux égalités sont vraies. Pièges : $i^2 = -1$ mais $|i|^2 = 1$ ; $z + \\overline{z} = 2\\,\\mathrm{Re}(z)$ ; $\\overline{iz} = -i\\,\\overline{z}$, car le conjugué de $i$ est $-i$.",
+     "difficulte": "easy",
+     "cible": "Programme : propriétés du conjugué.",
+     "theoremes": [
+      "Conjugué d'un nombre complexe et propriétés"
+     ]
+    },
+    {
+     "question": "Quelle est une forme exponentielle de $z = -1 + i\\sqrt{3}$ ?",
+     "bonne": "$2e^{i\\frac{2\\pi}{3}}$",
+     "distracteurs": [
+      "$2e^{-i\\frac{\\pi}{3}}$",
+      "$2e^{i\\frac{5\\pi}{6}}$",
+      "$4e^{i\\frac{2\\pi}{3}}$"
+     ],
+     "explication": "$|z| = \\sqrt{1 + 3} = 2$, puis $\\cos\\theta = -\\dfrac{1}{2}$ et $\\sin\\theta = \\dfrac{\\sqrt{3}}{2}$. Donc $\\theta = \\dfrac{2\\pi}{3}$. Pièges : $\\tan\\theta = -\\sqrt{3}$ ne suffit pas, $-\\dfrac{\\pi}{3}$ donne l’opposé de $z$ ; le module est $\\sqrt{4}$, pas $4$.",
+     "difficulte": "easy",
+     "cible": "Exercices #715 et #967 : passer à la forme exponentielle.",
+     "theoremes": [
+      "Forme trigonométrique et exponentielle"
+     ]
+    },
+    {
+     "question": "Soit $z = -3e^{i\\frac{\\pi}{4}}$. Quels sont le module et un argument de $z$ ?",
+     "bonne": "Module $3$, argument $\\dfrac{5\\pi}{4}$",
+     "distracteurs": [
+      "Module $-3$, argument $\\dfrac{\\pi}{4}$",
+      "Module $3$, argument $\\dfrac{\\pi}{4}$",
+      "Module $3$, argument $-\\dfrac{\\pi}{4}$"
+     ],
+     "explication": "Un module est positif, et $-1 = e^{i\\pi}$. Donc $z = 3e^{i\\left(\\pi + \\frac{\\pi}{4}\\right)} = 3e^{i\\frac{5\\pi}{4}}$. Pièges : $-3e^{i\\frac{\\pi}{4}}$ n’est pas une forme exponentielle, car $-3 < 0$ ; le signe moins ajoute $\\pi$ à l’argument, il ne le change pas en son opposé.",
+     "difficulte": "medium",
+     "cible": "Exercice #711 : module et argument.",
+     "theoremes": [
+      "Forme trigonométrique et exponentielle"
+     ]
+    },
+    {
+     "question": "Que vaut $(1 + i)^{10}$ ?",
+     "bonne": "$32i$",
+     "distracteurs": [
+      "$-32i$",
+      "$32$",
+      "$1024i$"
+     ],
+     "explication": "$1 + i = \\sqrt{2}\\,e^{i\\frac{\\pi}{4}}$, donc $(1 + i)^{10} = \\left(\\sqrt{2}\\right)^{10} e^{i\\frac{10\\pi}{4}} = 32\\,e^{i\\frac{5\\pi}{2}} = 32i$. Pièges : $\\left(\\sqrt{2}\\right)^{10} = 2^5$, pas $2^{10}$ ; $\\dfrac{5\\pi}{2} = 2\\pi + \\dfrac{\\pi}{2}$, donc on trouve $i$ et non $-i$.",
+     "difficulte": "medium",
+     "cible": "Exercices #711 et #819 : puissances d’un complexe.",
+     "theoremes": [
+      "Formule de Moivre",
+      "Forme trigonométrique et exponentielle"
+     ]
+    },
+    {
+     "question": "$z$ et $z'$ sont deux nombres complexes non nuls. Quelles relations sont vraies modulo $2\\pi$ ?",
+     "bonnes": [
+      "$\\arg(zz') \\equiv \\arg z + \\arg z'$",
+      "$\\arg(\\overline{z}) \\equiv -\\arg z$"
+     ],
+     "distracteurs": [
+      "$\\arg(z + z') \\equiv \\arg z + \\arg z'$",
+      "$\\arg(-z) \\equiv -\\arg z$",
+      "$\\arg(z^2) \\equiv (\\arg z)^2$"
+     ],
+     "explication": "L’argument transforme un produit en somme, et le conjugué est le symétrique par rapport à l’axe réel. Pièges : il n’y a aucune formule pour $\\arg(z + z')$ ; $\\arg(-z) \\equiv \\arg z + \\pi$ ; $\\arg(z^2) \\equiv 2\\arg z$.",
+     "difficulte": "medium",
+     "cible": "Exercice #711 : propriétés de l’argument.",
+     "theoremes": [
+      "Module et argument : propriétés"
+     ]
+    },
+    {
+     "question": "Dans le plan complexe, quel est l’ensemble des points $M(z)$ tels que $|z - 2 + i| = 3$ ?",
+     "bonne": "Le cercle de centre $\\Omega(2 - i)$ et de rayon $3$",
+     "distracteurs": [
+      "Le cercle de centre $\\Omega(2 + i)$ et de rayon $3$",
+      "Le cercle de centre $\\Omega(-2 + i)$ et de rayon $3$",
+      "Le cercle de centre $\\Omega(2 - i)$ et de rayon $\\sqrt{3}$"
+     ],
+     "explication": "$z - 2 + i = z - (2 - i)$, donc $|z - 2 + i| = \\Omega M$ avec $\\Omega(2 - i)$. Donc $\\Omega M = 3$ : c’est un cercle. Pièges : écrire $z - \\omega$ avant de lire le centre ; le rayon est $3$, et non $\\sqrt{3}$.",
+     "difficulte": "easy",
+     "cible": "Exercices #718 et #824 : cercles.",
+     "theoremes": [
+      "Interprétation géométrique du module et de l'argument"
+     ]
+    },
+    {
+     "question": "$A$ et $B$ ont pour affixes $1$ et $-i$. Quel est l’ensemble des points $M(z)$ tels que $|z - 1| = |z + i|$ ?",
+     "bonne": "La médiatrice du segment $[AB]$",
+     "distracteurs": [
+      "Le cercle de diamètre $[AB]$",
+      "La droite $(AB)$",
+      "Le milieu du segment $[AB]$"
+     ],
+     "explication": "$|z - 1| = AM$ et $|z + i| = |z - (-i)| = BM$. Donc $AM = BM$ : $M$ décrit la médiatrice de $[AB]$. Pièges : $z + i$ correspond au point d’affixe $-i$ ; le milieu convient, mais ce n’est pas le seul point.",
+     "difficulte": "easy",
+     "cible": "Exercices #718 et #824 : médiatrice.",
+     "theoremes": [
+      "Interprétation géométrique du module et de l'argument"
+     ]
+    },
+    {
+     "question": "$A$, $B$ et $C$ sont trois points distincts d’affixes $a$, $b$ et $c$. Ils sont alignés si et seulement si :",
+     "bonne": "$\\dfrac{c - a}{b - a}$ est un nombre réel",
+     "distracteurs": [
+      "$\\dfrac{c - a}{b - a}$ est un imaginaire pur",
+      "$\\left|\\dfrac{c - a}{b - a}\\right| = 1$",
+      "$a + b + c = 0$"
+     ],
+     "explication": "Un argument de $\\dfrac{c - a}{b - a}$ est une mesure de $\\left(\\overrightarrow{AB}\\,,\\overrightarrow{AC}\\right)$. Alignés signifie que cet angle vaut $0$ ou $\\pi$ modulo $2\\pi$ : le quotient est réel. Pièges : imaginaire pur donne $(AB) \\perp (AC)$ ; module $1$ donne $AB = AC$.",
+     "difficulte": "easy",
+     "cible": "Exercices #821 et #970 : alignement.",
+     "theoremes": [
+      "Alignement et orthogonalité par les nombres complexes"
+     ]
+    },
+    {
+     "question": "$A$, $B$ et $C$ ont pour affixes $a$, $b$ et $c$, avec $\\dfrac{c - a}{b - a} = i$. Quelle est la nature du triangle $ABC$ ?",
+     "bonne": "Rectangle et isocèle en $A$",
+     "distracteurs": [
+      "Équilatéral",
+      "Rectangle et isocèle en $B$",
+      "Isocèle en $A$, mais pas rectangle"
+     ],
+     "explication": "$|i| = 1$ donne $AC = AB$, et $\\arg i = \\dfrac{\\pi}{2}$ donne $\\left(\\overrightarrow{AB}\\,,\\overrightarrow{AC}\\right) \\equiv \\dfrac{\\pi}{2}\\ [2\\pi]$. Donc $ABC$ est rectangle et isocèle en $A$. Pièges : le sommet est le point que l’on soustrait deux fois ; équilatéral demande un argument $\\pm\\dfrac{\\pi}{3}$.",
+     "difficulte": "medium",
+     "cible": "Exercices #966, #968 et #822 : nature d’un triangle.",
+     "theoremes": [
+      "Alignement et orthogonalité par les nombres complexes"
+     ]
+    },
+    {
+     "question": "Quelle est l’écriture complexe de la rotation de centre $\\Omega(1 + i)$ et d’angle $\\dfrac{\\pi}{2}$ ?",
+     "bonne": "$z' = iz + 2$",
+     "distracteurs": [
+      "$z' = iz + 1 + i$",
+      "$z' = -iz + 2i$",
+      "$z' = iz - 2$"
+     ],
+     "explication": "$z' - \\omega = e^{i\\frac{\\pi}{2}}(z - \\omega) = i(z - \\omega)$, donc $z' = iz + (1 - i)(1 + i) = iz + 2$. Pièges : la constante est $\\omega(1 - i)$, pas $\\omega$ ; on contrôle que $\\Omega$ est fixe : $i(1 + i) + 2 = 1 + i$ ; $-i$ correspond à l’angle $-\\dfrac{\\pi}{2}$.",
+     "difficulte": "medium",
+     "cible": "Exercices #822 et #969 : écriture d’une rotation.",
+     "theoremes": [
+      "Transformations du plan : translation, homothétie, rotation"
+     ]
+    },
+    {
+     "question": "Quelle est la transformation d’écriture complexe $z' = -2z + 6 - 3i$ ?",
+     "bonne": "L’homothétie de centre $\\Omega(2 - i)$ et de rapport $-2$",
+     "distracteurs": [
+      "L’homothétie de centre $\\Omega(6 - 3i)$ et de rapport $-2$",
+      "L’homothétie de centre $\\Omega(2 - i)$ et de rapport $2$",
+      "La rotation de centre $\\Omega(2 - i)$ et d’angle $\\pi$"
+     ],
+     "explication": "Le coefficient $-2$ est un réel différent de $0$ et de $1$ : c’est une homothétie de rapport $-2$. Centre : $\\omega = -2\\omega + 6 - 3i$, donc $\\omega = 2 - i$. Pièges : le centre est le point fixe, pas la constante ; une rotation demande un coefficient de module $1$.",
+     "difficulte": "medium",
+     "cible": "Exercices #823 et #761 : reconnaître une homothétie.",
+     "theoremes": [
+      "Transformations du plan : translation, homothétie, rotation"
+     ]
+    },
+    {
+     "question": "Quelles sont les solutions dans $\\mathbb{C}$ de l’équation $z^2 - 2z + 5 = 0$ ?",
+     "bonne": "$1 + 2i$ et $1 - 2i$",
+     "distracteurs": [
+      "$1 + 4i$ et $1 - 4i$",
+      "$2 + i$ et $2 - i$",
+      "$-1 + 2i$ et $-1 - 2i$"
+     ],
+     "explication": "$\\Delta = 4 - 20 = -16 = (4i)^2$. Donc $z = \\dfrac{2 \\pm 4i}{2} = 1 \\pm 2i$. Pièges : diviser aussi $4i$ par $2$ ; la somme des solutions doit valoir $2$ et leur produit $5$ : $(1 + 2i)(1 - 2i) = 1 + 4 = 5$.",
+     "difficulte": "easy",
+     "cible": "Exercices #717 et #818 : Δ < 0 dans ℂ.",
+     "theoremes": [
+      "Équations du second degré dans ℂ"
+     ]
+    },
+    {
+     "question": "Pour tout réel $x$, $\\cos^3 x$ est égal à :",
+     "bonne": "$\\dfrac{\\cos 3x + 3\\cos x}{4}$",
+     "distracteurs": [
+      "$\\dfrac{\\cos 3x + 3\\cos x}{8}$",
+      "$\\dfrac{3\\cos x - \\cos 3x}{4}$",
+      "$\\dfrac{\\cos 3x + \\cos x}{2}$"
+     ],
+     "explication": "$\\cos^3 x = \\left(\\dfrac{e^{ix} + e^{-ix}}{2}\\right)^3 = \\dfrac{(e^{3ix} + e^{-3ix}) + 3(e^{ix} + e^{-ix})}{8} = \\dfrac{2\\cos 3x + 6\\cos x}{8}$. Donc $\\cos^3 x = \\dfrac{\\cos 3x + 3\\cos x}{4}$. Pièges : $e^{i\\theta} + e^{-i\\theta} = 2\\cos\\theta$, d’où le $4$ ; on contrôle avec $x = 0$ : $\\dfrac{1 + 3}{4} = 1$.",
+     "difficulte": "medium",
+     "cible": "Exercice #820 : linéariser cos³x.",
+     "theoremes": [
+      "Formules d'Euler"
+     ]
+    },
+    {
+     "question": "Soit $z$ un nombre complexe tel que $|z| = 1$ et $z \\neq 1$. Que peut-on dire de $Z = \\dfrac{1 + z}{1 - z}$ ?",
+     "bonne": "$Z$ est un imaginaire pur (ou nul).",
+     "distracteurs": [
+      "$Z$ est un nombre réel.",
+      "$|Z| = 1$",
+      "$Z$ peut être n’importe quel nombre complexe."
+     ],
+     "explication": "$|z| = 1$ donne $\\overline{z} = \\dfrac{1}{z}$. Alors $\\overline{Z} = \\dfrac{1 + \\frac{1}{z}}{1 - \\frac{1}{z}} = \\dfrac{z + 1}{z - 1} = -Z$. Donc $Z$ est imaginaire pur. Pièges : avec $z = i$, $Z = \\dfrac{1 + i}{1 - i} = i$ ; avec $z = -1$, $Z = 0$, donc $|Z|$ ne vaut pas toujours $1$.",
+     "difficulte": "hard",
+     "cible": "Exercices #716 et #719 : (1 + z)/(1 − z).",
+     "theoremes": [
+      "Conjugué d'un nombre complexe et propriétés",
+      "Module et argument : propriétés"
+     ],
+     "defi": true
+    },
+    {
+     "question": "En écrivant $(1 + i\\sqrt{3})(1 - i)$ sous forme algébrique puis sous forme exponentielle, on trouve que $\\cos\\dfrac{\\pi}{12}$ vaut :",
+     "bonne": "$\\dfrac{\\sqrt{6} + \\sqrt{2}}{4}$",
+     "distracteurs": [
+      "$\\dfrac{\\sqrt{6} - \\sqrt{2}}{4}$",
+      "$\\dfrac{\\sqrt{6} + \\sqrt{2}}{2}$",
+      "$\\dfrac{\\sqrt{3} + 1}{4}$"
+     ],
+     "explication": "Forme algébrique : $(1 + \\sqrt{3}) + i(\\sqrt{3} - 1)$. Forme exponentielle : $2\\sqrt{2}\\,e^{i\\left(\\frac{\\pi}{3} - \\frac{\\pi}{4}\\right)} = 2\\sqrt{2}\\,e^{i\\frac{\\pi}{12}}$. Donc $\\cos\\dfrac{\\pi}{12} = \\dfrac{1 + \\sqrt{3}}{2\\sqrt{2}} = \\dfrac{\\sqrt{2} + \\sqrt{6}}{4}$. Pièges : la partie imaginaire donne $\\sin\\dfrac{\\pi}{12}$ ; un cosinus ne dépasse jamais $1$.",
+     "difficulte": "hard",
+     "cible": "Exercice #826 : valeurs exactes par deux écritures.",
+     "theoremes": [
+      "Forme trigonométrique et exponentielle"
+     ],
+     "defi": true
+    },
+    {
+     "question": "$A$ et $B$ ont pour affixes $1$ et $-1$. Quel est l’ensemble des points $M(z)$ tels que $\\arg\\left(\\dfrac{z - 1}{z + 1}\\right) \\equiv \\dfrac{\\pi}{2}\\ [2\\pi]$ ?",
+     "bonne": "Le demi-cercle de diamètre $[AB]$ passant par le point d’affixe $i$, privé de $A$ et $B$",
+     "distracteurs": [
+      "Le cercle de diamètre $[AB]$, privé de $A$ et $B$",
+      "Le demi-cercle de diamètre $[AB]$ passant par le point d’affixe $-i$, privé de $A$ et $B$",
+      "La médiatrice de $[AB]$, privée du milieu de $[AB]$"
+     ],
+     "explication": "L’égalité signifie $\\left(\\overrightarrow{BM}\\,,\\overrightarrow{AM}\\right) \\equiv \\dfrac{\\pi}{2}\\ [2\\pi]$ : angle droit en $M$, donc $M$ est sur le cercle, mais d’un seul côté. Pour $z = i$ : $\\dfrac{i - 1}{i + 1} = i$, qui convient. Pour $z = -i$, on trouve $-i$, d’argument $-\\dfrac{\\pi}{2}$. Pièges : le cercle entier correspond à $\\pm\\dfrac{\\pi}{2}$.",
+     "difficulte": "hard",
+     "cible": "Exercices #766 et #824 : lieu défini par un argument.",
+     "theoremes": [
+      "Interprétation géométrique du module et de l'argument"
+     ],
+     "defi": true
+    },
+    {
+     "question": "Quelles écritures complexes sont celles d’une rotation ?",
+     "bonnes": [
+      "$z' = iz + 3$",
+      "$z' = \\dfrac{1 + i\\sqrt{3}}{2}\\,z$"
+     ],
+     "distracteurs": [
+      "$z' = 2iz + 1$",
+      "$z' = z + i$",
+      "$z' = 3z - i$"
+     ],
+     "explication": "$z' = az + b$ est une rotation si $|a| = 1$ et $a \\neq 1$. $|i| = 1$ et $\\left|\\dfrac{1 + i\\sqrt{3}}{2}\\right| = 1$, donc ces deux écritures conviennent. Pièges : $|2i| = 2$ ; $a = 1$ donne une translation ; $a = 3$, réel différent de $1$, donne une homothétie. La constante $b$ ne change pas la nature quand $a \\neq 1$.",
+     "difficulte": "medium",
+     "cible": "Exercices #761 et #823 : reconnaître une transformation.",
+     "theoremes": [
+      "Transformations du plan : translation, homothétie, rotation"
+     ]
+    }
+   ]
+  },
+  {
+   "chapitre": "Calcul intégral",
+   "questions": [
+    {
+     "question": "Que vaut $\\displaystyle\\int_0^1 e^{2x}\\,dx$ ?",
+     "bonne": "$\\dfrac{e^2 - 1}{2}$",
+     "distracteurs": [
+      "$e^2 - 1$",
+      "$\\dfrac{e^2}{2}$",
+      "$2(e^2 - 1)$"
+     ],
+     "explication": "Une primitive de $e^{2x}$ est $\\dfrac{e^{2x}}{2}$. Donc l’intégrale vaut $\\dfrac{e^2}{2} - \\dfrac{e^0}{2} = \\dfrac{e^2 - 1}{2}$. Pièges : la valeur en $0$ n’est pas nulle, $e^0 = 1$ ; on divise par $2$, on ne multiplie pas.",
+     "difficulte": "easy",
+     "cible": "Exercice #1157 : primitives usuelles.",
+     "theoremes": [
+      "Théorème fondamental de l'analyse"
+     ]
+    },
+    {
+     "question": "$f$ est continue sur $\\mathbb{R}$, $\\displaystyle\\int_0^2 f(x)\\,dx = 3$ et $\\displaystyle\\int_0^5 f(x)\\,dx = 1$. Que vaut $\\displaystyle\\int_2^5 f(x)\\,dx$ ?",
+     "bonne": "$-2$",
+     "distracteurs": [
+      "$4$",
+      "$2$",
+      "Impossible : l’intégrale de $0$ à $5$ ne peut pas être plus petite que celle de $0$ à $2$."
+     ],
+     "explication": "Relation de Chasles : $\\displaystyle\\int_0^5 f(x)\\,dx = \\int_0^2 f(x)\\,dx + \\int_2^5 f(x)\\,dx$. Donc $\\displaystyle\\int_2^5 f(x)\\,dx = 1 - 3 = -2$. Pièges : une intégrale peut être négative si $f$ prend des valeurs négatives ; il faut soustraire dans le bon ordre.",
+     "difficulte": "easy",
+     "cible": "Programme : relation de Chasles.",
+     "theoremes": [
+      "Linéarité et relation de Chasles pour les intégrales"
+     ]
+    },
+    {
+     "question": "Que vaut $\\displaystyle\\int_0^1 \\dfrac{x}{x^2 + 1}\\,dx$ ?",
+     "bonne": "$\\dfrac{\\ln 2}{2}$",
+     "distracteurs": [
+      "$\\ln 2$",
+      "$2\\ln 2$",
+      "$\\dfrac{1}{2}$"
+     ],
+     "explication": "Avec $u = x^2 + 1$ et $u' = 2x$, la fonction est $\\dfrac{1}{2} \\times \\dfrac{u'}{u}$, de primitive $\\dfrac{1}{2}\\ln(x^2 + 1)$. Donc l’intégrale vaut $\\dfrac{1}{2}(\\ln 2 - \\ln 1) = \\dfrac{\\ln 2}{2}$. Pièges : le facteur $\\dfrac{1}{2}$, car il manque un $2$ au numérateur.",
+     "difficulte": "easy",
+     "cible": "Exercice #1157 : forme u′/u.",
+     "theoremes": [
+      "Primitives et techniques d'intégration"
+     ]
+    },
+    {
+     "question": "Que vaut $\\displaystyle\\int_1^e \\dfrac{\\ln x}{x}\\,dx$ ?",
+     "bonne": "$\\dfrac{1}{2}$",
+     "distracteurs": [
+      "$1$",
+      "$\\dfrac{1}{e} - 1$",
+      "$\\dfrac{e^2 - 1}{2}$"
+     ],
+     "explication": "$\\dfrac{\\ln x}{x} = u'u$ avec $u = \\ln x$ : une primitive est $\\dfrac{(\\ln x)^2}{2}$. Donc l’intégrale vaut $\\dfrac{(\\ln e)^2 - (\\ln 1)^2}{2} = \\dfrac{1}{2}$. Pièges : c’est la forme $u'u$, pas $\\dfrac{u'}{u}$ ; ne pas oublier de diviser par $2$.",
+     "difficulte": "medium",
+     "cible": "Exercices #1157 et #1160 : forme u′uⁿ.",
+     "theoremes": [
+      "Primitives et techniques d'intégration"
+     ]
+    },
+    {
+     "question": "Que vaut $\\displaystyle\\int_0^1 xe^x\\,dx$ ?",
+     "bonne": "$1$",
+     "distracteurs": [
+      "$e$",
+      "$\\dfrac{e}{2}$",
+      "$2e - 1$"
+     ],
+     "explication": "Avec $u = x$ et $v' = e^x$ : $\\left[xe^x\\right]_0^1 - \\displaystyle\\int_0^1 e^x\\,dx = e - (e - 1) = 1$. Pièges : le signe moins devant la seconde intégrale, sinon on trouve $2e - 1$ ; une primitive de $xe^x$ n’est pas $\\dfrac{x^2}{2}e^x$.",
+     "difficulte": "medium",
+     "cible": "Exercices #1159 et #1188 : intégration par parties.",
+     "theoremes": [
+      "Intégration par parties"
+     ]
+    },
+    {
+     "question": "Pour calculer $\\displaystyle\\int_1^e x\\ln x\\,dx$ par une intégration par parties, quel choix est le plus direct ?",
+     "bonne": "$u(x) = \\ln x$ et $v'(x) = x$",
+     "distracteurs": [
+      "$u(x) = x$ et $v'(x) = \\ln x$",
+      "$u(x) = x\\ln x$ et $v'(x) = 1$",
+      "$u(x) = 1$ et $v'(x) = x\\ln x$"
+     ],
+     "explication": "On dérive $\\ln x$, qui devient $\\dfrac{1}{x}$ : $\\left[\\dfrac{x^2}{2}\\ln x\\right]_1^e - \\displaystyle\\int_1^e \\dfrac{x}{2}\\,dx$, facile à calculer. Pièges : choisir $v' = \\ln x$ demande déjà une primitive de $\\ln$ ; avec $v' = 1$, on retombe sur l’intégrale de départ.",
+     "difficulte": "easy",
+     "cible": "Exercices #1159 et #1160 : choisir u et v′.",
+     "theoremes": [
+      "Intégration par parties"
+     ]
+    },
+    {
+     "question": "$f$ et $g$ sont continues sur $[a\\,;b]$, avec $a < b$. Quelles affirmations sont toujours vraies ?",
+     "bonnes": [
+      "Si $f \\leq g$ sur $[a\\,;b]$, alors $\\displaystyle\\int_a^b f(x)\\,dx \\leq \\int_a^b g(x)\\,dx$.",
+      "$\\left|\\displaystyle\\int_a^b f(x)\\,dx\\right| \\leq \\int_a^b |f(x)|\\,dx$"
+     ],
+     "distracteurs": [
+      "Si $\\displaystyle\\int_a^b f(x)\\,dx \\geq 0$, alors $f \\geq 0$ sur $[a\\,;b]$.",
+      "Si $\\displaystyle\\int_a^b f(x)\\,dx = 0$, alors $f$ est nulle sur $[a\\,;b]$."
+     ],
+     "explication": "L’intégrale conserve l’ordre quand $a < b$. Pièges : la réciproque est fausse ; $\\displaystyle\\int_{-1}^{1} x\\,dx = 0$ sans que la fonction soit nulle, et $\\displaystyle\\int_{-1}^{2} x\\,dx = \\dfrac{3}{2} > 0$ alors que $x < 0$ sur une partie de l’intervalle.",
+     "difficulte": "medium",
+     "cible": "Programme : intégrale et ordre.",
+     "theoremes": [
+      "Intégrale et ordre"
+     ]
+    },
+    {
+     "question": "Quel encadrement de $I = \\displaystyle\\int_0^1 e^{x^2}\\,dx$ est correct et bien justifié ?",
+     "bonne": "$1 \\leq I \\leq e$, car $1 \\leq e^{x^2} \\leq e$ sur $[0\\,;1]$",
+     "distracteurs": [
+      "$0 \\leq I \\leq 1$, car $0 \\leq x^2 \\leq 1$ sur $[0\\,;1]$",
+      "$I = e - 1$, car une primitive de $e^{x^2}$ est $e^{x^2}$",
+      "$e \\leq I \\leq e^2$, car $e^{x^2} \\geq e$ sur $[0\\,;1]$"
+     ],
+     "explication": "Pour $0 \\leq x \\leq 1$, $0 \\leq x^2 \\leq 1$, donc $e^0 \\leq e^{x^2} \\leq e^1$. En intégrant sur un intervalle de longueur $1$ : $1 \\leq I \\leq e$. Pièges : encadrer la fonction $e^{x^2}$ et pas seulement $x^2$ ; la dérivée de $e^{x^2}$ est $2xe^{x^2}$.",
+     "difficulte": "medium",
+     "cible": "Exercice #1161 : encadrer l’intégrale de e^(x²).",
+     "theoremes": [
+      "Intégrale et ordre"
+     ]
+    },
+    {
+     "question": "Quelle est la valeur moyenne de $f(x) = 3x^2 - 4x + 5$ sur $[0\\,;10]$ ?",
+     "bonne": "$85$",
+     "distracteurs": [
+      "$850$",
+      "$135$",
+      "$265$"
+     ],
+     "explication": "$\\dfrac{1}{10 - 0}\\displaystyle\\int_0^{10} f(x)\\,dx = \\dfrac{1}{10}\\left[x^3 - 2x^2 + 5x\\right]_0^{10} = \\dfrac{850}{10} = 85$. Pièges : ne pas oublier de diviser par la longueur $10$ ; $135$ est la moyenne de $f(0)$ et $f(10)$, ce n’est pas la valeur moyenne de la fonction.",
+     "difficulte": "easy",
+     "cible": "Exercice #1162 : valeur moyenne.",
+     "theoremes": [
+      "Valeur moyenne d'une fonction"
+     ]
+    },
+    {
+     "question": "Quelle est, en unités d’aire, l’aire du domaine limité par la courbe de $f(x) = x^2 - 1$, l’axe des abscisses et les droites $x = 0$ et $x = 2$ ?",
+     "bonne": "$2$",
+     "distracteurs": [
+      "$\\dfrac{2}{3}$",
+      "$\\dfrac{4}{3}$",
+      "$\\dfrac{8}{3}$"
+     ],
+     "explication": "$f$ est négative sur $[0\\,;1]$ et positive sur $[1\\,;2]$. L’aire est $\\displaystyle\\int_0^1 (1 - x^2)\\,dx + \\int_1^2 (x^2 - 1)\\,dx = \\dfrac{2}{3} + \\dfrac{4}{3} = 2$. Pièges : $\\displaystyle\\int_0^2 f(x)\\,dx = \\dfrac{2}{3}$ compte la partie sous l’axe avec un signe moins ; il faut intégrer $|f|$.",
+     "difficulte": "medium",
+     "cible": "Exercice #1164 et DS n° 5 : aire et signe de la fonction.",
+     "theoremes": [
+      "Calcul d'aires et de volumes"
+     ]
+    },
+    {
+     "question": "Le repère est orthogonal, avec $\\left\\|\\vec{i}\\right\\| = 2\\ \\text{cm}$ et $\\left\\|\\vec{j}\\right\\| = 3\\ \\text{cm}$. Quelle est l’aire du domaine compris entre les courbes $y = x$ et $y = x^2$ pour $0 \\leq x \\leq 1$ ?",
+     "bonne": "$1\\ \\text{cm}^2$",
+     "distracteurs": [
+      "$\\dfrac{1}{6}\\ \\text{cm}^2$",
+      "$5\\ \\text{cm}^2$",
+      "$\\dfrac{5}{6}\\ \\text{cm}^2$"
+     ],
+     "explication": "Sur $[0\\,;1]$, $x \\geq x^2$ : $\\displaystyle\\int_0^1 (x - x^2)\\,dx = \\dfrac{1}{2} - \\dfrac{1}{3} = \\dfrac{1}{6}$ unité d’aire. L’unité d’aire vaut $2 \\times 3 = 6\\ \\text{cm}^2$. Donc l’aire est $1\\ \\text{cm}^2$. Pièges : convertir les unités d’aire ; prendre la courbe du dessus moins celle du dessous.",
+     "difficulte": "medium",
+     "cible": "Programme : aire entre deux courbes et unité d’aire.",
+     "theoremes": [
+      "Calcul d'aires et de volumes"
+     ]
+    },
+    {
+     "question": "La courbe de $f(x) = \\sqrt{x}$ sur $[0\\,;4]$ tourne autour de l’axe des abscisses. Quel est, en unités de volume, le volume du solide obtenu ?",
+     "bonne": "$8\\pi$",
+     "distracteurs": [
+      "$\\dfrac{16\\pi}{3}$",
+      "$8$",
+      "$64\\pi$"
+     ],
+     "explication": "$V = \\pi\\displaystyle\\int_0^4 (f(x))^2\\,dx = \\pi\\int_0^4 x\\,dx = 8\\pi$. Pièges : on élève $f(x)$ au carré avant d’intégrer, sinon on trouve $\\dfrac{16\\pi}{3}$ ; on n’élève pas l’intégrale au carré ; ne pas oublier $\\pi$.",
+     "difficulte": "medium",
+     "cible": "Exercices #1164 et #1201 : volume de révolution.",
+     "theoremes": [
+      "Calcul d'aires et de volumes"
+     ]
+    },
+    {
+     "question": "Que vaut $\\displaystyle\\int_0^{\\frac{\\pi}{2}} \\cos^2 x\\,dx$ ?",
+     "bonne": "$\\dfrac{\\pi}{4}$",
+     "distracteurs": [
+      "$\\dfrac{\\pi}{2}$",
+      "$\\dfrac{1}{3}$",
+      "$0$"
+     ],
+     "explication": "$\\cos^2 x = \\dfrac{1 + \\cos 2x}{2}$, de primitive $\\dfrac{x}{2} + \\dfrac{\\sin 2x}{4}$. Donc l’intégrale vaut $\\dfrac{\\pi}{4} + 0 - 0 = \\dfrac{\\pi}{4}$. Pièges : $\\dfrac{\\cos^3 x}{3}$ n’est pas une primitive de $\\cos^2 x$ ; il faut linéariser avant d’intégrer.",
+     "difficulte": "medium",
+     "cible": "Exercice #1158 : intégrales de cos² et sin².",
+     "theoremes": [
+      "Primitives et techniques d'intégration"
+     ]
+    },
+    {
+     "question": "Avec deux intégrations par parties, que vaut $I = \\displaystyle\\int_0^{\\pi} e^x\\cos x\\,dx$ ?",
+     "bonne": "$-\\dfrac{e^{\\pi} + 1}{2}$",
+     "distracteurs": [
+      "$\\dfrac{e^{\\pi} + 1}{2}$",
+      "$-\\left(e^{\\pi} + 1\\right)$",
+      "$\\dfrac{1 - e^{\\pi}}{2}$"
+     ],
+     "explication": "$I = \\left[e^x\\cos x\\right]_0^{\\pi} + \\displaystyle\\int_0^{\\pi} e^x\\sin x\\,dx = -e^{\\pi} - 1 + \\left[e^x\\sin x\\right]_0^{\\pi} - I$. Donc $2I = -e^{\\pi} - 1$. Pièges : $I$ réapparaît, on le passe à gauche et on divise par $2$ ; $\\cos\\pi = -1$, et la borne $0$ donne $-1$.",
+     "difficulte": "hard",
+     "cible": "Exercices #1160 et #1206 : deux intégrations par parties.",
+     "theoremes": [
+      "Intégration par parties"
+     ],
+     "defi": true
+    },
+    {
+     "question": "Pour $n \\in \\mathbb{N}$, on pose $I_n = \\displaystyle\\int_0^1 \\dfrac{x^n}{1 + x}\\,dx$. Que vaut $\\lim\\limits_{n \\to +\\infty} I_n$ ?",
+     "bonne": "$0$, car $0 \\leq I_n \\leq \\dfrac{1}{n + 1}$",
+     "distracteurs": [
+      "$\\ln 2$, car $\\displaystyle\\int_0^1 \\dfrac{1}{1 + x}\\,dx = \\ln 2$",
+      "$\\dfrac{1}{2}$, car $\\dfrac{x^n}{1 + x} = \\dfrac{1}{2}$ en $x = 1$",
+      "$+\\infty$, car $x^n$ est de plus en plus grand"
+     ],
+     "explication": "Sur $[0\\,;1]$, $1 + x \\geq 1$, donc $0 \\leq \\dfrac{x^n}{1 + x} \\leq x^n$. En intégrant : $0 \\leq I_n \\leq \\dfrac{1}{n + 1}$, qui tend vers $0$. Pièges : la valeur en un seul point ne décide pas de l’intégrale ; pour $0 \\leq x < 1$, $x^n$ tend vers $0$.",
+     "difficulte": "hard",
+     "cible": "Exercices #1192 et #1161 : encadrer puis passer à la limite.",
+     "theoremes": [
+      "Intégrale et ordre"
+     ],
+     "defi": true
+    },
+    {
+     "question": "Que vaut $\\displaystyle\\int_{-1}^{1} \\left(x^3\\cos x + 1\\right)dx$ ?",
+     "bonne": "$2$",
+     "distracteurs": [
+      "$0$",
+      "$1$",
+      "On ne peut pas la calculer sans intégrations par parties."
+     ],
+     "explication": "$x \\mapsto x^3\\cos x$ est continue et impaire : ses intégrales sur $[-1\\,;0]$ et $[0\\,;1]$ sont opposées, leur somme est nulle. Il reste $\\displaystyle\\int_{-1}^{1} 1\\,dx = 2$. Pièges : à cause du $1$, la fonction entière n’est pas impaire ; regarder la parité avant de calculer.",
+     "difficulte": "hard",
+     "cible": "Exercice #1195 et parité (exercice #787, 33 % de réussite).",
+     "theoremes": [
+      "Linéarité et relation de Chasles pour les intégrales"
+     ],
+     "defi": true
+    },
+    {
+     "question": "$f$ est une fonction continue sur $\\mathbb{R}$. Quelles égalités sont toujours vraies ?",
+     "bonnes": [
+      "$\\displaystyle\\int_1^3 f(x)\\,dx = -\\int_3^1 f(x)\\,dx$",
+      "$\\displaystyle\\int_0^1 \\left(2f(x) + 3\\right)dx = 2\\int_0^1 f(x)\\,dx + 3$"
+     ],
+     "distracteurs": [
+      "$\\displaystyle\\int_0^1 (f(x))^2\\,dx = \\left(\\int_0^1 f(x)\\,dx\\right)^2$",
+      "$\\displaystyle\\int_0^1 x f(x)\\,dx = x\\int_0^1 f(x)\\,dx$",
+      "$\\displaystyle\\int_0^2 f(x)\\,dx = 2\\int_0^1 f(x)\\,dx$"
+     ],
+     "explication": "Échanger les bornes change le signe, et l’intégrale est linéaire avec $\\displaystyle\\int_0^1 3\\,dx = 3$. Donc ces deux égalités sont vraies. Pièges : on ne sort de l’intégrale que des constantes, jamais $x$ ; avec $f(x) = x$, $\\displaystyle\\int_0^1 x^2\\,dx = \\dfrac{1}{3}$ mais $\\left(\\dfrac{1}{2}\\right)^2 = \\dfrac{1}{4}$.",
+     "difficulte": "medium",
+     "cible": "Programme : propriétés de l’intégrale.",
+     "theoremes": [
+      "Linéarité et relation de Chasles pour les intégrales",
+      "Théorème fondamental de l'analyse"
+     ]
+    },
+    {
+     "question": "Quelles intégrales sont égales à $1$ ?",
+     "bonnes": [
+      "$\\displaystyle\\int_1^e \\ln x\\,dx$",
+      "$\\displaystyle\\int_0^{\\frac{\\pi}{2}} \\sin x\\,dx$"
+     ],
+     "distracteurs": [
+      "$\\displaystyle\\int_0^1 e^x\\,dx$",
+      "$\\displaystyle\\int_0^{\\pi} \\sin x\\,dx$",
+      "$\\displaystyle\\int_1^e \\dfrac{1}{x^2}\\,dx$"
+     ],
+     "explication": "$\\left[x\\ln x - x\\right]_1^e = 0 - (-1) = 1$ et $\\left[-\\cos x\\right]_0^{\\frac{\\pi}{2}} = 0 + 1 = 1$. Donc ces deux intégrales valent $1$. Pièges : $\\displaystyle\\int_0^1 e^x\\,dx = e - 1$ ; $\\displaystyle\\int_0^{\\pi} \\sin x\\,dx = 2$ ; $\\displaystyle\\int_1^e \\dfrac{dx}{x^2} = 1 - \\dfrac{1}{e}$.",
+     "difficulte": "medium",
+     "cible": "Exercices #1157 et #1159 : intégrales usuelles.",
+     "theoremes": [
+      "Primitives et techniques d'intégration",
+      "Intégrale et ordre"
+     ]
+    }
+   ]
+  }
+ ]
+}

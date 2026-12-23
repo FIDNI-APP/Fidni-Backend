@@ -1,0 +1,219 @@
+{
+ "niveaux": [
+  "2ème Bac SM",
+  "2ème Bac PC/SVT"
+ ],
+ "chapitres": [
+  {
+   "chapitre": "Limites et continuité",
+   "questions": [
+    {
+     "question": "Soit $f(x) = x\\cos\\dfrac{1}{x}$ si $x \\neq 0$ et $f(0) = 0$. Que peut-on dire de $f$ en $0$ ?",
+     "bonne": "$f$ est continue en $0$, car $|f(x)| \\leq |x|$.",
+     "distracteurs": [
+      "$f$ n’est pas continue en $0$, car $\\cos\\dfrac{1}{x}$ n’a pas de limite en $0$.",
+      "$f$ n’est pas continue en $0$, car $\\lim\\limits_{x \\to 0} f(x) = 1$.",
+      "$f$ est continue en $0$, car $\\cos\\dfrac{1}{x} \\to 0$ quand $x \\to 0$."
+     ],
+     "explication": "$\\left|\\cos\\dfrac{1}{x}\\right| \\leq 1$, donc $|f(x) - f(0)| \\leq |x| \\to 0$. Donc $\\lim\\limits_{x \\to 0} f(x) = 0 = f(0)$. Pièges : $\\cos\\dfrac{1}{x}$ n’a pas de limite, mais il reste borné, et il est multiplié par $x$ qui tend vers $0$.",
+     "difficulte": "hard",
+     "cible": "Exercice #115, question 2 « Montrer que f est continue en 0 » : 33 % de réussite.",
+     "theoremes": [
+      "Théorème des gendarmes"
+     ],
+     "defi": true
+    },
+    {
+     "question": "$f(x) = x - \\sin x$ est strictement croissante et réalise une bijection de $\\mathbb{R}$ sur $\\mathbb{R}$. Quelles sont les solutions de l’équation $f(x) = f^{-1}(x)$ ?",
+     "bonne": "$x = k\\pi$, avec $k \\in \\mathbb{Z}$",
+     "distracteurs": [
+      "$x = 0$ seulement",
+      "$x = 2k\\pi$, avec $k \\in \\mathbb{Z}$",
+      "$x = \\dfrac{\\pi}{2} + k\\pi$, avec $k \\in \\mathbb{Z}$"
+     ],
+     "explication": "$f$ est strictement croissante, donc $f(x) = f^{-1}(x)$ équivaut à $f(x) = x$ : si $f(x) > x$, alors $x > f^{-1}(x)$, impossible, et de même si $f(x) < x$. Puis $\\sin x = 0$ donne $x = k\\pi$. Pièges : cette équivalence demande que $f$ soit croissante ; $\\sin x = 0$ aussi en $\\pi$.",
+     "difficulte": "hard",
+     "cible": "Exercice #24, question 4 : 33 % de réussite.",
+     "theoremes": [
+      "Théorème de la bijection",
+      "Continuité de la fonction réciproque"
+     ],
+     "defi": true,
+     "par_niveau": {
+      "2ème Bac PC/SVT": {
+       "question": "$f(x) = x - \\sin x$ est continue et strictement croissante sur $\\mathbb{R}$, avec $f(\\mathbb{R}) = \\mathbb{R}$. On note $f^{-1}$ sa fonction réciproque. Quelles sont les solutions de l’équation $f(x) = f^{-1}(x)$ ?",
+       "theoremes": [
+        "Continuité de la fonction réciproque"
+       ]
+      }
+     }
+    },
+    {
+     "question": "Pour tout réel $x$, $\\arctan\\left(x + \\sqrt{1 + x^2}\\right)$ est égal à :",
+     "bonne": "$\\dfrac{\\pi}{4} + \\dfrac{\\arctan x}{2}$",
+     "distracteurs": [
+      "$\\dfrac{\\pi}{2} + \\arctan x$",
+      "$\\dfrac{\\pi}{4} + \\arctan x$",
+      "$\\dfrac{\\pi}{4} - \\dfrac{\\arctan x}{2}$"
+     ],
+     "explication": "On pose $x = \\tan\\theta$, $\\theta \\in \\left]-\\dfrac{\\pi}{2}\\,;\\dfrac{\\pi}{2}\\right[$ : $x + \\sqrt{1 + x^2} = \\dfrac{\\sin\\theta + 1}{\\cos\\theta} = \\tan\\left(\\dfrac{\\pi}{4} + \\dfrac{\\theta}{2}\\right)$, et $\\dfrac{\\pi}{4} + \\dfrac{\\theta}{2} \\in \\left]0\\,;\\dfrac{\\pi}{2}\\right[$. Pièges : contrôler avec $x = 0$, puis avec $x \\to +\\infty$ : la limite doit être $\\dfrac{\\pi}{2}$.",
+     "difficulte": "hard",
+     "cible": "Exercice #37, question 5 : 33 % de réussite.",
+     "theoremes": [
+      "Fonction arc tangente"
+     ],
+     "defi": true
+    }
+   ]
+  },
+  {
+   "chapitre": "Dérivation et étude des fonctions",
+   "questions": [
+    {
+     "question": "$f(x) = 1 + \\dfrac{x}{\\sqrt{1 + x^2}}$ est strictement croissante sur $\\mathbb{R}$, et $f(\\mathbb{R}) = \\left]0\\,;2\\right[$. Que vaut $f^{-1}(x)$ pour $x \\in \\left]0\\,;2\\right[$ ?",
+     "bonne": "$\\dfrac{x - 1}{\\sqrt{2x - x^2}}$",
+     "distracteurs": [
+      "$\\dfrac{x - 1}{\\sqrt{x^2 - 2x}}$",
+      "$\\dfrac{x - 1}{\\sqrt{2 - x^2}}$",
+      "$\\pm\\dfrac{x - 1}{\\sqrt{2x - x^2}}$"
+     ],
+     "explication": "On pose $y = f^{-1}(x)$ : $x - 1 = \\dfrac{y}{\\sqrt{1 + y^2}}$, donc $(x - 1)^2(1 + y^2) = y^2$ et $y^2 = \\dfrac{(x - 1)^2}{1 - (x - 1)^2} = \\dfrac{(x - 1)^2}{2x - x^2}$. $y$ a le signe de $x - 1$. Donc $y = \\dfrac{x - 1}{\\sqrt{2x - x^2}}$. Pièges : une fonction n’a qu’une image, jamais $\\pm$.",
+     "difficulte": "hard",
+     "cible": "Exercice #240, question 3.b « Expliciter f⁻¹(x) » : 20 % de réussite.",
+     "theoremes": [
+      "Dérivée de la fonction réciproque"
+     ],
+     "defi": true
+    },
+    {
+     "question": "$f(x) = \\sqrt[4]{x} + \\sqrt[4]{10 - x}$ est strictement croissante sur $[0\\,;5]$ et strictement décroissante sur $[5\\,;10]$. Comparer $A = \\sqrt[4]{2} + \\sqrt[4]{8}$ et $B = \\sqrt[4]{3} + \\sqrt[4]{7}$.",
+     "bonne": "$A < B$, car $A = f(2)$, $B = f(3)$ et $2 < 3 \\leq 5$.",
+     "distracteurs": [
+      "$A > B$, car $A = f(8)$, $B = f(7)$ et $8 > 7$.",
+      "$A = B$, car $2 + 8 = 3 + 7$.",
+      "On ne peut pas comparer, car $2$ et $8$ ne sont pas du même côté de $5$."
+     ],
+     "explication": "$f(2) = \\sqrt[4]{2} + \\sqrt[4]{8} = A$ et $f(3) = \\sqrt[4]{3} + \\sqrt[4]{7} = B$. $f$ est strictement croissante sur $[0\\,;5]$ et $2 < 3$. Donc $A < B$. Pièges : avec $8$ et $7$, on est sur $[5\\,;10]$, où $f$ est décroissante : $8 > 7$ donne aussi $f(8) < f(7)$.",
+     "difficulte": "hard",
+     "cible": "Exercice #172, question 5 : 50 % de réussite.",
+     "theoremes": [
+      "Signe de la dérivée et sens de variation"
+     ],
+     "defi": true
+    },
+    {
+     "question": "On veut montrer qu’il existe $c$ tel que $f'(c) + f(c)^2 + 1 = 0$ avec le théorème de Rolle. À quelle fonction l’appliquer ?",
+     "bonne": "$h(x) = \\arctan(f(x)) + x$",
+     "distracteurs": [
+      "$h(x) = \\arctan(f(x)) - x$",
+      "$h(x) = f(x) + \\dfrac{f(x)^3}{3} + x$",
+      "$h(x) = e^x f(x)$"
+     ],
+     "explication": "$h'(x) = \\dfrac{f'(x)}{1 + f(x)^2} + 1 = \\dfrac{f'(x) + 1 + f(x)^2}{1 + f(x)^2}$. Donc $h'(c) = 0$ donne l’égalité voulue. Pièges : $\\dfrac{f^3}{3}$ a pour dérivée $f^2 f'$, pas $f^2$ ; en divisant l’égalité par $1 + f^2$, on voit apparaître la dérivée de $\\arctan(f)$.",
+     "difficulte": "hard",
+     "cible": "DS n° 2 de 2026, question 26 : 25 % de réussite.",
+     "theoremes": [
+      "Théorème de Rolle"
+     ],
+     "defi": true
+    }
+   ]
+  },
+  {
+   "chapitre": "Suites numériques",
+   "questions": [
+    {
+     "question": "On pose $v_n = \\dfrac{u_n - 1}{u_n}$ et on a trouvé $v_n = \\dfrac{1}{2}\\left(\\dfrac{3}{5}\\right)^n$. Que peut-on dire de $(u_n)$ ?",
+     "bonne": "$u_n = \\dfrac{1}{1 - v_n}$, donc $(u_n)$ converge vers $1$.",
+     "distracteurs": [
+      "$u_n = \\dfrac{1}{1 + v_n}$, donc $(u_n)$ converge vers $1$.",
+      "$u_n = 1 - v_n$, donc $(u_n)$ converge vers $1$.",
+      "$v_n \\to 0$, donc $(u_n)$ converge vers $0$."
+     ],
+     "explication": "$v_n = 1 - \\dfrac{1}{u_n}$, donc $\\dfrac{1}{u_n} = 1 - v_n$ et $u_n = \\dfrac{1}{1 - v_n} = \\dfrac{2}{2 - \\left(\\frac{3}{5}\\right)^n}$. Comme $v_n \\to 0$, $u_n \\to 1$. Pièges : la limite de $v_n$ n’est pas celle de $u_n$ ; trouver la bonne limite avec une mauvaise formule ne rapporte pas les points.",
+     "difficulte": "hard",
+     "cible": "Exercice #462, question 3.b : 43 % de réussite.",
+     "theoremes": [
+      "Suites arithmétiques et géométriques",
+      "Convergence et divergence"
+     ],
+     "defi": true
+    },
+    {
+     "question": "Pour $n \\geq 2$, $\\alpha_n \\in \\left]0\\,;1\\right[$ et la suite $(\\alpha_n)$ est décroissante. Quel raisonnement prouve que $\\lim\\limits_{n \\to +\\infty} (\\alpha_n)^n = 0$ ?",
+     "bonne": "$0 < \\alpha_n \\leq \\alpha_2 < 1$, donc $0 < (\\alpha_n)^n \\leq (\\alpha_2)^n$, et $(\\alpha_2)^n \\to 0$.",
+     "distracteurs": [
+      "$0 < \\alpha_n < 1$ pour tout $n$, donc $(\\alpha_n)^n \\to 0$.",
+      "$(\\alpha_n)$ converge vers $\\ell$, donc $(\\alpha_n)^n \\to \\ell$.",
+      "$(\\alpha_n)$ est décroissante, donc $\\alpha_n \\to 0$, donc $(\\alpha_n)^n \\to 0$."
+     ],
+     "explication": "Il faut majorer par une puissance d’un nombre fixe : $\\alpha_2$ ne dépend pas de $n$. Puis on conclut avec les gendarmes. Pièges : être dans $\\left]0\\,;1\\right[$ ne suffit pas : $\\left(1 - \\dfrac{1}{n}\\right)^n$ ne tend pas vers $0$ ; une suite décroissante et minorée converge, mais pas forcément vers $0$.",
+     "difficulte": "hard",
+     "cible": "Exercice #428, question 4 : aucune bonne réponse.",
+     "theoremes": [
+      "Théorème des gendarmes"
+     ],
+     "defi": true
+    }
+   ]
+  },
+  {
+   "chapitre": "Fonctions logarithmiques",
+   "questions": [
+    {
+     "question": "Soit $0 < x < y$. En posant $t = \\dfrac{y}{x}$, l’inégalité $\\dfrac{y - x}{\\ln y - \\ln x} < \\dfrac{x + y}{2}$ équivaut, pour $t > 1$, à :",
+     "bonne": "$\\ln t > \\dfrac{2(t - 1)}{t + 1}$",
+     "distracteurs": [
+      "$\\ln t < \\dfrac{2(t - 1)}{t + 1}$",
+      "$\\ln t > \\dfrac{t - 1}{2(t + 1)}$",
+      "$\\ln t > \\dfrac{t + 1}{2(t - 1)}$"
+     ],
+     "explication": "$\\ln y - \\ln x = \\ln t > 0$. En divisant par $x > 0$ : $\\dfrac{t - 1}{\\ln t} < \\dfrac{t + 1}{2}$, donc $2(t - 1) < (t + 1)\\ln t$. On étudie ensuite $t \\mapsto \\ln t - \\dfrac{2(t - 1)}{t + 1}$ sur $\\left[1\\,;+\\infty\\right[$. Pièges : multiplier par $\\ln t$ est permis car $t > 1$ ; se ramener à une seule variable.",
+     "difficulte": "hard",
+     "cible": "DS n° 3 de décembre 2023, question 26 : 40 % de réussite.",
+     "theoremes": [
+      "Dérivée et propriétés du logarithme"
+     ],
+     "defi": true
+    }
+   ]
+  },
+  {
+   "chapitre": "Fonctions exponentielles",
+   "questions": [
+    {
+     "question": "Que vaut $\\lim\\limits_{x \\to 0} \\dfrac{e^{-x} - e^{-2x}}{x}$ ?",
+     "bonne": "$1$",
+     "distracteurs": [
+      "$0$",
+      "$-1$",
+      "$-3$"
+     ],
+     "explication": "$\\dfrac{e^{-x} - e^{-2x}}{x} = \\dfrac{e^{-x} - 1}{x} - \\dfrac{e^{-2x} - 1}{x} \\to -1 - (-2) = 1$. Pièges : la forme $\\dfrac{0}{0}$ ne vaut pas $0$ ; $\\dfrac{e^{-2x} - 1}{x}$ tend vers $-2$, et le signe moins devant change ce $-2$ en $+2$.",
+     "difficulte": "hard",
+     "cible": "Exercice #1031, question 6 (dérivabilité à droite en 0) : 40 % de réussite.",
+     "theoremes": [
+      "Limites usuelles de l'exponentielle"
+     ],
+     "defi": true
+    },
+    {
+     "question": "Soit $f(x) = 2x + \\dfrac{1}{2} \\times \\dfrac{e^x + 1}{e^x - 1}$. On trouve $f'(x) = \\dfrac{(2e^x - 1)(e^x - 2)}{(e^x - 1)^2}$. Quel est le sens de variation de $f$ sur $\\left]0\\,;+\\infty\\right[$ ?",
+     "bonne": "$f$ est décroissante sur $\\left]0\\,;\\ln 2\\right]$ et croissante sur $\\left[\\ln 2\\,;+\\infty\\right[$.",
+     "distracteurs": [
+      "$f$ est strictement croissante sur $\\left]0\\,;+\\infty\\right[$.",
+      "$f$ est croissante sur $\\left]0\\,;\\ln 2\\right]$ et décroissante sur $\\left[\\ln 2\\,;+\\infty\\right[$.",
+      "$f$ est décroissante sur $\\left]0\\,;2\\right]$ et croissante sur $\\left[2\\,;+\\infty\\right[$."
+     ],
+     "explication": "Pour $x > 0$, $e^x > 1$, donc $2e^x - 1 > 0$. $f'(x)$ a le signe de $e^x - 2$, qui s’annule en $\\ln 2$. Donc $f$ décroît puis croît. Pièges : $e^x = 2$ donne $x = \\ln 2$, pas $x = 2$ ; éliminer d’abord les facteurs de signe constant sur l’intervalle.",
+     "difficulte": "hard",
+     "cible": "Exercice #1016, question 4 : 20 % de réussite.",
+     "theoremes": [
+      "Dérivée et propriétés de l'exponentielle"
+     ],
+     "defi": true
+    }
+   ]
+  }
+ ]
+}
