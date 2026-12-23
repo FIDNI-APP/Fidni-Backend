@@ -122,7 +122,7 @@ def q(texte, bonne='$f$ continue sur $[a\\,;b]$', autres=None, **kw):
 
 
 fichier = {'niveau': '2ème Bac SM', 'chapitres': [
-    {'chapitre': lim.name, 'questions': [q('Q1 : quelle hypothèse ?'), q('Q2 : laquelle ?'), q('Q3 : formule $x'),
+    {'chapitre': lim.name, 'questions': [q('Q1 : quelle hypothèse ?', defi=True), q('Q2 : laquelle ?'), q('Q3 : formule $x'),
                                          q('Le TVI exige-t-il la continuité ?'), q('Q6', autres=['a', 'a', 'b']),
                                          q('Q7', autres=['a', 'b']), q('Q9', theoremes=[]),
                                          q('Q10', theoremes=['Théorème de Pythagore'])]},
@@ -146,6 +146,7 @@ check('théorème rattaché à l’import', all([t.name for t in x.theorems.all(
                                           for x in neuves))
 call_command('quiz_importer', chemin, stdout=io.StringIO())
 check('import rejoué : aucun doublon', SkillQuestion.objects.filter(source='claude').count() == 2)
+check('« defi » repris du fichier', [x.defi for x in neuves] == [True, False], [x.defi for x in neuves])
 check('brouillons à relire, hors ligne', all(x.a_relire and not x.is_active for x in neuves))
 check('bonne réponse retrouvée après mélange', all(x.options[x.correct_answer] == '$f$ continue sur $[a\\,;b]$'
                                                     and len(x.options) == 4 for x in neuves))

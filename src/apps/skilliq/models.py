@@ -61,6 +61,9 @@ class SkillQuestion(models.Model):
     en_ligne_le = models.DateTimeField(null=True, blank=True)
     # Quiz du cours ou approfondissement (31/10/2026) : deux quiz distincts par (chapitre, niveau).
     type = models.CharField(max_length=20, choices=TYPES, default=COURS, db_index=True)
+    # Défi (23/12/2026, Natsu) : question bâtie sur ce que les élèves réussissent le moins dans les exercices et les
+    # devoirs du chapitre. Posée à la fin du quiz, avec l'étiquette « Défi ».
+    defi = models.BooleanField(default=False)
 
     class Meta:
         app_label = 'skilliq'

@@ -1,0 +1,711 @@
+{
+ "niveau": "Tronc commun Sciences",
+ "chapitres": [
+  {
+   "chapitre": "Droite dans le plan",
+   "questions": [
+    {
+     "question": "Dans un repère, $\\vec{u}(2\\,;-3)$ et $\\vec{v}(-4\\,;6)$. Que peut-on dire de ces deux vecteurs ?",
+     "bonne": "$\\det(\\vec{u},\\vec{v}) = 0$ : ils sont colinéaires.",
+     "distracteurs": [
+      "$\\det(\\vec{u},\\vec{v}) = 24$ : ils ne sont pas colinéaires.",
+      "$\\det(\\vec{u},\\vec{v}) = 10$ : ils ne sont pas colinéaires.",
+      "$\\det(\\vec{u},\\vec{v}) = 0$ : ils sont orthogonaux."
+     ],
+     "explication": "$\\det(\\vec{u},\\vec{v}) = 2 \\times 6 - (-3) \\times (-4) = 12 - 12 = 0$. Donc les vecteurs sont colinéaires : $\\vec{v} = -2\\,\\vec{u}$. Pièges : ajouter les deux produits au lieu de les soustraire donne $24$ ; un déterminant nul parle de colinéarité, pas d’orthogonalité.",
+     "difficulte": "easy",
+     "cible": "Programme : déterminant de deux vecteurs (erreur classique : signe du second produit).",
+     "theoremes": [
+      "Condition de colinéarité par le déterminant"
+     ]
+    },
+    {
+     "question": "Quel vecteur est un vecteur directeur de la droite $(D) : 3x - 2y + 5 = 0$ ?",
+     "bonne": "$\\vec{u}(2\\,;3)$",
+     "distracteurs": [
+      "$\\vec{u}(3\\,;-2)$",
+      "$\\vec{u}(-2\\,;3)$",
+      "$\\vec{u}(3\\,;2)$"
+     ],
+     "explication": "La droite d’équation $ax + by + c = 0$ est dirigée par $\\vec{u}(-b\\,;a)$. Ici $a = 3$ et $b = -2$, donc $\\vec{u}(2\\,;3)$. Pièges : $(a\\,;b) = (3\\,;-2)$ n’est pas un vecteur directeur ; il faut changer le signe de $b$, qui vaut $-2$.",
+     "difficulte": "easy",
+     "cible": "Programme : vecteur directeur lu sur l’équation cartésienne (erreur classique : prendre (a ; b)).",
+     "theoremes": [
+      "Équation cartésienne et équation réduite d'une droite"
+     ]
+    },
+    {
+     "question": "Quelle est une équation cartésienne de la droite passant par $A(1\\,;2)$ et dirigée par $\\vec{u}(3\\,;-1)$ ?",
+     "bonne": "$x + 3y - 7 = 0$",
+     "distracteurs": [
+      "$3x - y - 1 = 0$",
+      "$x - 3y + 5 = 0$",
+      "$x + 3y + 7 = 0$"
+     ],
+     "explication": "$M(x\\,;y) \\in (D)$ équivaut à $\\det(\\overrightarrow{AM},\\vec{u}) = 0$, c’est-à-dire $-(x - 1) - 3(y - 2) = 0$. Donc $x + 3y - 7 = 0$. Pièges : $3x - y - 1 = 0$ passe bien par $A$, mais elle est dirigée par $(1\\,;3)$ ; $x + 3y + 7 = 0$ ne passe pas par $A$.",
+     "difficulte": "easy",
+     "cible": "Exercices #1238 et #1243 : droite définie par un point et un vecteur directeur.",
+     "theoremes": [
+      "Équation cartésienne et équation réduite d'une droite",
+      "Condition de colinéarité par le déterminant"
+     ]
+    },
+    {
+     "question": "Dans un repère, $(D) : 2x - 3y + 1 = 0$ et $(\\Delta) : -4x + 6y + 5 = 0$. Que peut-on affirmer ?",
+     "bonne": "$(D)$ et $(\\Delta)$ sont strictement parallèles.",
+     "distracteurs": [
+      "$(D)$ et $(\\Delta)$ sont confondues, car $-4 = -2 \\times 2$ et $6 = -2 \\times (-3)$.",
+      "$(D)$ et $(\\Delta)$ sont sécantes, car leurs coefficients sont différents.",
+      "$(D)$ et $(\\Delta)$ sont sécantes, car $2 \\times 6 + 3 \\times 4 \\neq 0$."
+     ],
+     "explication": "$ab' - a'b = 2 \\times 6 - (-4) \\times (-3) = 0$ : les droites sont parallèles. En multipliant la première équation par $-2$ : $-4x + 6y - 2 = 0$, et $-2 \\neq 5$. Donc elles n’ont aucun point commun. Pièges : pour des droites confondues, les trois coefficients doivent être proportionnels, $c$ compris.",
+     "difficulte": "medium",
+     "cible": "Exercice #1236 : deux droites parallèles, strictement ou confondues.",
+     "theoremes": [
+      "Parallélisme de deux droites"
+     ]
+    },
+    {
+     "question": "Soit $(D)$ la droite de représentation paramétrique $\\begin{cases} x = 1 + 2t \\\\ y = 3 - t \\end{cases}$ $(t \\in \\mathbb{R})$. Alors $(D)$ :",
+     "bonne": "passe par $A(1\\,;3)$ et est dirigée par $\\vec{u}(2\\,;-1)$.",
+     "distracteurs": [
+      "passe par $A(2\\,;-1)$ et est dirigée par $\\vec{u}(1\\,;3)$.",
+      "passe par $A(1\\,;3)$ et est dirigée par $\\vec{u}(2\\,;1)$.",
+      "passe par $A(1\\,;3)$ et par $B(2\\,;-1)$."
+     ],
+     "explication": "Les constantes donnent un point ($t = 0$ : $A(1\\,;3)$) et les coefficients de $t$ donnent un vecteur directeur : $\\vec{u}(2\\,;-1)$. Pièges : échanger les deux rôles, oublier le signe de $-t$, ou prendre les coordonnées du vecteur pour celles d’un point.",
+     "difficulte": "easy",
+     "cible": "Programme : lire une représentation paramétrique.",
+     "theoremes": [
+      "Représentation paramétrique d'une droite"
+     ]
+    },
+    {
+     "question": "Soit $(D) : \\begin{cases} x = 1 + 2t \\\\ y = 3 - t \\end{cases}$ $(t \\in \\mathbb{R})$. Quels systèmes représentent aussi la droite $(D)$ (avec $s \\in \\mathbb{R}$) ?",
+     "bonnes": [
+      "$\\begin{cases} x = 3 - 4s \\\\ y = 2 + 2s \\end{cases}$",
+      "$\\begin{cases} x = -1 + 2s \\\\ y = 4 - s \\end{cases}$"
+     ],
+     "distracteurs": [
+      "$\\begin{cases} x = 1 - s \\\\ y = 3 + 2s \\end{cases}$",
+      "$\\begin{cases} x = 2 + 2s \\\\ y = 3 - s \\end{cases}$"
+     ],
+     "explication": "Il faut un vecteur directeur colinéaire à $\\vec{u}(2\\,;-1)$ et un point de $(D)$. $(-4\\,;2) = -2\\,\\vec{u}$ et $(3\\,;2)$ est le point obtenu pour $t = 1$ ; $(-1\\,;4)$ est obtenu pour $t = -1$. Donc une droite a une infinité de représentations. Pièges : $(-1\\,;2)$ n’est pas colinéaire à $\\vec{u}$ ; le point $(2\\,;3)$ n’est pas sur $(D)$.",
+     "difficulte": "medium",
+     "cible": "Exercices #1237 et #1239 : une même droite, plusieurs représentations.",
+     "theoremes": [
+      "Représentation paramétrique d'une droite"
+     ]
+    },
+    {
+     "question": "Dans un repère, $A(2\\,;-1)$ et $B(2\\,;5)$. Quelle est une équation de la droite $(AB)$ ?",
+     "bonne": "$x = 2$",
+     "distracteurs": [
+      "$y = 2$",
+      "$y = 2x - 5$",
+      "$(AB)$ n’a pas d’équation, car son coefficient directeur n’existe pas."
+     ],
+     "explication": "$A$ et $B$ ont la même abscisse : la droite est parallèle à l’axe des ordonnées. Donc $(AB) : x = 2$. Pièges : elle n’a pas d’équation réduite $y = mx + p$, mais elle a bien une équation cartésienne $x - 2 = 0$ ; $y = 2$ est une droite horizontale.",
+     "difficulte": "easy",
+     "cible": "Exercice #1240 : cas de la droite verticale.",
+     "theoremes": [
+      "Équation cartésienne et équation réduite d'une droite"
+     ]
+    },
+    {
+     "question": "Dans un repère, $A(1\\,;2)$, $B(3\\,;5)$ et $C(-1\\,;y)$. Pour quelle valeur de $y$ les points $A$, $B$ et $C$ sont-ils alignés ?",
+     "bonne": "$y = -1$",
+     "distracteurs": [
+      "$y = 5$",
+      "$y = -3$",
+      "$y = 1$"
+     ],
+     "explication": "$\\overrightarrow{AB}(2\\,;3)$ et $\\overrightarrow{AC}(-2\\,;y - 2)$. Alignés signifie $\\det = 2(y - 2) - 3 \\times (-2) = 0$, soit $2y + 2 = 0$. Donc $y = -1$. Pièges : une erreur de signe sur $-3 \\times (-2)$ donne $5$ ; $-3$ est la valeur de $y - 2$, pas celle de $y$.",
+     "difficulte": "medium",
+     "cible": "Exercice #1243 : alignement de trois points par le déterminant.",
+     "theoremes": [
+      "Condition de colinéarité par le déterminant"
+     ]
+    },
+    {
+     "question": "Soit $(D) : 2x - y + 1 = 0$. Quelles affirmations sont vraies ?",
+     "bonnes": [
+      "Le coefficient directeur de $(D)$ est $2$.",
+      "$(D)$ coupe l’axe des ordonnées au point $(0\\,;1)$."
+     ],
+     "distracteurs": [
+      "$\\vec{u}(2\\,;-1)$ est un vecteur directeur de $(D)$.",
+      "$(D)$ est parallèle à la droite d’équation $y = -2x + 1$.",
+      "$(D)$ passe par l’origine du repère."
+     ],
+     "explication": "$2x - y + 1 = 0 \\iff y = 2x + 1$ : coefficient directeur $2$, ordonnée à l’origine $1$. Donc un vecteur directeur est $(1\\,;2)$. Pièges : $(a\\,;b) = (2\\,;-1)$ ne dirige pas la droite ; deux droites de pentes $2$ et $-2$ sont sécantes ; $0 \\neq -1$, donc l’origine n’est pas sur $(D)$.",
+     "difficulte": "medium",
+     "cible": "Programme : passer de l’équation cartésienne à l’équation réduite.",
+     "theoremes": [
+      "Équation cartésienne et équation réduite d'une droite",
+      "Parallélisme de deux droites"
+     ]
+    },
+    {
+     "question": "Pour quelles valeurs du réel $m$ les droites $(D_m) : mx + 4y - 2 = 0$ et $(\\Delta_m) : x + my + 1 = 0$ sont-elles strictement parallèles ?",
+     "bonne": "Pour $m = 2$ seulement.",
+     "distracteurs": [
+      "Pour $m = 2$ et $m = -2$.",
+      "Pour $m = -2$ seulement.",
+      "Pour tout $m$ différent de $2$ et de $-2$."
+     ],
+     "explication": "Parallèles : $m \\times m - 4 \\times 1 = 0$, soit $m = 2$ ou $m = -2$. Pour $m = 2$ : $x + 2y - 1 = 0$ et $x + 2y + 1 = 0$, strictement parallèles. Pour $m = -2$ : $x - 2y + 1 = 0$ dans les deux cas, elles sont confondues. Donc $m = 2$. Pièges : s’arrêter au déterminant nul, qui contient aussi le cas des droites confondues.",
+     "difficulte": "hard",
+     "cible": "Exercice #1240 : famille de droites et parallélisme ; piège du cas confondu.",
+     "theoremes": [
+      "Parallélisme de deux droites"
+     ],
+     "defi": true
+    },
+    {
+     "question": "Quand le réel $m$ varie, les droites $(d_m) : (m - 1)x + y - 2m + 1 = 0$ passent toutes par un même point. Lequel ?",
+     "bonne": "Le point $(2\\,;1)$",
+     "distracteurs": [
+      "Le point $(1\\,;2)$",
+      "Le point $(-2\\,;1)$",
+      "Aucun : la droite change avec $m$, donc il n’y a pas de point commun."
+     ],
+     "explication": "On regroupe les termes en $m$ : $m(x - 2) + (-x + y + 1) = 0$. C’est vrai pour tout $m$ si $x - 2 = 0$ et $-x + y + 1 = 0$. Donc $x = 2$ et $y = 1$. Pièges : des droites différentes peuvent toutes passer par un même point ; on peut aussi le trouver avec deux valeurs de $m$, puis vérifier.",
+     "difficulte": "hard",
+     "cible": "Exercice #1241 : famille de droites (dₘ) et point fixe.",
+     "theoremes": [
+      "Équation cartésienne et équation réduite d'une droite"
+     ],
+     "defi": true
+    },
+    {
+     "question": "$ABC$ est un triangle, $I$ le milieu de $[BC]$, $J$ le point tel que $\\overrightarrow{AJ} = 3\\,\\overrightarrow{AB}$. La droite $(IJ)$ coupe $(AC)$ en $K$, avec $\\overrightarrow{AK} = k\\,\\overrightarrow{AC}$. Dans le repère $(A\\,;\\overrightarrow{AB},\\overrightarrow{AC})$, on trouve :",
+     "bonne": "$k = \\dfrac{3}{5}$",
+     "distracteurs": [
+      "$k = \\dfrac{5}{3}$",
+      "$k = \\dfrac{1}{3}$",
+      "$k = \\dfrac{2}{3}$"
+     ],
+     "explication": "$I\\left(\\dfrac{1}{2}\\,;\\dfrac{1}{2}\\right)$, $J(3\\,;0)$ et $K(0\\,;k)$. $\\overrightarrow{JI}\\left(-\\dfrac{5}{2}\\,;\\dfrac{1}{2}\\right)$ et $\\overrightarrow{JK}(-3\\,;k)$ sont colinéaires : $-\\dfrac{5}{2}k + \\dfrac{3}{2} = 0$. Donc $k = \\dfrac{3}{5}$. Pièges : bien lire $B(1\\,;0)$ et $C(0\\,;1)$ dans ce repère ; $\\dfrac{5}{3}$ vient d’une fraction inversée.",
+     "difficulte": "hard",
+     "cible": "Exercices #1229 et #1228 : choisir un repère lié à la figure (les questions d’alignement sont les moins réussies).",
+     "theoremes": [
+      "Condition de colinéarité par le déterminant",
+      "Équation cartésienne et équation réduite d'une droite"
+     ],
+     "defi": true
+    },
+    {
+     "question": "Soit $(D)$ la droite passant par $A(0\\,;1)$ et dirigée par $\\vec{u}(1\\,;2)$. Quelles droites sont parallèles à $(D)$ ?",
+     "bonnes": [
+      "La droite d’équation $4x - 2y + 7 = 0$",
+      "La droite $\\begin{cases} x = 3 - t \\\\ y = 1 - 2t \\end{cases}$ $(t \\in \\mathbb{R})$"
+     ],
+     "distracteurs": [
+      "La droite d’équation $x + 2y = 0$",
+      "La droite d’équation $y = \\dfrac{1}{2}x + 1$",
+      "La droite $\\begin{cases} x = 2t \\\\ y = 1 + t \\end{cases}$ $(t \\in \\mathbb{R})$"
+     ],
+     "explication": "Il faut un vecteur directeur colinéaire à $\\vec{u}(1\\,;2)$. $4x - 2y + 7 = 0$ est dirigée par $(2\\,;4) = 2\\,\\vec{u}$ et l’autre droite par $(-1\\,;-2) = -\\vec{u}$. Donc ces deux droites sont parallèles à $(D)$. Pièges : $x + 2y = 0$ est dirigée par $(-2\\,;1)$ ; la pente de $(D)$ est $\\dfrac{2}{1} = 2$, pas $\\dfrac{1}{2}$.",
+     "difficulte": "medium",
+     "cible": "Exercices #1230, #1238 et #1242 : droites parallèles sous plusieurs formes.",
+     "theoremes": [
+      "Parallélisme de deux droites",
+      "Représentation paramétrique d'une droite"
+     ]
+    }
+   ]
+  },
+  {
+   "chapitre": "Polynômes",
+   "questions": [
+    {
+     "question": "Un polynôme $P(x)$ est divisible par $x + 2$ si et seulement si :",
+     "bonne": "$P(-2) = 0$",
+     "distracteurs": [
+      "$P(2) = 0$",
+      "$P(0) = -2$",
+      "$P(0) = 2$"
+     ],
+     "explication": "$P(x)$ est divisible par $x - a$ si et seulement si $P(a) = 0$. Ici $x + 2 = x - (-2)$, donc $a = -2$. Donc la condition est $P(-2) = 0$. Pièges : lire $a = 2$ sans regarder le signe ; $P(0)$ donne seulement le terme constant.",
+     "difficulte": "easy",
+     "cible": "Programme : divisibilité par x − a (erreur classique : signe de a).",
+     "theoremes": [
+      "Racine d'un polynôme et factorisation par (x − a)"
+     ]
+    },
+    {
+     "question": "Quel est le reste de la division euclidienne de $P(x) = x^3 - 2x^2 + 3$ par $x - 2$ ?",
+     "bonne": "$3$",
+     "distracteurs": [
+      "$-13$",
+      "$0$",
+      "$x + 3$"
+     ],
+     "explication": "Le reste de la division par $x - a$ est la constante $P(a)$. $P(2) = 8 - 8 + 3 = 3$. Donc le reste est $3$. Pièges : $-13$ est $P(-2)$, le reste de la division par $x + 2$ ; un reste de degré $1$ est impossible, car on divise par un polynôme de degré $1$.",
+     "difficulte": "easy",
+     "cible": "Exercices #1119 et #1110 : le reste est P(a).",
+     "theoremes": [
+      "Division euclidienne d'un polynôme par (x − a)"
+     ]
+    },
+    {
+     "question": "$P$ et $Q$ sont deux polynômes de degré $3$. Laquelle de ces affirmations est toujours vraie ?",
+     "bonne": "$P \\times Q$ est de degré $6$.",
+     "distracteurs": [
+      "$P + Q$ est de degré $3$.",
+      "$P + Q$ est de degré $6$.",
+      "$P \\times Q$ est de degré $9$."
+     ],
+     "explication": "Les degrés s’ajoutent dans un produit : $3 + 3 = 6$. Donc $P \\times Q$ est de degré $6$. Pièges : dans une somme, les termes de degré $3$ peuvent se simplifier, par exemple $x^3 + (-x^3 + x) = x$ ; on ne multiplie pas les degrés.",
+     "difficulte": "easy",
+     "cible": "Exercice #876 : degré d’une somme et d’un produit.",
+     "theoremes": [
+      "Égalité de deux polynômes"
+     ]
+    },
+    {
+     "question": "On veut écrire $x^3 - 3x + 2 = (x - 1)(x^2 + ax + b)$ pour tout réel $x$. Quelles valeurs conviennent ?",
+     "bonne": "$a = 1$ et $b = -2$",
+     "distracteurs": [
+      "$a = -1$ et $b = -2$",
+      "$a = 1$ et $b = 2$",
+      "$a = -1$ et $b = 2$"
+     ],
+     "explication": "On développe : $(x - 1)(x^2 + ax + b) = x^3 + (a - 1)x^2 + (b - a)x - b$. On identifie : $a - 1 = 0$, $b - a = -3$ et $-b = 2$. Donc $a = 1$ et $b = -2$. Pièges : le coefficient de $x^2$ dans $x^3 - 3x + 2$ est $0$, il ne faut pas l’oublier ; attention au signe de $-b$.",
+     "difficulte": "medium",
+     "cible": "Exercices #875 et #1121 : identification des coefficients.",
+     "theoremes": [
+      "Égalité de deux polynômes"
+     ]
+    },
+    {
+     "question": "Quelle est la factorisation de $P(x) = x^3 - 7x + 6$ ?",
+     "bonne": "$(x - 1)(x - 2)(x + 3)$",
+     "distracteurs": [
+      "$(x + 1)(x + 2)(x - 3)$",
+      "$(x - 1)(x + 2)(x - 3)$",
+      "$(x - 1)(x^2 + x + 6)$"
+     ],
+     "explication": "$P(1) = 0$, $P(2) = 8 - 14 + 6 = 0$ et $P(-3) = -27 + 21 + 6 = 0$. Donc $P(x) = (x - 1)(x - 2)(x + 3)$. Pièges : une racine $a$ donne le facteur $x - a$, donc la racine $-3$ donne $x + 3$ ; pour contrôler, le terme constant doit valoir $6$ : $(-1)(-2)(3) = 6$.",
+     "difficulte": "medium",
+     "cible": "Exercices #1049 et #874 : factoriser avec les racines.",
+     "theoremes": [
+      "Racine d'un polynôme et factorisation par (x − a)"
+     ]
+    },
+    {
+     "question": "Pour quelle valeur du réel $a$ le polynôme $2x^2 - x + a$ est-il divisible par $x + 2$ ?",
+     "bonne": "$a = -10$",
+     "distracteurs": [
+      "$a = -6$",
+      "$a = 10$",
+      "$a = 6$"
+     ],
+     "explication": "Il faut $P(-2) = 0$ : $2 \\times 4 + 2 + a = 0$, soit $10 + a = 0$. Donc $a = -10$. Pièges : $a = -6$ vient de $P(2) = 0$, ou de $-(-2)$ compté comme $-2$ ; dans $P(-2)$, le carré de $-2$ est $4$.",
+     "difficulte": "medium",
+     "cible": "Exercice #1047 : paramètre et divisibilité.",
+     "theoremes": [
+      "Racine d'un polynôme et factorisation par (x − a)"
+     ]
+    },
+    {
+     "question": "Soit $P(x) = x^3 - 4x$. Quelles affirmations sont vraies ?",
+     "bonnes": [
+      "$P(x)$ est divisible par $x$.",
+      "$P(x)$ est divisible par $x + 2$."
+     ],
+     "distracteurs": [
+      "$P(x)$ est divisible par $x - 4$.",
+      "Le reste de la division de $P(x)$ par $x - 1$ est $3$.",
+      "$P$ a exactement deux racines."
+     ],
+     "explication": "$P(x) = x(x - 2)(x + 2)$. Donc $P$ a trois racines : $0$, $2$ et $-2$. Pièges : $P(4) = 48 \\neq 0$ ; $P(1) = 1 - 4 = -3$ et non $3$ ; en divisant $x^3 - 4x = 0$ par $x$, on perd la racine $0$.",
+     "difficulte": "medium",
+     "cible": "Exercice #876 et racine 0 oubliée.",
+     "theoremes": [
+      "Racine d'un polynôme et factorisation par (x − a)",
+      "Division euclidienne d'un polynôme par (x − a)"
+     ]
+    },
+    {
+     "question": "$P$ est un polynôme de degré $3$, de racines $1$, $2$ et $-1$, avec $P(0) = 4$. Alors $P(x)$ est égal à :",
+     "bonne": "$2(x - 1)(x - 2)(x + 1)$",
+     "distracteurs": [
+      "$(x - 1)(x - 2)(x + 1) + 2$",
+      "$4(x - 1)(x - 2)(x + 1)$",
+      "$-2(x - 1)(x - 2)(x + 1)$"
+     ],
+     "explication": "Les racines donnent $P(x) = k(x - 1)(x - 2)(x + 1)$. Puis $P(0) = k \\times (-1)(-2)(1) = 2k = 4$. Donc $k = 2$. Pièges : ajouter $2$ donne la bonne valeur en $0$, mais les racines ne sont plus $1$, $2$ et $-1$ ; $k$ n’est pas $P(0)$.",
+     "difficulte": "medium",
+     "cible": "Exercice #877 : retrouver un polynôme par ses racines et une valeur.",
+     "theoremes": [
+      "Racine d'un polynôme et factorisation par (x − a)"
+     ]
+    },
+    {
+     "question": "Quels sont le quotient et le reste de la division euclidienne de $2x^3 + x - 1$ par $x - 1$ ?",
+     "bonne": "Quotient $2x^2 + 2x + 3$, reste $2$",
+     "distracteurs": [
+      "Quotient $2x + 3$, reste $2$",
+      "Quotient $2x^2 + 2x + 3$, reste $0$",
+      "Quotient $2x^2 - 2x + 3$, reste $-4$"
+     ],
+     "explication": "$P(1) = 2 + 1 - 1 = 2$ : le reste est $2$. On vérifie : $(x - 1)(2x^2 + 2x + 3) + 2 = 2x^3 + x - 3 + 2 = 2x^3 + x - 1$. Pièges : il n’y a pas de terme en $x^2$, il faut écrire $0x^2$ dans la division, sinon on trouve $2x + 3$ ; le reste $-4$ est $P(-1)$, celui de la division par $x + 1$.",
+     "difficulte": "medium",
+     "cible": "Exercice #1119 : poser la division, coefficient nul compris.",
+     "theoremes": [
+      "Division euclidienne d'un polynôme par (x − a)"
+     ]
+    },
+    {
+     "question": "Soit $P(x) = 2x^3 - 7x^2 + 7x - 2$ et $\\alpha$ une racine de $P$ ($\\alpha \\neq 0$). Que vaut $P\\left(\\dfrac{1}{\\alpha}\\right)$ ?",
+     "bonne": "$-\\dfrac{P(\\alpha)}{\\alpha^3} = 0$ : $\\dfrac{1}{\\alpha}$ est aussi une racine.",
+     "distracteurs": [
+      "$\\dfrac{1}{P(\\alpha)}$ : ce nombre n’existe pas.",
+      "$-P(\\alpha) = 0$ : $-\\alpha$ est aussi une racine.",
+      "On ne peut rien dire sans connaître $\\alpha$."
+     ],
+     "explication": "$P\\left(\\dfrac{1}{\\alpha}\\right) = \\dfrac{2 - 7\\alpha + 7\\alpha^2 - 2\\alpha^3}{\\alpha^3} = -\\dfrac{P(\\alpha)}{\\alpha^3} = 0$. Donc $\\dfrac{1}{\\alpha}$ est racine : on trouve $2$ et $\\dfrac{1}{2}$, puis $1$. Pièges : en général $P\\left(\\dfrac{1}{\\alpha}\\right) \\neq \\dfrac{1}{P(\\alpha)}$ ; il faut remplacer et réduire au même dénominateur.",
+     "difficulte": "hard",
+     "cible": "Exercices #1050 et #1051 : racines α et 1/α.",
+     "theoremes": [
+      "Racine d'un polynôme et factorisation par (x − a)"
+     ],
+     "defi": true
+    },
+    {
+     "question": "Soit $P(x) = ax^2 + bx + c$ un polynôme tel que $P(x) > 0$ pour tout réel $x$. Quelles inégalités sont toujours vraies ?",
+     "bonnes": [
+      "$a - b + c > 0$",
+      "$c > 0$"
+     ],
+     "distracteurs": [
+      "$a + b > 0$",
+      "$b > 0$",
+      "$a - c > 0$"
+     ],
+     "explication": "On choisit des valeurs de $x$ : $P(-1) = a - b + c$ et $P(0) = c$. Donc ces deux nombres sont strictement positifs. Pièges : avec $P(x) = x^2 - 2x + 2 = (x - 1)^2 + 1 > 0$, on a $b = -2$, $a + b = -1$ et $a - c = -1$ ; ces trois inégalités peuvent donc être fausses.",
+     "difficulte": "hard",
+     "cible": "DS n° 3 de janvier 2020, question « Montrer que a + b + c > 0 et a − b + c > 0 » : 50 % de réussite.",
+     "theoremes": [
+      "Racine d'un polynôme et factorisation par (x − a)"
+     ],
+     "defi": true
+    },
+    {
+     "question": "Soit $n \\in \\mathbb{N}^*$ et $P(x) = x^n + 1$. À quelle condition $P(x)$ est-il divisible par $x + 1$ ?",
+     "bonne": "Si et seulement si $n$ est impair.",
+     "distracteurs": [
+      "Si et seulement si $n$ est pair.",
+      "Pour tout $n$.",
+      "Jamais : le reste vaut toujours $2$."
+     ],
+     "explication": "Le reste est $P(-1) = (-1)^n + 1$ : il vaut $0$ si $n$ est impair et $2$ si $n$ est pair. Donc $P(x)$ est divisible par $x + 1$ si et seulement si $n$ est impair. Pièges : par exemple $x^3 + 1 = (x + 1)(x^2 - x + 1)$, mais $x^2 + 1$ n’a aucune racine réelle.",
+     "difficulte": "hard",
+     "cible": "Exercice #1114 : divisibilité avec un exposant n.",
+     "theoremes": [
+      "Division euclidienne d'un polynôme par (x − a)"
+     ],
+     "defi": true
+    },
+    {
+     "question": "$P$ est un polynôme de degré $3$ tel que $P(1) = 0$ et $P(-2) = 5$. Quelles affirmations sont vraies ?",
+     "bonnes": [
+      "Il existe un polynôme $Q$ de degré $2$ tel que $P(x) = (x - 1)\\,Q(x)$.",
+      "Le reste de la division de $P(x)$ par $x + 2$ est $5$."
+     ],
+     "distracteurs": [
+      "$P(x)$ est divisible par $x + 1$.",
+      "Le reste de la division de $P(x)$ par $x - 5$ est $-2$.",
+      "$P$ a exactement trois racines."
+     ],
+     "explication": "$P(1) = 0$ donne la factorisation par $x - 1$, et le degré du quotient est $3 - 1 = 2$. Le reste de la division par $x - (-2)$ est $P(-2) = 5$. Donc ces deux affirmations sont vraies. Pièges : la racine $1$ donne $x - 1$, pas $x + 1$ ; un polynôme de degré $3$ a au plus trois racines, par exemple $x^3 - 1$ n’en a qu’une.",
+     "difficulte": "medium",
+     "cible": "Exercices #1047 et #1119 : reste et divisibilité.",
+     "theoremes": [
+      "Racine d'un polynôme et factorisation par (x − a)",
+      "Division euclidienne d'un polynôme par (x − a)"
+     ]
+    }
+   ]
+  },
+  {
+   "chapitre": "Calcul trigonométrique",
+   "questions": [
+    {
+     "question": "Quelle est la mesure principale de l’angle de mesure $\\dfrac{17\\pi}{3}$ ?",
+     "bonne": "$-\\dfrac{\\pi}{3}$",
+     "distracteurs": [
+      "$\\dfrac{5\\pi}{3}$",
+      "$\\dfrac{\\pi}{3}$",
+      "$\\dfrac{2\\pi}{3}$"
+     ],
+     "explication": "La mesure principale est dans $\\left]-\\pi\\,;\\pi\\right]$. $\\dfrac{17\\pi}{3} - 6\\pi = -\\dfrac{\\pi}{3}$. Donc c’est $-\\dfrac{\\pi}{3}$. Pièges : $\\dfrac{5\\pi}{3}$ est une mesure de cet angle, mais elle dépasse $\\pi$ ; on retire un multiple de $2\\pi$, jamais $5\\pi$.",
+     "difficulte": "easy",
+     "cible": "Exercices #693 et #905 : mesure principale.",
+     "theoremes": [
+      "Mesure principale d'un angle orienté"
+     ]
+    },
+    {
+     "question": "Pour tout réel $x$, $\\sin\\left(\\dfrac{\\pi}{2} + x\\right)$ est égal à :",
+     "bonne": "$\\cos x$",
+     "distracteurs": [
+      "$-\\cos x$",
+      "$\\sin x$",
+      "$-\\sin x$"
+     ],
+     "explication": "Ajouter $\\dfrac{\\pi}{2}$ échange sinus et cosinus : $\\sin\\left(\\dfrac{\\pi}{2} + x\\right) = \\cos x$. On vérifie avec $x = 0$ : $\\sin\\dfrac{\\pi}{2} = 1 = \\cos 0$. Pièges : le signe moins apparaît pour $\\cos\\left(\\dfrac{\\pi}{2} + x\\right) = -\\sin x$.",
+     "difficulte": "easy",
+     "cible": "Exercices #694 et #695 : angles associés.",
+     "theoremes": [
+      "Angles associés"
+     ]
+    },
+    {
+     "question": "Pour tout réel $x$, simplifier $A = \\cos(\\pi - x) + \\sin\\left(\\dfrac{\\pi}{2} - x\\right) + \\sin(\\pi + x) + \\cos\\left(\\dfrac{\\pi}{2} - x\\right)$.",
+     "bonne": "$A = 0$",
+     "distracteurs": [
+      "$A = 2\\cos x$",
+      "$A = 2\\sin x$",
+      "$A = -2\\cos x$"
+     ],
+     "explication": "$\\cos(\\pi - x) = -\\cos x$, $\\sin\\left(\\dfrac{\\pi}{2} - x\\right) = \\cos x$, $\\sin(\\pi + x) = -\\sin x$ et $\\cos\\left(\\dfrac{\\pi}{2} - x\\right) = \\sin x$. Donc tout se simplifie : $A = 0$. Pièges : oublier le signe moins dans $\\cos(\\pi - x)$ donne $2\\cos x$ ; dans $\\sin(\\pi + x)$, il donne $2\\sin x$.",
+     "difficulte": "medium",
+     "cible": "Exercice #896 : simplifier avec les angles associés.",
+     "theoremes": [
+      "Angles associés"
+     ]
+    },
+    {
+     "question": "Que vaut $\\cos\\dfrac{5\\pi}{6}$ ?",
+     "bonne": "$-\\dfrac{\\sqrt{3}}{2}$",
+     "distracteurs": [
+      "$\\dfrac{\\sqrt{3}}{2}$",
+      "$-\\dfrac{1}{2}$",
+      "$\\dfrac{1}{2}$"
+     ],
+     "explication": "$\\dfrac{5\\pi}{6} = \\pi - \\dfrac{\\pi}{6}$, donc $\\cos\\dfrac{5\\pi}{6} = -\\cos\\dfrac{\\pi}{6} = -\\dfrac{\\sqrt{3}}{2}$. Pièges : le point est dans la moitié gauche du cercle, le cosinus est négatif ; $\\dfrac{1}{2}$ est la valeur de $\\sin\\dfrac{5\\pi}{6}$.",
+     "difficulte": "easy",
+     "cible": "Exercice #694 : valeurs exactes.",
+     "theoremes": [
+      "Rapports trigonométriques des angles usuels",
+      "Angles associés"
+     ]
+    },
+    {
+     "question": "Soit $x \\in \\left]\\dfrac{\\pi}{2}\\,;\\pi\\right[$ tel que $\\sin x = \\dfrac{3}{5}$. Que vaut $\\cos x$ ?",
+     "bonne": "$-\\dfrac{4}{5}$",
+     "distracteurs": [
+      "$\\dfrac{4}{5}$",
+      "$\\dfrac{2}{5}$",
+      "$-\\dfrac{2}{5}$"
+     ],
+     "explication": "$\\cos^2 x = 1 - \\sin^2 x = 1 - \\dfrac{9}{25} = \\dfrac{16}{25}$, et $\\cos x < 0$ sur $\\left]\\dfrac{\\pi}{2}\\,;\\pi\\right[$. Donc $\\cos x = -\\dfrac{4}{5}$. Pièges : choisir le signe avec l’intervalle, pas au hasard ; $\\cos x \\neq 1 - \\sin x$.",
+     "difficulte": "medium",
+     "cible": "Exercice #696 : trouver cos à partir de sin.",
+     "theoremes": [
+      "Relation cos²x + sin²x = 1"
+     ]
+    },
+    {
+     "question": "Soit $x \\in \\left]\\dfrac{\\pi}{2}\\,;\\pi\\right[$ tel que $\\tan x = -2$. Que vaut $\\cos x$ ?",
+     "bonne": "$-\\dfrac{1}{\\sqrt{5}}$",
+     "distracteurs": [
+      "$\\dfrac{1}{\\sqrt{5}}$",
+      "$-\\dfrac{1}{5}$",
+      "$-\\sqrt{5}$"
+     ],
+     "explication": "$\\dfrac{1}{\\cos^2 x} = 1 + \\tan^2 x = 1 + 4 = 5$, donc $\\cos^2 x = \\dfrac{1}{5}$. Sur $\\left]\\dfrac{\\pi}{2}\\,;\\pi\\right[$, $\\cos x < 0$. Donc $\\cos x = -\\dfrac{1}{\\sqrt{5}}$. Pièges : oublier la racine donne $-\\dfrac{1}{5}$ ; un cosinus ne peut pas valoir $-\\sqrt{5}$.",
+     "difficulte": "medium",
+     "cible": "Exercice #897 : connaissant tan x = −2.",
+     "theoremes": [
+      "Relation 1 + tan²x = 1/cos²x"
+     ]
+    },
+    {
+     "question": "Quel est l’ensemble des solutions dans $[0\\,;2\\pi]$ de l’équation $\\cos x = \\dfrac{1}{2}$ ?",
+     "bonne": "$\\left\\{\\dfrac{\\pi}{3}\\,;\\dfrac{5\\pi}{3}\\right\\}$",
+     "distracteurs": [
+      "$\\left\\{\\dfrac{\\pi}{3}\\,;\\dfrac{2\\pi}{3}\\right\\}$",
+      "$\\left\\{\\dfrac{\\pi}{3}\\right\\}$",
+      "$\\left\\{\\dfrac{\\pi}{6}\\,;\\dfrac{11\\pi}{6}\\right\\}$"
+     ],
+     "explication": "$\\cos x = \\cos\\dfrac{\\pi}{3}$ équivaut à $x = \\dfrac{\\pi}{3} + 2k\\pi$ ou $x = -\\dfrac{\\pi}{3} + 2k\\pi$. Dans $[0\\,;2\\pi]$ : $\\dfrac{\\pi}{3}$ et $2\\pi - \\dfrac{\\pi}{3} = \\dfrac{5\\pi}{3}$. Pièges : $\\pi - \\dfrac{\\pi}{3} = \\dfrac{2\\pi}{3}$ est la seconde solution pour le sinus, pas pour le cosinus.",
+     "difficulte": "easy",
+     "cible": "Exercices #698 et #898 : équations de base sur un intervalle.",
+     "theoremes": [
+      "Équations trigonométriques de base"
+     ]
+    },
+    {
+     "question": "Quelles sont les solutions dans $\\mathbb{R}$ de l’équation $\\sin x = \\sin\\dfrac{\\pi}{5}$ (avec $k \\in \\mathbb{Z}$) ?",
+     "bonne": "$x = \\dfrac{\\pi}{5} + 2k\\pi$ ou $x = \\dfrac{4\\pi}{5} + 2k\\pi$",
+     "distracteurs": [
+      "$x = \\dfrac{\\pi}{5} + 2k\\pi$ ou $x = -\\dfrac{\\pi}{5} + 2k\\pi$",
+      "$x = \\dfrac{\\pi}{5} + k\\pi$",
+      "$x = \\dfrac{\\pi}{5} + 2k\\pi$ seulement"
+     ],
+     "explication": "$\\sin x = \\sin a$ équivaut à $x = a + 2k\\pi$ ou $x = \\pi - a + 2k\\pi$. Donc $x = \\dfrac{\\pi}{5} + 2k\\pi$ ou $x = \\dfrac{4\\pi}{5} + 2k\\pi$. Pièges : $x = \\pm a + 2k\\pi$ est la règle du cosinus ; $a + k\\pi$ est celle de la tangente.",
+     "difficulte": "medium",
+     "cible": "Exercices #698 et #899 : la seconde famille de solutions.",
+     "theoremes": [
+      "Équations trigonométriques de base"
+     ]
+    },
+    {
+     "question": "Quel est l’ensemble des solutions dans $[0\\,;2\\pi]$ de l’inéquation $\\sin x \\geq \\dfrac{1}{2}$ ?",
+     "bonne": "$\\left[\\dfrac{\\pi}{6}\\,;\\dfrac{5\\pi}{6}\\right]$",
+     "distracteurs": [
+      "$\\left[\\dfrac{\\pi}{6}\\,;\\dfrac{\\pi}{2}\\right]$",
+      "$\\left[0\\,;\\dfrac{\\pi}{6}\\right] \\cup \\left[\\dfrac{5\\pi}{6}\\,;2\\pi\\right]$",
+      "$\\left[\\dfrac{\\pi}{3}\\,;\\dfrac{2\\pi}{3}\\right]$"
+     ],
+     "explication": "Sur le cercle, on garde l’arc au-dessus de la droite $y = \\dfrac{1}{2}$, entre $\\dfrac{\\pi}{6}$ et $\\pi - \\dfrac{\\pi}{6} = \\dfrac{5\\pi}{6}$. Pièges : l’arc continue après $\\dfrac{\\pi}{2}$ ; la réunion proposée correspond à $\\sin x \\leq \\dfrac{1}{2}$ ; $\\dfrac{\\pi}{3}$ va avec $\\dfrac{\\sqrt{3}}{2}$.",
+     "difficulte": "medium",
+     "cible": "Exercices #700 et #900 : lecture sur le cercle.",
+     "theoremes": [
+      "Inéquations trigonométriques sur le cercle trigonométrique"
+     ]
+    },
+    {
+     "question": "Quel est l’ensemble des solutions dans $\\left]-\\pi\\,;\\pi\\right]$ de l’inéquation $\\cos x < \\dfrac{1}{2}$ ?",
+     "bonne": "$\\left]-\\pi\\,;-\\dfrac{\\pi}{3}\\right[ \\cup \\left]\\dfrac{\\pi}{3}\\,;\\pi\\right]$",
+     "distracteurs": [
+      "$\\left]\\dfrac{\\pi}{3}\\,;\\dfrac{5\\pi}{3}\\right[$",
+      "$\\left]-\\dfrac{\\pi}{3}\\,;\\dfrac{\\pi}{3}\\right[$",
+      "$\\left]\\dfrac{\\pi}{3}\\,;\\pi\\right]$"
+     ],
+     "explication": "On garde l’arc à gauche de la droite $x = \\dfrac{1}{2}$. Dans $\\left]-\\pi\\,;\\pi\\right]$, cet arc est coupé en deux par le point d’abscisse $\\pi$, d’où la réunion. Pièges : $\\left]\\dfrac{\\pi}{3}\\,;\\dfrac{5\\pi}{3}\\right[$ est la réponse dans $[0\\,;2\\pi]$ ; entre $-\\dfrac{\\pi}{3}$ et $\\dfrac{\\pi}{3}$, le cosinus est plus grand que $\\dfrac{1}{2}$.",
+     "difficulte": "medium",
+     "cible": "Exercice #900 : l’intervalle de l’énoncé change l’écriture.",
+     "theoremes": [
+      "Inéquations trigonométriques sur le cercle trigonométrique"
+     ]
+    },
+    {
+     "question": "Quelles affirmations sont vraies ?",
+     "bonnes": [
+      "La fonction $\\cos$ est paire.",
+      "La fonction $\\sin$ est décroissante sur $\\left[\\dfrac{\\pi}{2}\\,;\\dfrac{3\\pi}{2}\\right]$."
+     ],
+     "distracteurs": [
+      "La fonction $\\sin$ est croissante sur $[0\\,;\\pi]$.",
+      "La fonction $\\cos$ est croissante sur $[0\\,;\\pi]$.",
+      "Pour tout réel $x$, $\\cos(x + \\pi) = \\cos x$."
+     ],
+     "explication": "$\\cos(-x) = \\cos x$, et $\\sin$ passe de $1$ à $-1$ entre $\\dfrac{\\pi}{2}$ et $\\dfrac{3\\pi}{2}$. Donc ces deux affirmations sont vraies. Pièges : sur $[0\\,;\\pi]$, $\\sin$ monte puis redescend, et $\\cos$ décroît ; la période de $\\cos$ est $2\\pi$, car $\\cos(x + \\pi) = -\\cos x$.",
+     "difficulte": "medium",
+     "cible": "Exercices #702 et #903 : parité, période et variations.",
+     "theoremes": [
+      "Fonctions cos et sin : périodicité, parité, variations"
+     ]
+    },
+    {
+     "question": "$\\vec{u}$, $\\vec{v}$ et $\\vec{w}$ sont non nuls, avec $\\left(\\overline{\\vec{u}\\,,\\vec{v}}\\right) \\equiv \\dfrac{\\pi}{3}\\ [2\\pi]$ et $\\left(\\overline{\\vec{v}\\,,\\vec{w}}\\right) \\equiv \\dfrac{3\\pi}{4}\\ [2\\pi]$. Quelle est la mesure principale de $\\left(\\overline{\\vec{u}\\,,\\vec{w}}\\right)$ ?",
+     "bonne": "$-\\dfrac{11\\pi}{12}$",
+     "distracteurs": [
+      "$\\dfrac{13\\pi}{12}$",
+      "$\\dfrac{5\\pi}{12}$",
+      "$-\\dfrac{13\\pi}{12}$"
+     ],
+     "explication": "Relation de Chasles : $\\dfrac{\\pi}{3} + \\dfrac{3\\pi}{4} = \\dfrac{13\\pi}{12}$, qui dépasse $\\pi$. On retire $2\\pi$ : $\\dfrac{13\\pi}{12} - 2\\pi = -\\dfrac{11\\pi}{12}$. Pièges : $\\dfrac{13\\pi}{12}$ est une mesure, mais pas la mesure principale ; $\\dfrac{5\\pi}{12}$ est la différence au lieu de la somme.",
+     "difficulte": "medium",
+     "cible": "Exercice #905 : Chasles pour les angles orientés.",
+     "theoremes": [
+      "Relation de Chasles pour les angles orientés",
+      "Mesure principale d'un angle orienté"
+     ]
+    },
+    {
+     "question": "On sait que $\\sin x + \\cos x = \\dfrac{1}{2}$. Que vaut $\\sin^3 x + \\cos^3 x$ ?",
+     "bonne": "$\\dfrac{11}{16}$",
+     "distracteurs": [
+      "$\\dfrac{1}{8}$",
+      "$\\dfrac{5}{16}$",
+      "$\\dfrac{1}{2}$"
+     ],
+     "explication": "En élevant au carré : $1 + 2\\sin x\\cos x = \\dfrac{1}{4}$, donc $\\sin x\\cos x = -\\dfrac{3}{8}$. Puis $\\sin^3 x + \\cos^3 x = (\\sin x + \\cos x)(1 - \\sin x\\cos x) = \\dfrac{1}{2} \\times \\dfrac{11}{8} = \\dfrac{11}{16}$. Pièges : $a^3 + b^3 \\neq (a + b)^3$, ce qui donnerait $\\dfrac{1}{8}$ ; le produit est négatif, sinon on trouve $\\dfrac{5}{16}$.",
+     "difficulte": "hard",
+     "cible": "Exercice #902 : utiliser les identités avec sin et cos.",
+     "theoremes": [
+      "Relation cos²x + sin²x = 1"
+     ],
+     "defi": true
+    },
+    {
+     "question": "Quel est l’ensemble des solutions dans $[0\\,;2\\pi]$ de l’équation $2\\sin^2 x - 5\\cos x + 1 = 0$ ?",
+     "bonne": "$\\left\\{\\dfrac{\\pi}{3}\\,;\\dfrac{5\\pi}{3}\\right\\}$",
+     "distracteurs": [
+      "$\\left\\{\\dfrac{\\pi}{3}\\right\\}$",
+      "$\\left\\{\\dfrac{\\pi}{6}\\,;\\dfrac{11\\pi}{6}\\right\\}$",
+      "Quatre solutions, deux pour chaque racine de l’équation du second degré."
+     ],
+     "explication": "Avec $\\sin^2 x = 1 - \\cos^2 x$ et $X = \\cos x$ : $2X^2 + 5X - 3 = 0$, donc $X = \\dfrac{1}{2}$ ou $X = -3$. Or $-1 \\leq \\cos x \\leq 1$, donc $-3$ est impossible. Reste $\\cos x = \\dfrac{1}{2}$. Pièges : rejeter la racine hors de $[-1\\,;1]$ ; ne pas oublier $\\dfrac{5\\pi}{3}$.",
+     "difficulte": "hard",
+     "cible": "Exercice #901 : équation ramenée au second degré.",
+     "theoremes": [
+      "Équations trigonométriques de base",
+      "Relation cos²x + sin²x = 1"
+     ],
+     "defi": true
+    },
+    {
+     "question": "Que vaut $S = \\cos^2\\dfrac{\\pi}{8} + \\cos^2\\dfrac{3\\pi}{8} + \\cos^2\\dfrac{5\\pi}{8} + \\cos^2\\dfrac{7\\pi}{8}$ ?",
+     "bonne": "$2$",
+     "distracteurs": [
+      "$0$",
+      "$4$",
+      "$1$"
+     ],
+     "explication": "$\\cos\\dfrac{7\\pi}{8} = -\\cos\\dfrac{\\pi}{8}$ et $\\cos\\dfrac{5\\pi}{8} = -\\cos\\dfrac{3\\pi}{8}$, donc $S = 2\\left(\\cos^2\\dfrac{\\pi}{8} + \\cos^2\\dfrac{3\\pi}{8}\\right)$. Or $\\cos\\dfrac{3\\pi}{8} = \\sin\\dfrac{\\pi}{8}$. Donc $S = 2$. Pièges : sans les carrés, la somme serait nulle ; avec les carrés, les signes moins disparaissent.",
+     "difficulte": "hard",
+     "cible": "Exercice #895 : sommes de carrés par les angles associés.",
+     "theoremes": [
+      "Angles associés",
+      "Relation cos²x + sin²x = 1"
+     ],
+     "defi": true
+    },
+    {
+     "question": "Pour tout réel $x$, quelles égalités sont vraies ?",
+     "bonnes": [
+      "$\\sin(\\pi - x) = \\sin x$",
+      "$\\cos\\left(\\dfrac{\\pi}{2} + x\\right) = -\\sin x$"
+     ],
+     "distracteurs": [
+      "$\\cos(\\pi - x) = \\cos x$",
+      "$\\sin(-x) = \\sin x$",
+      "$\\cos(\\pi + x) = \\cos x$"
+     ],
+     "explication": "On lit sur le cercle : $\\pi - x$ est le symétrique de $x$ par rapport à l’axe des ordonnées, donc même sinus et cosinus opposés. Et $\\cos\\left(\\dfrac{\\pi}{2} + x\\right) = -\\sin x$. Pièges : $\\cos(\\pi - x) = -\\cos x$, $\\sin(-x) = -\\sin x$ et $\\cos(\\pi + x) = -\\cos x$. On contrôle avec $x = 0$ ou $x = \\dfrac{\\pi}{6}$.",
+     "difficulte": "medium",
+     "cible": "Exercices #695 et #896 : signes dans les angles associés.",
+     "theoremes": [
+      "Angles associés"
+     ]
+    },
+    {
+     "question": "Soit $x \\in \\left]0\\,;\\dfrac{\\pi}{2}\\right[$. Quelles égalités sont vraies ?",
+     "bonnes": [
+      "$\\cos^4 x - \\sin^4 x = 1 - 2\\sin^2 x$",
+      "$\\cos^2 x = \\dfrac{1}{1 + \\tan^2 x}$"
+     ],
+     "distracteurs": [
+      "$\\cos^4 x + \\sin^4 x = 1$",
+      "$(\\cos x + \\sin x)^2 = 1$",
+      "$\\sin x = \\sqrt{1 - \\cos x}$"
+     ],
+     "explication": "$\\cos^4 x - \\sin^4 x = (\\cos^2 x - \\sin^2 x)(\\cos^2 x + \\sin^2 x) = 1 - 2\\sin^2 x$. Donc cette égalité est vraie, et la seconde vient de $1 + \\tan^2 x = \\dfrac{1}{\\cos^2 x}$. Pièges : $\\cos^4 x + \\sin^4 x = 1 - 2\\sin^2 x\\cos^2 x$ ; le double produit dans $(\\cos x + \\sin x)^2$ ; $\\sin x = \\sqrt{1 - \\cos^2 x}$, avec un carré.",
+     "difficulte": "medium",
+     "cible": "Exercices #697 et #902 : identités trigonométriques.",
+     "theoremes": [
+      "Relation cos²x + sin²x = 1",
+      "Relation 1 + tan²x = 1/cos²x"
+     ]
+    }
+   ]
+  }
+ ]
+}

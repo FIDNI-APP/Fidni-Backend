@@ -1,0 +1,229 @@
+{
+ "niveau": "Tronc commun Sciences",
+ "chapitres": [
+  {
+   "chapitre": "Ensembles de nombres ℕ, ℤ, 𝔻, ℚ et ℝ",
+   "questions": [
+    {
+     "question": "Soit $x = \\sqrt{2} + \\sqrt{3}$. On admet que $\\sqrt{6} \\notin \\mathbb{Q}$. Quel raisonnement prouve que $x \\notin \\mathbb{Q}$ ?",
+     "bonne": "Si $x \\in \\mathbb{Q}$, alors $\\sqrt{6} = \\dfrac{x^2 - 5}{2} \\in \\mathbb{Q}$, ce qui est faux.",
+     "distracteurs": [
+      "$\\sqrt{2}$ et $\\sqrt{3}$ sont irrationnels, donc leur somme l’est aussi.",
+      "$x^2 = 2 + 3 = 5$ et $\\sqrt{5} \\notin \\mathbb{Q}$, donc $x \\notin \\mathbb{Q}$.",
+      "La calculatrice affiche $3{,}146264\\dots$ sans répétition, donc $x \\notin \\mathbb{Q}$."
+     ],
+     "explication": "$x^2 = 5 + 2\\sqrt{6}$, donc $\\sqrt{6} = \\dfrac{x^2 - 5}{2}$. Si $x$ était rationnel, $\\sqrt{6}$ le serait aussi : contradiction. Pièges : la somme de deux irrationnels peut être rationnelle, par exemple $\\sqrt{2} + (-\\sqrt{2}) = 0$ ; oublier le double produit dans $x^2$ ; quelques décimales ne prouvent rien.",
+     "difficulte": "hard",
+     "cible": "Exercice #867, question 5 « √2 + √3 n’est pas rationnel » : 33 % de réussite.",
+     "theoremes": [
+      "Irrationalité de √2",
+      "Identités remarquables"
+     ],
+     "defi": true
+    },
+    {
+     "question": "Soit $x = \\sqrt{2} + \\sqrt{3}$. Que vaut $x^2 + \\dfrac{1}{x^2}$ ?",
+     "bonne": "$10$",
+     "distracteurs": [
+      "$12$",
+      "$8$",
+      "$4\\sqrt{6}$"
+     ],
+     "explication": "$\\dfrac{1}{x} = \\sqrt{3} - \\sqrt{2}$, donc $x + \\dfrac{1}{x} = 2\\sqrt{3}$. Puis $x^2 + \\dfrac{1}{x^2} = \\left(2\\sqrt{3}\\right)^2 - 2 = 12 - 2 = 10$. Pièges : $\\left(x + \\dfrac{1}{x}\\right)^2$ contient le double produit $2 \\times x \\times \\dfrac{1}{x} = 2$, à retirer une seule fois.",
+     "difficulte": "hard",
+     "cible": "Question du quiz « x + 1/x = 3 » : aucune bonne réponse ; variante avec des racines.",
+     "theoremes": [
+      "Identités remarquables",
+      "Multiplication par l'expression conjuguée"
+     ],
+     "defi": true
+    }
+   ]
+  },
+  {
+   "chapitre": "Arithmétique dans ℕ",
+   "questions": [
+    {
+     "question": "Soit $n \\in \\mathbb{N}$ et $X = 3 \\times 5^{n+1} - 5^n$. Pourquoi $X$ n’est-il jamais un carré parfait ?",
+     "bonne": "$X = 2 \\times 7 \\times 5^n$ : l’exposant de $2$ est $1$, un nombre impair.",
+     "distracteurs": [
+      "$X = 14 \\times 5^n$ est pair, et un nombre pair n’est pas un carré parfait.",
+      "$X = 14 \\times 5^n$, et $5^n$ n’est jamais un carré parfait.",
+      "$X = 2 \\times 5^n$, et l’exposant de $2$ est impair."
+     ],
+     "explication": "$X = 5^n(15 - 1) = 14 \\times 5^n = 2 \\times 7 \\times 5^n$. Dans un carré parfait, tous les exposants de la décomposition sont pairs, et ici $2$ a pour exposant $1$. Pièges : $4$ et $36$ sont pairs et sont des carrés ; $5^n$ est un carré quand $n$ est pair.",
+     "difficulte": "hard",
+     "cible": "DS n° 3 de janvier 2027, question bonus : 20 % de réussite.",
+     "theoremes": [
+      "Décomposition en facteurs premiers"
+     ],
+     "defi": true
+    },
+    {
+     "question": "$a$ et $b$ sont deux entiers naturels non nuls, $a \\neq b$. On a $a^4 + 4b^4 = (a^2 - 2ab + 2b^2)(a^2 + 2ab + 2b^2)$. Que faut-il encore vérifier pour conclure que $a^4 + 4b^4$ n’est pas premier ?",
+     "bonne": "Que le plus petit facteur est différent de $1$ : $(a - b)^2 + b^2 \\geq 2$.",
+     "distracteurs": [
+      "Rien : un produit de deux entiers n’est jamais premier.",
+      "Que les deux facteurs sont des nombres premiers.",
+      "Que les deux facteurs sont pairs."
+     ],
+     "explication": "Un produit $m \\times k$ n’est pas premier si $m \\geq 2$ et $k \\geq 2$. Ici $a^2 - 2ab + 2b^2 = (a - b)^2 + b^2 \\geq 1 + 1 = 2$, car $a \\neq b$ et $b \\geq 1$, et l’autre facteur est plus grand. Pièges : $5 = 1 \\times 5$ est premier ; c’est le cas de $a = b = 1$.",
+     "difficulte": "hard",
+     "cible": "DS n° 1 de 2023, « Montrer que a⁴ + 4b⁴ n’est pas premier » : 25 % de réussite.",
+     "theoremes": [
+      "Propriétés de la divisibilité",
+      "Test de primalité (diviseurs premiers ≤ √n)"
+     ],
+     "defi": true
+    },
+    {
+     "question": "Soit $p$ un nombre premier, $p \\geq 5$. Pourquoi $12$ divise-t-il $p^2 - 1$ ?",
+     "bonne": "$p - 1$ et $p + 1$ sont pairs, et l’un des deux est divisible par $3$.",
+     "distracteurs": [
+      "$p$ est impair, donc $p^2 - 1$ est pair, donc divisible par $12$.",
+      "$p - 1$ et $p + 1$ sont divisibles par $6$ tous les deux.",
+      "$p$ est premier, donc $p^2 - 1$ est divisible par tous les entiers plus petits que $p$."
+     ],
+     "explication": "$p^2 - 1 = (p - 1)(p + 1)$. $p$ est impair, donc les deux facteurs sont pairs : leur produit est divisible par $4$. Parmi $p - 1$, $p$, $p + 1$, un est multiple de $3$, et ce n’est pas $p$. Donc $4$ et $3$ divisent $p^2 - 1$, et $12$ aussi. Pièges : un seul des deux est multiple de $3$ : pour $p = 7$, $6$ l’est, $8$ non.",
+     "difficulte": "hard",
+     "cible": "Exercice #58 « 12 divise p² − 1 » : 33 % de réussite.",
+     "theoremes": [
+      "Propriétés de la divisibilité"
+     ],
+     "defi": true
+    }
+   ]
+  },
+  {
+   "chapitre": "Calcul vectoriel dans le plan",
+   "questions": [
+    {
+     "question": "$ABC$ est un triangle, $I$ le milieu de $[AB]$ et $J$ le point tel que $\\overrightarrow{AJ} = 2\\,\\overrightarrow{AC}$. Le point $K$ vérifie $\\overrightarrow{BK} = k\\,\\overrightarrow{BC}$. Pour quelle valeur de $k$ les points $I$, $J$ et $K$ sont-ils alignés ?",
+     "bonne": "$k = \\dfrac{2}{3}$",
+     "distracteurs": [
+      "$k = \\dfrac{1}{3}$",
+      "$k = \\dfrac{1}{2}$",
+      "$k = \\dfrac{3}{2}$"
+     ],
+     "explication": "$\\overrightarrow{IJ} = -\\dfrac{1}{2}\\overrightarrow{AB} + 2\\,\\overrightarrow{AC}$ et $\\overrightarrow{IK} = \\overrightarrow{IB} + k\\,\\overrightarrow{BC} = \\left(\\dfrac{1}{2} - k\\right)\\overrightarrow{AB} + k\\,\\overrightarrow{AC}$. Colinéaires : $2\\left(\\dfrac{1}{2} - k\\right) = -\\dfrac{k}{2}$, donc $k = \\dfrac{2}{3}$. Pièges : tout écrire avec $\\overrightarrow{AB}$ et $\\overrightarrow{AC}$ avant de comparer.",
+     "difficulte": "hard",
+     "cible": "Exercices #336, #1133 et #1134 : alignement, 33 à 50 % de réussite.",
+     "theoremes": [
+      "Condition de colinéarité de deux vecteurs",
+      "Relation de Chasles"
+     ],
+     "defi": true
+    },
+    {
+     "question": "$ABC$ est un triangle. Le point $M$ vérifie $\\overrightarrow{MA} - \\overrightarrow{MB} + \\overrightarrow{MC} = \\vec{0}$. Que peut-on affirmer ?",
+     "bonne": "$ABCM$ est un parallélogramme.",
+     "distracteurs": [
+      "$ABMC$ est un parallélogramme.",
+      "$M$ est le centre de gravité du triangle $ABC$.",
+      "$M$ est le milieu de $[AC]$."
+     ],
+     "explication": "$\\overrightarrow{MA} - \\overrightarrow{MB} = \\overrightarrow{BA}$, donc $\\overrightarrow{MC} = -\\overrightarrow{BA} = \\overrightarrow{AB}$. Donc $ABCM$ est un parallélogramme. Pièges : $\\overrightarrow{MA} - \\overrightarrow{MB} = \\overrightarrow{BA}$, et non $\\overrightarrow{AB}$ ; le centre de gravité vérifie une somme avec trois signes plus ; l’ordre des lettres compte.",
+     "difficulte": "hard",
+     "cible": "Question du quiz « MA + MB = AB » : 31 % de réussite.",
+     "theoremes": [
+      "Relation de Chasles",
+      "Caractérisation vectorielle d'un parallélogramme"
+     ],
+     "defi": true
+    }
+   ]
+  },
+  {
+   "chapitre": "Ordre dans ℝ",
+   "questions": [
+    {
+     "question": "Quel est l’ensemble des solutions dans $\\mathbb{R}$ de l’équation $|x - 4| + |7 - x| = 2$ ?",
+     "bonne": "$\\varnothing$",
+     "distracteurs": [
+      "$\\left\\{\\dfrac{9}{2}\\,;\\dfrac{13}{2}\\right\\}$",
+      "$\\left\\{\\dfrac{9}{2}\\right\\}$",
+      "$[4\\,;7]$"
+     ],
+     "explication": "Inégalité triangulaire : $|x - 4| + |7 - x| \\geq |(x - 4) + (7 - x)| = 3$. Une somme au moins égale à $3$ ne vaut jamais $2$. Donc il n’y a pas de solution. Pièges : résoudre $11 - 2x = 2$ donne $\\dfrac{9}{2}$, mais cette écriture n’est valable que pour $x < 4$ : il faut contrôler chaque cas.",
+     "difficulte": "hard",
+     "cible": "Exercice #343, question 3 : 43 % de réussite.",
+     "theoremes": [
+      "Inégalité triangulaire",
+      "Propriétés de la valeur absolue"
+     ],
+     "defi": true
+    },
+    {
+     "question": "Soient $s$ et $t$ deux réels tels que $0 \\leq s \\leq t$. Comparer $\\dfrac{s}{1 + s}$ et $\\dfrac{t}{1 + t}$.",
+     "bonne": "$\\dfrac{s}{1 + s} \\leq \\dfrac{t}{1 + t}$, car $\\dfrac{x}{1 + x} = 1 - \\dfrac{1}{1 + x}$.",
+     "distracteurs": [
+      "$\\dfrac{s}{1 + s} \\geq \\dfrac{t}{1 + t}$, car $1 + s \\leq 1 + t$.",
+      "$\\dfrac{s}{1 + s} \\leq \\dfrac{t}{1 + t}$, car on divise membre à membre $s \\leq t$ et $1 + s \\leq 1 + t$.",
+      "On ne peut pas comparer sans connaître $s$ et $t$."
+     ],
+     "explication": "$1 + s \\leq 1 + t$ donne $\\dfrac{1}{1 + s} \\geq \\dfrac{1}{1 + t}$, puis $1 - \\dfrac{1}{1 + s} \\leq 1 - \\dfrac{1}{1 + t}$. Pièges : on ne divise jamais deux inégalités membre à membre : $1 \\leq 2$ et $1 \\leq 4$, mais $\\dfrac{1}{1} > \\dfrac{2}{4}$ ; écrire $1 - \\dfrac{1}{1 + x}$ règle le problème.",
+     "difficulte": "hard",
+     "cible": "Devoir préparation n° 2, inégalité avec |x + y|/(1 + |x + y|) : 48 % de réussite.",
+     "theoremes": [
+      "Ordre et opérations"
+     ],
+     "defi": true
+    },
+    {
+     "question": "Soit $a > 0$ avec $a \\neq 1$. Pour montrer que $\\left|\\dfrac{1 + \\sqrt{a}}{2} - 1\\right| < \\dfrac{1}{2}|a - 1|$, on écrit que $\\left|\\dfrac{1 + \\sqrt{a}}{2} - 1\\right|$ est égal à :",
+     "bonne": "$\\dfrac{|a - 1|}{2\\left(\\sqrt{a} + 1\\right)}$",
+     "distracteurs": [
+      "$\\dfrac{|a - 1|}{2\\left(\\sqrt{a} - 1\\right)}$",
+      "$\\dfrac{|a - 1|}{\\sqrt{a} + 1}$",
+      "$\\dfrac{\\sqrt{a} - 1}{2}$"
+     ],
+     "explication": "$\\dfrac{1 + \\sqrt{a}}{2} - 1 = \\dfrac{\\sqrt{a} - 1}{2} = \\dfrac{a - 1}{2(\\sqrt{a} + 1)}$. Comme $\\sqrt{a} + 1 > 1$, on obtient bien moins que $\\dfrac{1}{2}|a - 1|$. Pièges : garder la valeur absolue, car $\\sqrt{a} - 1$ est négatif si $a < 1$ ; l’expression conjuguée de $\\sqrt{a} - 1$ est $\\sqrt{a} + 1$.",
+     "difficulte": "hard",
+     "cible": "DS n° 2 de décembre 2024, question 20 : 47 % de réussite.",
+     "theoremes": [
+      "Propriétés de la valeur absolue",
+      "Ordre et opérations"
+     ],
+     "defi": true
+    }
+   ]
+  },
+  {
+   "chapitre": "Équations, inéquations et systèmes",
+   "questions": [
+    {
+     "question": "Quel est l’ensemble des solutions dans $\\mathbb{R}$ de l’inéquation $\\dfrac{1}{x^2} \\geq 1$ ?",
+     "bonne": "$\\left[-1\\,;0\\right[ \\cup \\left]0\\,;1\\right]$",
+     "distracteurs": [
+      "$\\left]0\\,;1\\right]$",
+      "$[-1\\,;1]$",
+      "$\\left]-\\infty\\,;-1\\right] \\cup \\left[1\\,;+\\infty\\right[$"
+     ],
+     "explication": "Pour $x \\neq 0$, $x^2 > 0$ : l’inéquation équivaut à $x^2 \\leq 1$, soit $-1 \\leq x \\leq 1$. On retire $0$, où $\\dfrac{1}{x^2}$ n’existe pas. Pièges : oublier la valeur interdite ; oublier les négatifs ; le sens change quand on passe à l’inverse.",
+     "difficulte": "hard",
+     "cible": "DS n° 2 de novembre 2019, question 14 : 60 % de réussite.",
+     "theoremes": [
+      "Signe du trinôme"
+     ],
+     "defi": true
+    },
+    {
+     "question": "On veut montrer que $P(x) = x^4 - x^3 + x^2 - x + 1 > 0$. Pour $x \\geq 1$, quelle écriture permet de conclure directement ?",
+     "bonne": "$P(x) = x^3(x - 1) + x(x - 1) + 1$",
+     "distracteurs": [
+      "$P(x) = x^4 + x^2 + 1 - \\left(x^3 + x\\right)$",
+      "$P(x) = x^4 - x^2(x - 1) - (x - 1)$",
+      "$P(x) = 1 - x\\left(1 - x + x^2 - x^3\\right)$"
+     ],
+     "explication": "Pour $x \\geq 1$, $x - 1 \\geq 0$, donc $x^3(x - 1) + x(x - 1) \\geq 0$ et $P(x) \\geq 1 > 0$. Pièges : les autres écritures sont exactes, mais elles contiennent une soustraction dont le signe reste à étudier. On cherche une somme de termes positifs.",
+     "difficulte": "hard",
+     "cible": "DS n° 2 de 2020, question 25 : 33 % de réussite.",
+     "theoremes": [
+      "Signe de ax + b"
+     ],
+     "defi": true
+    }
+   ]
+  }
+ ]
+}

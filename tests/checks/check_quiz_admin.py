@@ -124,5 +124,12 @@ r = cl.patch(f'/api/pilotage/quiz/question/{mid}/', {'correct_answer': 4}, forma
 q1.refresh_from_db()
 check('« correct_answer » seul : question à une réponse', r.status_code == 200 and q1.bonnes() == [4], r.data)
 
+# ── Défi : case à cocher du Pilotage
+r = cl.patch(f'/api/pilotage/quiz/question/{mid}/', {'defi': True}, format='json')
+check('question marquée « défi »', r.status_code == 200 and r.data['defi'] is True
+      and SkillQuestion.objects.get(pk=mid).defi, r.data)
+check('défi : vrai ou faux seulement', cl.patch(f'/api/pilotage/quiz/question/{mid}/', {'defi': 'oui'},
+                                                format='json').status_code == 400)
+
 print(f'\n{sum(results)}/{len(results)} vérifications réussies')
 sys.exit(0 if all(results) else 1)

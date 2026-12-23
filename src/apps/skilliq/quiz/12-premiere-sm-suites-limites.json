@@ -1,0 +1,572 @@
+{
+ "niveau": "1ère Bac SM",
+ "chapitres": [
+  {
+   "chapitre": "Suites numériques",
+   "questions": [
+    {
+     "question": "$(u_n)$ est arithmétique, avec $u_3 = 5$ et $u_{10} = 26$. Que vaut $u_{20}$ ?",
+     "bonne": "$56$",
+     "distracteurs": [
+      "$65$",
+      "$59$",
+      "$53$"
+     ],
+     "explication": "$u_{10} = u_3 + 7r$, donc $7r = 21$ et $r = 3$. Puis $u_{20} = u_{10} + 10r = 26 + 30 = 56$. Pièges : on compte la différence des indices, $20 - 10 = 10$ ; $65 = 5 + 20 \\times 3$ fait comme si $5$ était $u_0$.",
+     "difficulte": "easy",
+     "cible": "Exercices #1039 et #1045 : raison et terme général.",
+     "theoremes": [
+      "Suites arithmétiques et géométriques"
+     ]
+    },
+    {
+     "question": "$(u_n)$ est arithmétique et $S = u_2 + u_3 + \\dots + u_{12}$. Alors $S$ est égale à :",
+     "bonne": "$\\dfrac{11\\,(u_2 + u_{12})}{2}$",
+     "distracteurs": [
+      "$\\dfrac{10\\,(u_2 + u_{12})}{2}$",
+      "$\\dfrac{12\\,(u_2 + u_{12})}{2}$",
+      "$11\\,(u_2 + u_{12})$"
+     ],
+     "explication": "Nombre de termes : $12 - 2 + 1 = 11$. Donc $S = 11 \\times \\dfrac{u_2 + u_{12}}{2}$. Pièges : $12 - 2 = 10$ oublie un terme ; le dernier indice $12$ n’est le nombre de termes que si la somme commence à $u_1$ ; ne pas oublier de diviser par $2$.",
+     "difficulte": "easy",
+     "cible": "Exercices #1040 et #1041 : compter les termes d’une somme.",
+     "theoremes": [
+      "Somme de termes consécutifs"
+     ]
+    },
+    {
+     "question": "$(v_n)$ est géométrique de raison $q \\neq 1$. Alors $v_1 + v_2 + \\dots + v_n$ est égale à :",
+     "bonne": "$v_1 \\times \\dfrac{1 - q^{n}}{1 - q}$",
+     "distracteurs": [
+      "$v_1 \\times \\dfrac{1 - q^{n+1}}{1 - q}$",
+      "$v_0 \\times \\dfrac{1 - q^{n}}{1 - q}$",
+      "$v_1 \\times \\dfrac{1 - q^{n-1}}{1 - q}$"
+     ],
+     "explication": "Premier terme $v_1$, et il y a $n$ termes de $v_1$ à $v_n$. Donc l’exposant est $n$. Pièges : l’exposant $n + 1$ va avec une somme qui commence à $v_0$ ; le facteur devant la fraction est le premier terme de la somme.",
+     "difficulte": "easy",
+     "cible": "Exercices #1042 et #582 : « Calculer Tₙ = Σ vₖ », 50 % de réussite.",
+     "theoremes": [
+      "Somme de termes consécutifs"
+     ]
+    },
+    {
+     "question": "Que vaut $S = 3 + 5 + 7 + \\dots + 201$ ?",
+     "bonne": "$10\\,200$",
+     "distracteurs": [
+      "$10\\,098$",
+      "$20\\,400$",
+      "$10\\,302$"
+     ],
+     "explication": "Suite arithmétique de raison $2$ : $201 = 3 + 2(n - 1)$ donne $n = 100$ termes. Donc $S = \\dfrac{100 \\times (3 + 201)}{2} = 10\\,200$. Pièges : avec $99$ termes on trouve $10\\,098$, avec $101$ termes $10\\,302$ ; sans diviser par $2$, $20\\,400$.",
+     "difficulte": "medium",
+     "cible": "Exercice #1041 : somme de nombres impairs.",
+     "theoremes": [
+      "Somme de termes consécutifs"
+     ]
+    },
+    {
+     "question": "$(u_n)$ est une suite croissante. Que peut-on affirmer ?",
+     "bonne": "$(u_n)$ est minorée par son premier terme.",
+     "distracteurs": [
+      "$(u_n)$ est majorée par son premier terme.",
+      "$(u_n)$ n’est pas majorée.",
+      "$u_n \\geq 0$ à partir d’un certain rang."
+     ],
+     "explication": "$u_n \\geq u_{n-1} \\geq \\dots \\geq u_0$. Donc $(u_n)$ est minorée par $u_0$. Pièges : une suite croissante peut être majorée, par exemple $u_n = -\\dfrac{1}{n + 1}$, qui est croissante, majorée par $0$ et toujours négative.",
+     "difficulte": "easy",
+     "cible": "Programme : suite croissante et minorant.",
+     "theoremes": [
+      "Suite majorée, minorée, monotone"
+     ]
+    },
+    {
+     "question": "On sait que $\\dfrac{u_{n+1}}{u_n} > 1$ pour tout $n \\in \\mathbb{N}$. Que peut-on conclure ?",
+     "bonne": "Si de plus $u_n > 0$ pour tout $n$, alors $(u_n)$ est strictement croissante.",
+     "distracteurs": [
+      "$(u_n)$ est strictement croissante, dans tous les cas.",
+      "$(u_n)$ est géométrique.",
+      "$(u_n)$ est strictement croissante si $u_n < 0$ pour tout $n$."
+     ],
+     "explication": "Si $u_n > 0$, on multiplie par $u_n$ sans changer le sens : $u_{n+1} > u_n$. Donc $(u_n)$ est strictement croissante. Pièges : si $u_n < 0$, le sens change ; $u_n = -2^n$ vérifie $\\dfrac{u_{n+1}}{u_n} = 2 > 1$ et pourtant décroît ; un quotient plus grand que $1$ n’est pas forcément constant.",
+     "difficulte": "medium",
+     "cible": "Exercice #1044 : suite géométrique à termes négatifs.",
+     "theoremes": [
+      "Suite majorée, minorée, monotone"
+     ]
+    },
+    {
+     "question": "Quelles affirmations sont vraies ?",
+     "bonnes": [
+      "La suite $u_n = \\dfrac{2n + 1}{n + 2}$ est majorée par $2$.",
+      "La suite $u_n = (-1)^n + \\dfrac{1}{n + 1}$ est bornée."
+     ],
+     "distracteurs": [
+      "Toute suite décroissante est minorée.",
+      "Toute suite croissante est non majorée.",
+      "La suite $u_n = (-1)^n\\,n$ est minorée."
+     ],
+     "explication": "$\\dfrac{2n + 1}{n + 2} = 2 - \\dfrac{3}{n + 2} < 2$, et $-1 \\leq (-1)^n + \\dfrac{1}{n + 1} \\leq 2$. Donc ces deux affirmations sont vraies. Pièges : $u_n = -n$ est décroissante et non minorée ; $1 - \\dfrac{1}{n + 1}$ est croissante et majorée ; $(-1)^n n$ prend des valeurs négatives aussi grandes qu’on veut.",
+     "difficulte": "medium",
+     "cible": "DS n° 3 de janvier 2017, « La suite est-elle majorée ? » : 50 % de réussite.",
+     "theoremes": [
+      "Suite majorée, minorée, monotone"
+     ]
+    },
+    {
+     "question": "$u_0 = 3$ et $u_{n+1} = 5 - \\dfrac{16}{3 + u_n}$. On montre par récurrence que $u_n \\geq 1$. Dans l’hérédité, on suppose $u_n \\geq 1$ et on écrit :",
+     "bonne": "$3 + u_n \\geq 4$, donc $\\dfrac{16}{3 + u_n} \\leq 4$, donc $u_{n+1} \\geq 1$.",
+     "distracteurs": [
+      "$3 + u_n \\geq 4$, donc $\\dfrac{16}{3 + u_n} \\geq 4$, donc $u_{n+1} \\geq 1$.",
+      "$3 + u_n \\geq 4$, donc $\\dfrac{16}{3 + u_n} \\leq 4$, donc $u_{n+1} \\leq 1$.",
+      "$u_{n+1} \\geq 1$, car la propriété est vraie pour tout $n$."
+     ],
+     "explication": "Passer à l’inverse de nombres strictement positifs change le sens, puis multiplier par $-1$ le change encore. Donc $5 - \\dfrac{16}{3 + u_n} \\geq 5 - 4 = 1$. Pièges : il y a deux changements de sens ; et on ne peut pas utiliser la propriété « pour tout $n$ », c’est ce qu’on veut démontrer.",
+     "difficulte": "medium",
+     "cible": "Exercices #1036 et #847 : hérédité avec un quotient.",
+     "theoremes": [
+      "Raisonnement par récurrence",
+      "Suite majorée, minorée, monotone"
+     ]
+    },
+    {
+     "question": "Pour quelles valeurs du réel $x$ les nombres $3$, $x$ et $12$ sont-ils, dans cet ordre, trois termes consécutifs d’une suite géométrique ?",
+     "bonne": "$x = 6$ ou $x = -6$",
+     "distracteurs": [
+      "$x = 6$ seulement",
+      "$x = 7{,}5$",
+      "$x = 36$"
+     ],
+     "explication": "Trois termes consécutifs d’une suite géométrique vérifient $x^2 = 3 \\times 12 = 36$. Donc $x = 6$ (raison $2$) ou $x = -6$ (raison $-2$). Pièges : la raison peut être négative ; $7{,}5 = \\dfrac{3 + 12}{2}$ est le cas d’une suite arithmétique.",
+     "difficulte": "easy",
+     "cible": "Programme : moyenne géométrique et moyenne arithmétique.",
+     "theoremes": [
+      "Suites arithmétiques et géométriques"
+     ]
+    },
+    {
+     "question": "$u_0 = 1$ et $u_{n+1} = \\dfrac{u_n}{1 + 2u_n}$ pour tout $n$. La suite $v_n = \\dfrac{1}{u_n}$ est arithmétique. Alors $u_n$ est égal à :",
+     "bonne": "$\\dfrac{1}{2n + 1}$",
+     "distracteurs": [
+      "$2n + 1$",
+      "$\\dfrac{1}{2n}$",
+      "$\\dfrac{1}{3^n}$"
+     ],
+     "explication": "$v_{n+1} = \\dfrac{1 + 2u_n}{u_n} = v_n + 2$ et $v_0 = 1$, donc $v_n = 1 + 2n$. Donc $u_n = \\dfrac{1}{2n + 1}$. Pièges : $2n + 1$ est $v_n$, il reste à revenir à $u_n$ ; $u_1 = \\dfrac{1}{3}$ mais $u_2 = \\dfrac{1}{5}$, la suite n’est pas géométrique.",
+     "difficulte": "medium",
+     "cible": "Exercice #846 : la suite des inverses.",
+     "theoremes": [
+      "Suite auxiliaire arithmétique ou géométrique"
+     ]
+    },
+    {
+     "question": "$u_0 = 3$ et $u_{n+1} = 3u_n - 4$ pour tout $n$. On pose $v_n = u_n - 2$. Alors :",
+     "bonne": "$u_n = 3^n + 2$",
+     "distracteurs": [
+      "$u_n = 3^n - 2$",
+      "$u_n = 3^{n+1} + 2$",
+      "$u_n = 3^n$"
+     ],
+     "explication": "$v_{n+1} = 3u_n - 6 = 3(u_n - 2) = 3v_n$ et $v_0 = 1$, donc $v_n = 3^n$. Donc $u_n = v_n + 2 = 3^n + 2$. Pièges : le premier terme est $v_0 = 1$ et non $u_0 = 3$ ; $3^n$ est $v_n$ ; un contrôle avec $u_1 = 5$ élimine les autres réponses.",
+     "difficulte": "medium",
+     "cible": "Exercice #845 : suite géométrique auxiliaire.",
+     "theoremes": [
+      "Suite auxiliaire arithmétique ou géométrique"
+     ]
+    },
+    {
+     "question": "On pose $v_n = \\dfrac{2}{2u_n - 3}$ et on a trouvé $v_n = \\dfrac{2n + 3}{3}$ pour tout $n \\in \\mathbb{N}$. Que vaut $u_n$ ?",
+     "bonne": "$u_n = \\dfrac{3}{2} + \\dfrac{3}{2n + 3}$",
+     "distracteurs": [
+      "$u_n = \\dfrac{3}{2} + \\dfrac{2n + 3}{3}$",
+      "$u_n = \\dfrac{3}{2} + \\dfrac{6}{2n + 3}$",
+      "$u_n = \\dfrac{3}{2n + 3} - \\dfrac{3}{2}$"
+     ],
+     "explication": "$2u_n - 3 = \\dfrac{2}{v_n}$, donc $u_n = \\dfrac{3}{2} + \\dfrac{1}{v_n} = \\dfrac{3}{2} + \\dfrac{3}{2n + 3}$. Pièges : c’est $\\dfrac{1}{v_n}$ qui intervient, pas $v_n$ ; il faut diviser aussi $\\dfrac{2}{v_n}$ par $2$ ; $-3$ change de signe en changeant de membre.",
+     "difficulte": "hard",
+     "cible": "Exercice #575, question 3.b « Exprimer vₙ puis uₙ » : 33 % de réussite.",
+     "theoremes": [
+      "Suite auxiliaire arithmétique ou géométrique"
+     ],
+     "defi": true
+    },
+    {
+     "question": "Pour $n \\in \\mathbb{N}^*$, $u_n = \\dfrac{1}{n + 1} + \\dfrac{1}{n + 2} + \\dots + \\dfrac{1}{2n}$. Que vaut $u_{n+1} - u_n$ ?",
+     "bonne": "$\\dfrac{1}{2n + 1} - \\dfrac{1}{2n + 2}$",
+     "distracteurs": [
+      "$\\dfrac{1}{2n + 2}$",
+      "$\\dfrac{1}{2n + 1} + \\dfrac{1}{2n + 2}$",
+      "$\\dfrac{1}{2n + 1} - \\dfrac{1}{n + 1}$"
+     ],
+     "explication": "$u_{n+1}$ va de $\\dfrac{1}{n + 2}$ à $\\dfrac{1}{2n + 2}$ : on gagne $\\dfrac{1}{2n + 1}$ et $\\dfrac{1}{2n + 2}$, on perd $\\dfrac{1}{n + 1} = \\dfrac{2}{2n + 2}$. Donc $u_{n+1} - u_n = \\dfrac{1}{2n + 1} - \\dfrac{1}{2n + 2} > 0$ : la suite est croissante. Pièges : le premier terme de la somme change aussi avec $n$.",
+     "difficulte": "hard",
+     "cible": "Exercice #852, question 3 : 33 % de réussite.",
+     "theoremes": [
+      "Suite majorée, minorée, monotone"
+     ],
+     "defi": true
+    },
+    {
+     "question": "Pour $n \\in \\mathbb{N}^*$, $u_n = \\dfrac{1}{n + 1} + \\dfrac{1}{n + 2} + \\dots + \\dfrac{1}{2n}$. Quel raisonnement prouve que $\\dfrac{1}{2} \\leq u_n < 1$ ?",
+     "bonne": "Chacun des $n$ termes vérifie $\\dfrac{1}{2n} \\leq \\dfrac{1}{n + k} < \\dfrac{1}{n}$, donc $n \\times \\dfrac{1}{2n} \\leq u_n < n \\times \\dfrac{1}{n}$.",
+     "distracteurs": [
+      "Chaque terme vérifie $\\dfrac{1}{2n} \\leq \\dfrac{1}{n + k} < \\dfrac{1}{n}$, donc $\\dfrac{1}{2n} \\leq u_n < \\dfrac{1}{n}$.",
+      "$u_1 = \\dfrac{1}{2}$ et $(u_n)$ est décroissante, donc $\\dfrac{1}{2} \\leq u_n < 1$.",
+      "Chaque terme est plus petit que $1$, donc leur somme aussi."
+     ],
+     "explication": "On encadre chaque terme, puis on additionne les $n$ encadrements. Donc $\\dfrac{1}{2} \\leq u_n < 1$. Pièges : oublier de multiplier par le nombre de termes ; $(u_n)$ est croissante, pas décroissante ; une somme de nombres plus petits que $1$ peut dépasser $1$.",
+     "difficulte": "hard",
+     "cible": "Exercice #852, question 4 : 33 % de réussite.",
+     "theoremes": [
+      "Suite majorée, minorée, monotone"
+     ],
+     "defi": true
+    },
+    {
+     "question": "On sait que $1 - u_0 = \\dfrac{1}{2}$, que $u_n \\leq 1$ et que $1 - u_{n+1} \\leq \\dfrac{1}{2}(1 - u_n)$ pour tout $n \\in \\mathbb{N}$. Que peut-on en déduire pour tout $n$ ?",
+     "bonne": "$1 - u_n \\leq \\left(\\dfrac{1}{2}\\right)^{n+1}$",
+     "distracteurs": [
+      "$1 - u_n = \\left(\\dfrac{1}{2}\\right)^{n+1}$",
+      "$1 - u_n \\geq \\left(\\dfrac{1}{2}\\right)^{n+1}$",
+      "$1 - u_n \\leq \\dfrac{1}{2}(n + 1)$ et rien de mieux"
+     ],
+     "explication": "Par récurrence : vrai pour $n = 0$ ; si $1 - u_n \\leq \\left(\\dfrac{1}{2}\\right)^{n+1}$, alors $1 - u_{n+1} \\leq \\dfrac{1}{2}\\left(\\dfrac{1}{2}\\right)^{n+1} = \\left(\\dfrac{1}{2}\\right)^{n+2}$. Pièges : l’hypothèse est une inégalité, $(1 - u_n)$ n’est donc pas géométrique ; à chaque étape on multiplie par $\\dfrac{1}{2}$, on n’ajoute pas.",
+     "difficulte": "hard",
+     "cible": "Exercice #1038, question 4 « 1 − u(n+1) ≤ ½(1 − u(n)) » : 43 % de réussite.",
+     "theoremes": [
+      "Raisonnement par récurrence"
+     ],
+     "defi": true
+    },
+    {
+     "question": "$(u_n)$ est géométrique de raison $q = -2$ et $u_0 = 3$. Quelles affirmations sont vraies ?",
+     "bonnes": [
+      "$u_5 = -96$",
+      "$(u_n)$ n’est ni croissante ni décroissante."
+     ],
+     "distracteurs": [
+      "$(u_n)$ est décroissante, car $q < 0$.",
+      "$u_n = -6^n$ pour tout $n$.",
+      "$(u_n)$ est minorée par $-96$."
+     ],
+     "explication": "$u_5 = 3 \\times (-2)^5 = 3 \\times (-32) = -96$. Les termes $3$, $-6$, $12$, $-24$ changent de signe. Donc la suite n’est pas monotone. Pièges : une raison négative donne des signes alternés, pas une suite décroissante ; $3 \\times (-2)^n \\neq -6^n$ ; $u_7 = -384 < -96$.",
+     "difficulte": "medium",
+     "cible": "Exercices #1042 et #1044 : signe de la raison.",
+     "theoremes": [
+      "Suites arithmétiques et géométriques"
+     ]
+    },
+    {
+     "question": "$u_0 = 1$ et $u_{n+1} = \\dfrac{2u_n + 3}{u_n + 4}$. On sait que $0 < u_n \\leq 1$ pour tout $n$ et que $u_{n+1} - u_n = \\dfrac{(1 - u_n)(u_n + 3)}{u_n + 4}$. Quelles affirmations sont vraies ?",
+     "bonnes": [
+      "$(u_n)$ est constante.",
+      "$(u_n)$ est croissante."
+     ],
+     "distracteurs": [
+      "$(u_n)$ est strictement croissante.",
+      "$u_1 = \\dfrac{2}{5}$",
+      "$(u_n)$ n’est pas majorée."
+     ],
+     "explication": "$u_1 = \\dfrac{2 + 3}{1 + 4} = 1 = u_0$, puis par récurrence $u_n = 1$ pour tout $n$. Donc la suite est constante, et une suite constante est croissante au sens large. Pièges : $u_{n+1} - u_n \\geq 0$ ne donne pas « strictement » ; il faut toujours calculer $u_1$ avant de se lancer dans l’étude.",
+     "difficulte": "medium",
+     "cible": "Exercice #847 : encadrement et croissance ; piège du premier terme.",
+     "theoremes": [
+      "Raisonnement par récurrence",
+      "Suite majorée, minorée, monotone"
+     ]
+    }
+   ]
+  },
+  {
+   "chapitre": "Limites d'une fonction",
+   "questions": [
+    {
+     "question": "Que vaut $\\lim\\limits_{x \\to -\\infty} \\left(-2x^3 + x^2 - 5\\right)$ ?",
+     "bonne": "$+\\infty$",
+     "distracteurs": [
+      "$-\\infty$",
+      "$-2$",
+      "C’est une forme indéterminée, on ne peut pas conclure."
+     ],
+     "explication": "En l’infini, un polynôme a la même limite que son terme de plus haut degré : $-2x^3$. Quand $x \\to -\\infty$, $x^3 \\to -\\infty$. Donc $-2x^3 \\to +\\infty$. Pièges : le signe de $-2$ et celui de $x^3$ se compensent ; on lève l’indétermination en gardant le terme de plus haut degré.",
+     "difficulte": "easy",
+     "cible": "Exercice #673 : limites de polynômes en l’infini.",
+     "theoremes": [
+      "Limite d'un polynôme et d'une fonction rationnelle en l'infini"
+     ]
+    },
+    {
+     "question": "Quelles fonctions ont pour limite $2$ quand $x$ tend vers $+\\infty$ ?",
+     "bonnes": [
+      "$x \\mapsto \\dfrac{2x + 1}{x - 3}$",
+      "$x \\mapsto \\dfrac{4x^2 - 1}{2x^2 + x}$"
+     ],
+     "distracteurs": [
+      "$x \\mapsto \\dfrac{2x^2 + 1}{x + 1}$",
+      "$x \\mapsto \\dfrac{2x + 1}{x^2 + 1}$",
+      "$x \\mapsto \\dfrac{x + 2}{x + 1}$"
+     ],
+     "explication": "En l’infini, on garde le quotient des termes de plus haut degré : $\\dfrac{2x}{x} = 2$ et $\\dfrac{4x^2}{2x^2} = 2$. Les autres donnent $+\\infty$, $0$ et $1$. Pièges : comparer d’abord les degrés du numérateur et du dénominateur ; les constantes ne comptent pas en l’infini.",
+     "difficulte": "easy",
+     "cible": "Exercices #673 et #836 : fonctions rationnelles.",
+     "theoremes": [
+      "Limite d'un polynôme et d'une fonction rationnelle en l'infini"
+     ]
+    },
+    {
+     "question": "Que vaut $\\lim\\limits_{\\substack{x \\to 2 \\\\ x > 2}} \\dfrac{x - 5}{x - 2}$ ?",
+     "bonne": "$-\\infty$",
+     "distracteurs": [
+      "$+\\infty$",
+      "$1$",
+      "$-3$"
+     ],
+     "explication": "Le numérateur tend vers $-3$, et $x - 2$ tend vers $0$ en restant positif. Donc le quotient tend vers $-\\infty$. Pièges : le signe du résultat dépend du signe du numérateur et de celui du dénominateur ; $1$ est la limite en l’infini, pas en $2$.",
+     "difficulte": "easy",
+     "cible": "Exercices #675 et #828 : signe du dénominateur.",
+     "theoremes": [
+      "Limite à droite et limite à gauche"
+     ]
+    },
+    {
+     "question": "Soit $f(x) = \\dfrac{x^2 - 1}{|x - 1|}$ pour $x \\neq 1$. Que peut-on dire de la limite de $f$ en $1$ ?",
+     "bonne": "Elle n’existe pas : $2$ à droite et $-2$ à gauche.",
+     "distracteurs": [
+      "Elle vaut $2$.",
+      "Elle vaut $0$.",
+      "Elle vaut $+\\infty$."
+     ],
+     "explication": "Pour $x > 1$, $f(x) = x + 1 \\to 2$ ; pour $x < 1$, $f(x) = -(x + 1) \\to -2$. Les deux limites sont différentes, donc $f$ n’a pas de limite en $1$. Pièges : oublier que $|x - 1| = 1 - x$ à gauche de $1$ ; $\\dfrac{0}{0}$ ne veut pas dire $0$.",
+     "difficulte": "medium",
+     "cible": "Exercices #834 et #675 : comparer la gauche et la droite.",
+     "theoremes": [
+      "Limite à droite et limite à gauche"
+     ]
+    },
+    {
+     "question": "Que vaut $\\lim\\limits_{x \\to 2} \\dfrac{x^2 - 5x + 6}{x^2 - 4}$ ?",
+     "bonne": "$-\\dfrac{1}{4}$",
+     "distracteurs": [
+      "$0$",
+      "$1$",
+      "$\\dfrac{1}{4}$"
+     ],
+     "explication": "Forme $\\dfrac{0}{0}$ : on factorise par $x - 2$. $\\dfrac{(x - 2)(x - 3)}{(x - 2)(x + 2)} = \\dfrac{x - 3}{x + 2}$, qui tend vers $-\\dfrac{1}{4}$. Pièges : $\\dfrac{0}{0}$ ne vaut ni $0$ ni $1$ ; $1$ est la limite en l’infini.",
+     "difficulte": "medium",
+     "cible": "Exercices #674 et #838 : factoriser pour lever 0/0.",
+     "theoremes": [
+      "Opérations sur les limites"
+     ]
+    },
+    {
+     "question": "Que vaut $\\lim\\limits_{x \\to 0} \\dfrac{\\sin 3x}{\\tan 5x}$ ?",
+     "bonne": "$\\dfrac{3}{5}$",
+     "distracteurs": [
+      "$1$",
+      "$\\dfrac{5}{3}$",
+      "$0$"
+     ],
+     "explication": "$\\dfrac{\\sin 3x}{\\tan 5x} = \\dfrac{\\sin 3x}{3x} \\times \\dfrac{5x}{\\tan 5x} \\times \\dfrac{3}{5}$, et les deux premiers facteurs tendent vers $1$. Donc la limite est $\\dfrac{3}{5}$. Pièges : $\\dfrac{\\sin 3x}{x}$ tend vers $3$, pas vers $1$ ; il faut le même angle en haut et en bas.",
+     "difficulte": "easy",
+     "cible": "Exercices #677 et #833 : se ramener à sin x / x.",
+     "theoremes": [
+      "Limites trigonométriques usuelles"
+     ]
+    },
+    {
+     "question": "Que vaut $\\lim\\limits_{x \\to 0} \\dfrac{1 - \\cos 2x}{x^2}$ ?",
+     "bonne": "$2$",
+     "distracteurs": [
+      "$\\dfrac{1}{2}$",
+      "$1$",
+      "$4$"
+     ],
+     "explication": "$\\dfrac{1 - \\cos 2x}{x^2} = 4 \\times \\dfrac{1 - \\cos 2x}{(2x)^2}$, et $\\dfrac{1 - \\cos X}{X^2} \\to \\dfrac{1}{2}$. Donc la limite est $4 \\times \\dfrac{1}{2} = 2$. Pièges : l’angle est $2x$, donc il faut $(2x)^2 = 4x^2$ au dénominateur ; la limite usuelle est $\\dfrac{1}{2}$, pas $1$.",
+     "difficulte": "medium",
+     "cible": "Exercices #677 et #682 : limite de (1 − cos x)/x².",
+     "theoremes": [
+      "Limites trigonométriques usuelles"
+     ]
+    },
+    {
+     "question": "Que vaut $\\lim\\limits_{x \\to +\\infty} \\left(\\sqrt{x^2 + 3x} - x\\right)$ ?",
+     "bonne": "$\\dfrac{3}{2}$",
+     "distracteurs": [
+      "$0$",
+      "$+\\infty$",
+      "$3$"
+     ],
+     "explication": "Forme $\\infty - \\infty$. Avec l’expression conjuguée : $\\dfrac{3x}{\\sqrt{x^2 + 3x} + x} = \\dfrac{3}{\\sqrt{1 + \\frac{3}{x}} + 1}$, qui tend vers $\\dfrac{3}{2}$. Pièges : $\\infty - \\infty$ ne vaut pas $0$ ; au dénominateur, les deux termes comptent : $1 + 1 = 2$.",
+     "difficulte": "medium",
+     "cible": "Exercices #676 et #831 : forme ∞ − ∞ avec une racine.",
+     "theoremes": [
+      "Multiplication par l'expression conjuguée"
+     ]
+    },
+    {
+     "question": "Que vaut $\\lim\\limits_{x \\to 0} \\dfrac{\\sqrt{1 + x} - \\sqrt{1 - x}}{x}$ ?",
+     "bonne": "$1$",
+     "distracteurs": [
+      "$0$",
+      "$\\dfrac{1}{2}$",
+      "$2$"
+     ],
+     "explication": "On multiplie par l’expression conjuguée : $\\dfrac{(1 + x) - (1 - x)}{x\\left(\\sqrt{1 + x} + \\sqrt{1 - x}\\right)} = \\dfrac{2}{\\sqrt{1 + x} + \\sqrt{1 - x}}$, qui tend vers $\\dfrac{2}{2} = 1$. Pièges : le numérateur donne $2x$, pas $0$ ni $x$ ; la forme $\\dfrac{0}{0}$ ne donne pas la réponse.",
+     "difficulte": "medium",
+     "cible": "Exercice #830 : formes 0/0 avec des racines carrées.",
+     "theoremes": [
+      "Multiplication par l'expression conjuguée"
+     ]
+    },
+    {
+     "question": "Que vaut $\\lim\\limits_{x \\to -\\infty} \\dfrac{\\sqrt{x^2 + 1}}{x}$ ?",
+     "bonne": "$-1$",
+     "distracteurs": [
+      "$1$",
+      "$0$",
+      "$-\\infty$"
+     ],
+     "explication": "Pour $x < 0$, $\\sqrt{x^2 + 1} = |x|\\sqrt{1 + \\dfrac{1}{x^2}} = -x\\sqrt{1 + \\dfrac{1}{x^2}}$. Donc le quotient vaut $-\\sqrt{1 + \\dfrac{1}{x^2}}$, qui tend vers $-1$. Pièges : $\\sqrt{x^2} = |x|$, et $|x| = -x$ en $-\\infty$ ; une racine divisée par un nombre négatif est négative.",
+     "difficulte": "medium",
+     "cible": "Exercices #679 et #842 : √(x²) = |x|.",
+     "theoremes": [
+      "Opérations sur les limites"
+     ]
+    },
+    {
+     "question": "Que vaut $\\lim\\limits_{x \\to +\\infty} \\dfrac{2x + \\cos x}{x + 1}$ ?",
+     "bonne": "$2$",
+     "distracteurs": [
+      "Elle n’existe pas, car $\\cos x$ n’a pas de limite.",
+      "$0$",
+      "$3$"
+     ],
+     "explication": "Pour $x > 0$, $\\dfrac{2x - 1}{x + 1} \\leq \\dfrac{2x + \\cos x}{x + 1} \\leq \\dfrac{2x + 1}{x + 1}$, et les deux bornes tendent vers $2$. Donc la limite est $2$. Pièges : $\\cos x$ n’a pas de limite en $+\\infty$, mais $\\dfrac{\\cos x}{x + 1}$ tend vers $0$.",
+     "difficulte": "medium",
+     "cible": "Exercices #678 et #832 : gendarmes avec sinus et cosinus.",
+     "theoremes": [
+      "Théorème des gendarmes"
+     ]
+    },
+    {
+     "question": "On sait seulement que $f(x) \\leq x^2$ pour tout $x > 0$. Que peut-on dire de $\\lim\\limits_{x \\to +\\infty} f(x)$ ?",
+     "bonne": "Rien : cette inégalité ne permet pas de conclure.",
+     "distracteurs": [
+      "$\\lim\\limits_{x \\to +\\infty} f(x) = +\\infty$",
+      "$\\lim\\limits_{x \\to +\\infty} f(x)$ est un réel.",
+      "$\\lim\\limits_{x \\to +\\infty} f(x) = -\\infty$"
+     ],
+     "explication": "Être plus petit qu’une fonction qui tend vers $+\\infty$ ne donne aucune information : $f$ peut valoir $0$, $x$ ou $-x$. Pour conclure vers $+\\infty$, il faut $f(x) \\geq g(x)$ avec $g(x) \\to +\\infty$. Pièges : le sens de l’inégalité est essentiel.",
+     "difficulte": "easy",
+     "cible": "Exercice #678 : théorèmes de comparaison.",
+     "theoremes": [
+      "Limites et ordre"
+     ]
+    },
+    {
+     "question": "Quelles situations sont des formes indéterminées ?",
+     "bonnes": [
+      "$f(x) \\to 0$ et $g(x) \\to +\\infty$, pour $f(x) \\times g(x)$",
+      "$f(x) \\to +\\infty$ et $g(x) \\to -\\infty$, pour $f(x) + g(x)$"
+     ],
+     "distracteurs": [
+      "$f(x) \\to +\\infty$ et $g(x) \\to -\\infty$, pour $f(x) \\times g(x)$",
+      "$f(x) \\to 0$ et $g(x) \\to +\\infty$, pour $\\dfrac{f(x)}{g(x)}$",
+      "$f(x) \\to 1$ et $g(x) \\to +\\infty$, pour $f(x) \\times g(x)$"
+     ],
+     "explication": "Les formes indéterminées sont $\\infty - \\infty$, $0 \\times \\infty$, $\\dfrac{0}{0}$ et $\\dfrac{\\infty}{\\infty}$. Les autres se calculent : $(+\\infty) \\times (-\\infty)$ donne $-\\infty$, $\\dfrac{0}{+\\infty}$ donne $0$ et $1 \\times (+\\infty)$ donne $+\\infty$. Pièges : un infini ne suffit pas à rendre une forme indéterminée.",
+     "difficulte": "easy",
+     "cible": "Programme : reconnaître une forme indéterminée.",
+     "theoremes": [
+      "Opérations sur les limites"
+     ]
+    },
+    {
+     "question": "Soit $f(x) = \\dfrac{x^2 + ax - 6}{x - 2}$ pour $x \\neq 2$. Pour quelle valeur de $a$ la fonction $f$ a-t-elle une limite finie en $2$, et laquelle ?",
+     "bonne": "$a = 1$, et la limite est $5$",
+     "distracteurs": [
+      "$a = 1$, et la limite est $0$",
+      "$a = -1$, et la limite est $3$",
+      "Aucune valeur : le dénominateur s’annule en $2$."
+     ],
+     "explication": "Le dénominateur tend vers $0$ : il faut que le numérateur s’annule aussi en $2$, soit $4 + 2a - 6 = 0$ et $a = 1$. Alors $x^2 + x - 6 = (x - 2)(x + 3)$ et $f(x) = x + 3 \\to 5$. Pièges : le dénominateur nul n’empêche pas une limite finie ; après avoir trouvé $a$, il reste à simplifier.",
+     "difficulte": "hard",
+     "cible": "Exercices #680 et #837 : choisir un paramètre.",
+     "theoremes": [
+      "Opérations sur les limites"
+     ],
+     "defi": true
+    },
+    {
+     "question": "$E$ désigne la partie entière. Que vaut $\\lim\\limits_{x \\to 0} x\\,E\\left(\\dfrac{1}{x}\\right)$ ?",
+     "bonne": "$1$",
+     "distracteurs": [
+      "$0$",
+      "$+\\infty$",
+      "Elle n’existe pas."
+     ],
+     "explication": "$\\dfrac{1}{x} - 1 < E\\left(\\dfrac{1}{x}\\right) \\leq \\dfrac{1}{x}$. Pour $x > 0$ : $1 - x < x\\,E\\left(\\dfrac{1}{x}\\right) \\leq 1$ ; pour $x < 0$, les inégalités changent de sens. Dans les deux cas, la limite est $1$. Pièges : $0 \\times \\infty$ ne vaut pas $0$ ; il faut traiter la gauche et la droite de $0$.",
+     "difficulte": "hard",
+     "cible": "Exercice #840 : partie entière et gendarmes.",
+     "theoremes": [
+      "Théorème des gendarmes"
+     ],
+     "defi": true
+    },
+    {
+     "question": "Que vaut $\\lim\\limits_{x \\to \\frac{\\pi}{2}} \\dfrac{\\cos x}{2x - \\pi}$ ?",
+     "bonne": "$-\\dfrac{1}{2}$",
+     "distracteurs": [
+      "$\\dfrac{1}{2}$",
+      "$0$",
+      "$-1$"
+     ],
+     "explication": "On pose $t = x - \\dfrac{\\pi}{2}$, qui tend vers $0$ : $\\cos\\left(\\dfrac{\\pi}{2} + t\\right) = -\\sin t$ et $2x - \\pi = 2t$. Donc le quotient vaut $-\\dfrac{1}{2} \\times \\dfrac{\\sin t}{t}$, qui tend vers $-\\dfrac{1}{2}$. Pièges : le signe moins de $\\cos\\left(\\dfrac{\\pi}{2} + t\\right)$ ; le facteur $2$ du dénominateur.",
+     "difficulte": "hard",
+     "cible": "Exercices #839 et #682 : changement de variable.",
+     "theoremes": [
+      "Limites trigonométriques usuelles"
+     ],
+     "defi": true
+    },
+    {
+     "question": "Quelles limites sont égales à $0$ ?",
+     "bonnes": [
+      "$\\lim\\limits_{x \\to 0} x^2\\sin\\dfrac{1}{x}$",
+      "$\\lim\\limits_{x \\to +\\infty} \\dfrac{\\cos x}{x}$"
+     ],
+     "distracteurs": [
+      "$\\lim\\limits_{x \\to 0} \\dfrac{\\sin x}{x}$",
+      "$\\lim\\limits_{x \\to +\\infty} x\\sin\\dfrac{1}{x}$",
+      "$\\lim\\limits_{x \\to +\\infty} \\left(x + \\sin x\\right)$"
+     ],
+     "explication": "$\\left|x^2\\sin\\dfrac{1}{x}\\right| \\leq x^2$ et $\\left|\\dfrac{\\cos x}{x}\\right| \\leq \\dfrac{1}{x}$ pour $x > 0$. Donc ces deux limites sont nulles. Pièges : $\\dfrac{\\sin x}{x} \\to 1$ en $0$ ; avec $t = \\dfrac{1}{x}$, $x\\sin\\dfrac{1}{x} = \\dfrac{\\sin t}{t} \\to 1$ ; $x + \\sin x \\geq x - 1 \\to +\\infty$.",
+     "difficulte": "medium",
+     "cible": "Exercices #678, #832 et #839 : gendarmes et changement de variable.",
+     "theoremes": [
+      "Théorème des gendarmes",
+      "Limites et ordre"
+     ]
+    },
+    {
+     "question": "Soit $f(x) = \\dfrac{2x^2 - 1}{x^2 - 4}$. Quelles affirmations sont vraies ?",
+     "bonnes": [
+      "$\\lim\\limits_{\\substack{x \\to 2 \\\\ x < 2}} f(x) = -\\infty$",
+      "$\\lim\\limits_{x \\to -\\infty} f(x) = 2$"
+     ],
+     "distracteurs": [
+      "$\\lim\\limits_{\\substack{x \\to -2 \\\\ x < -2}} f(x) = -\\infty$",
+      "$\\lim\\limits_{\\substack{x \\to 2 \\\\ x > 2}} f(x) = -\\infty$",
+      "$\\lim\\limits_{x \\to -\\infty} f(x) = -2$"
+     ],
+     "explication": "Près de $2$ et de $-2$, le numérateur tend vers $7 > 0$ : tout dépend du signe de $x^2 - 4$, négatif entre $-2$ et $2$, positif ailleurs. Donc la limite à gauche en $2$ est $-\\infty$. Pièges : à gauche de $-2$, on est hors de $[-2\\,;2]$, donc $x^2 - 4 > 0$ ; en $-\\infty$, $\\dfrac{2x^2}{x^2} = 2$.",
+     "difficulte": "medium",
+     "cible": "Exercice #836 : asymptotes de (2x² − 1)/(x² − 4).",
+     "theoremes": [
+      "Limite à droite et limite à gauche",
+      "Opérations sur les limites"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,137 @@
+{
+ "niveau": "2ème Bac SM",
+ "chapitres": [
+  {
+   "chapitre": "Nombres complexes",
+   "questions": [
+    {
+     "question": "Quelles sont les solutions dans $\\mathbb{C}$ de l’équation $z^3 = 8$ ?",
+     "bonne": "$2$, $2e^{i\\frac{2\\pi}{3}}$ et $2e^{-i\\frac{2\\pi}{3}}$",
+     "distracteurs": [
+      "$2$ seulement",
+      "$2$, $2e^{i\\frac{\\pi}{3}}$ et $2e^{-i\\frac{\\pi}{3}}$",
+      "$2$, $2i$ et $-2i$"
+     ],
+     "explication": "$z = 2e^{i\\frac{2k\\pi}{3}}$ avec $k \\in \\{0\\,;1\\,;2\\}$, et $\\dfrac{4\\pi}{3} \\equiv -\\dfrac{2\\pi}{3}\\ [2\\pi]$. Donc trois solutions, sommets d’un triangle équilatéral. Pièges : dans $\\mathbb{C}$, un nombre non nul a exactement trois racines cubiques ; $\\left(2e^{i\\frac{\\pi}{3}}\\right)^3 = 8e^{i\\pi} = -8$.",
+     "difficulte": "medium",
+     "cible": "Exercices #763 et #764 : racines cubiques.",
+     "theoremes": [
+      "Racines n-ièmes d'un nombre complexe"
+     ]
+    },
+    {
+     "question": "Soit $n \\geq 2$. Que vaut la somme des $n$ racines $n$-ièmes de l’unité ?",
+     "bonne": "$0$",
+     "distracteurs": [
+      "$1$",
+      "$n$",
+      "Elle dépend de la parité de $n$."
+     ],
+     "explication": "Avec $\\omega = e^{i\\frac{2\\pi}{n}} \\neq 1$ : $1 + \\omega + \\dots + \\omega^{n-1} = \\dfrac{1 - \\omega^n}{1 - \\omega} = 0$, car $\\omega^n = 1$. Pièges : c’est leur produit qui dépend de la parité de $n$ ; pour $n = 3$, on retrouve $1 + j + j^2 = 0$.",
+     "difficulte": "easy",
+     "cible": "Exercices #763 et #743 : racines de l’unité.",
+     "theoremes": [
+      "Racines n-ièmes d'un nombre complexe"
+     ]
+    },
+    {
+     "question": "$r$ est la rotation de centre $A$ et d’angle $\\dfrac{\\pi}{3}$, $r'$ la rotation de centre $B$ et d’angle $-\\dfrac{\\pi}{3}$, avec $A \\neq B$. Quelle est la nature de $r' \\circ r$ ?",
+     "bonne": "Une translation de vecteur non nul",
+     "distracteurs": [
+      "L’identité",
+      "Une rotation d’angle $\\dfrac{2\\pi}{3}$",
+      "Une homothétie de rapport $-1$"
+     ],
+     "explication": "En écriture complexe, on multiplie les coefficients : $e^{-i\\frac{\\pi}{3}} \\times e^{i\\frac{\\pi}{3}} = 1$, donc $z'' = z + \\beta$. Et $r'(r(A)) = r'(A) \\neq A$, donc $\\beta \\neq 0$. Pièges : on obtient l’identité seulement si $A = B$ ; les angles s’ajoutent, leur somme est ici $0$.",
+     "difficulte": "medium",
+     "cible": "Exercices #752, #753 et #762 : composées de transformations.",
+     "theoremes": [
+      "Composée de transformations en écriture complexe"
+     ]
+    },
+    {
+     "question": "$A$, $B$, $C$ et $D$ sont quatre points distincts d’affixes $a$, $b$, $c$ et $d$, avec $A$, $B$ et $C$ non alignés. Ils sont cocycliques si et seulement si $\\dfrac{c - a}{c - b} \\times \\dfrac{d - b}{d - a}$ est :",
+     "bonne": "un nombre réel",
+     "distracteurs": [
+      "un imaginaire pur",
+      "de module $1$",
+      "égal à $1$"
+     ],
+     "explication": "Un argument de ce produit est $\\left(\\overrightarrow{CB}\\,,\\overrightarrow{CA}\\right) - \\left(\\overrightarrow{DB}\\,,\\overrightarrow{DA}\\right)$. Cocycliques signifie que ces deux angles sont égaux modulo $\\pi$, donc que le produit est réel. Pièges : s’il valait $1$, on aurait $C = D$ ; le module compare des longueurs, pas des angles.",
+     "difficulte": "medium",
+     "cible": "Exercice #749 : points cocycliques.",
+     "theoremes": [
+      "Cocyclicité de quatre points"
+     ]
+    },
+    {
+     "question": "Soit $m \\in \\mathbb{R}$. Quelles sont les solutions dans $\\mathbb{C}$ de l’équation $z^2 - (m - i)z - im = 0$ ?",
+     "bonne": "$m$ et $-i$",
+     "distracteurs": [
+      "$m$ et $i$",
+      "$-m$ et $i$",
+      "$im$ et $-1$"
+     ],
+     "explication": "Somme $m - i$ et produit $-im$ : $m$ et $-i$ conviennent. Avec le discriminant : $\\Delta = (m - i)^2 + 4im = (m + i)^2$. Pièges : reconnaître que $\\Delta$ est un carré avant de chercher ses racines carrées par le calcul ; $im$ et $-1$ ont le bon produit, mais pas la bonne somme.",
+     "difficulte": "hard",
+     "cible": "Exercice #754 : équation à paramètre.",
+     "theoremes": [
+      "Équations du second degré dans ℂ"
+     ],
+     "defi": true
+    }
+   ]
+  },
+  {
+   "chapitre": "Calcul intégral",
+   "questions": [
+    {
+     "question": "Soit $F(x) = \\displaystyle\\int_0^{x^2} e^{t^2}\\,dt$. Que vaut $F'(x)$ ?",
+     "bonne": "$2x\\,e^{x^4}$",
+     "distracteurs": [
+      "$e^{x^4}$",
+      "$2x\\,e^{x^2}$",
+      "$e^{x^4} - 1$"
+     ],
+     "explication": "Si $G$ est la primitive de $t \\mapsto e^{t^2}$ nulle en $0$, alors $F(x) = G(x^2)$ et $F'(x) = 2x\\,G'(x^2) = 2x\\,e^{(x^2)^2} = 2x\\,e^{x^4}$. Pièges : oublier le facteur $2x$ de la dérivée d’une composée ; on remplace $t$ par $x^2$ dans $e^{t^2}$, d’où $x^4$.",
+     "difficulte": "medium",
+     "cible": "Exercices #1196 et #1199 : dériver x ↦ ∫ₐ^u(x) f(t) dt.",
+     "theoremes": [
+      "Fonctions et suites définies par une intégrale"
+     ]
+    },
+    {
+     "question": "Que vaut $\\lim\\limits_{n \\to +\\infty} \\displaystyle\\sum_{k=1}^{n} \\dfrac{1}{n + k}$ ?",
+     "bonne": "$\\ln 2$",
+     "distracteurs": [
+      "$0$",
+      "$1$",
+      "$+\\infty$"
+     ],
+     "explication": "$\\dfrac{1}{n + k} = \\dfrac{1}{n} \\times \\dfrac{1}{1 + \\frac{k}{n}}$ : c’est une somme de Riemann de $x \\mapsto \\dfrac{1}{1 + x}$ sur $[0\\,;1]$. Donc la limite est $\\displaystyle\\int_0^1 \\dfrac{dx}{1 + x} = \\ln 2$. Pièges : chaque terme tend vers $0$, mais il y a $n$ termes ; mettre $\\dfrac{1}{n}$ en facteur.",
+     "difficulte": "medium",
+     "cible": "Exercices #1205 et #1200 : sommes de Riemann.",
+     "theoremes": [
+      "Sommes de Riemann"
+     ]
+    },
+    {
+     "question": "Soit $F(x) = \\displaystyle\\int_x^{2x} \\dfrac{dt}{\\sqrt{1 + t^4}}$ pour $x \\in \\mathbb{R}$. Quelle affirmation est vraie ?",
+     "bonne": "$F$ est impaire et $F'(x) = \\dfrac{2}{\\sqrt{1 + 16x^4}} - \\dfrac{1}{\\sqrt{1 + x^4}}$.",
+     "distracteurs": [
+      "$F$ est paire et $F'(x) = \\dfrac{2}{\\sqrt{1 + 16x^4}} - \\dfrac{1}{\\sqrt{1 + x^4}}$.",
+      "$F$ est impaire et $F'(x) = \\dfrac{1}{\\sqrt{1 + 16x^4}} - \\dfrac{1}{\\sqrt{1 + x^4}}$.",
+      "$F$ est impaire et $F'(x) = \\dfrac{2}{\\sqrt{1 + 2x^4}} - \\dfrac{1}{\\sqrt{1 + x^4}}$."
+     ],
+     "explication": "Si $G$ est la primitive nulle en $0$ de $t \\mapsto \\dfrac{1}{\\sqrt{1 + t^4}}$, alors $F(x) = G(2x) - G(x)$ et $F'(x) = 2G'(2x) - G'(x)$, avec $(2x)^4 = 16x^4$. $G$ est impaire, car $G'$ est paire et $G(0) = 0$. Donc $F$ est impaire. Pièges : le facteur $2$ de la composée et le calcul de $(2x)^4$.",
+     "difficulte": "hard",
+     "cible": "Exercice #1196 : F(x) = ∫ de x à 2x, parité et dérivée.",
+     "theoremes": [
+      "Fonctions et suites définies par une intégrale"
+     ],
+     "defi": true
+    }
+   ]
+  }
+ ]
+}

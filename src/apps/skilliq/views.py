@@ -13,7 +13,7 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
 from . import tirage
-from .models import COURS, QuizEnCours, SkillQuestion, SkillAssessment, reponse_valide
+from .models import COURS, TYPES_VALIDES, QuizEnCours, SkillQuestion, SkillAssessment, reponse_valide
 from .serializers import (
     SkillQuestionSerializer,
     SkillAssessmentSerializer,
@@ -37,7 +37,7 @@ def _correction(q, answer):
     bonnes réponses (une seule, ou plusieurs : l'élève doit les cocher toutes, et rien d'autre)."""
     return {'id': q.id, 'question': q.question, 'options': list(q.options), 'your_answer': answer,
             'correct_answer': q.correct_answer, 'correct_answers': q.bonnes(), 'is_correct': q.est_juste(answer),
-            'explanation': q.explanation, 'theoremes': [th.name for th in q.theorems.all()]}
+            'explanation': q.explanation, 'theoremes': [th.name for th in q.theorems.all()], 'defi': q.defi}
 
 
 def _questions_du_passage(passage):
@@ -225,6 +225,22 @@ def get_available(request):
         return Response({})
     rows = qs.filter(class_level=niveau).values('chapter_id').annotate(n=Count('id'))
     return Response({str(r['chapter_id']): r['n'] for r in rows})
+
+
+@api_view(['GET'])
+@permission_classes([IsAuthenticated])
+def get_contenu(request):
+    """Ce que contiennent les quiz prêts d'un niveau : {type: {chapitre: {theoremes: [noms], defis: n}}}. Montré avant
+    de commencer (page des quiz) ; aucune question n'est donnée."""
+    niveau = tirage.niveau_demande(request)
+    out = {t: {} for t in TYPES_VALIDES}
+    for q in (SkillQuestion.objects.filter(is_active=True, a_relire=False, class_level=niveau)
+              .prefetch_related('theorems') if niveau is not None else ()):
+        c = out[q.type].setdefault(str(q.chapter_id), {'theoremes': set(), 'defis': 0})
+        c['theoremes'].update(th.name for th in q.theorems.all())
+        c['defis'] += q.defi
+    return Response({t: {ch: {'theoremes': sorted(c['theoremes']), 'defis': c['defis']} for ch, c in chapitres.items()}
+                     for t, chapitres in out.items()})
 
 
 @api_view(['GET'])

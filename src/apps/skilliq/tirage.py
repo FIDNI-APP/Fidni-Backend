@@ -54,7 +54,7 @@ def disponibles(niveau, chapter_id=None, type_quiz=COURS):
 
 
 def tirer(questions, n=QUESTIONS_PAR_QUIZ):
-    """Une question par théorème d'abord, puis au hasard ; au plus n, ordre mélangé."""
+    """Une question par théorème d'abord, puis au hasard ; au plus n, ordre mélangé, les défis à la fin."""
     pool = list(questions)
     random.shuffle(pool)
     par_theoreme = defaultdict(list)
@@ -73,7 +73,7 @@ def tirer(questions, n=QUESTIONS_PAR_QUIZ):
             couverts |= {t.id for t in q.theorems.all()}
     choisies += [q for q in pool if q not in choisies][:n - len(choisies)]
     random.shuffle(choisies)
-    return choisies
+    return sorted(choisies, key=lambda q: q.defi)  # tri stable : le mélange reste, les défis passent en dernier
 
 
 def bilan(questions, answers, pool=()):
