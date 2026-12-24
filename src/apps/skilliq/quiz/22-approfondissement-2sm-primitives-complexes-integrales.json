@@ -1,0 +1,267 @@
+{
+ "niveau": "2ème Bac SM",
+ "type": "approfondissement",
+ "chapitres": [
+  {
+   "chapitre": "Fonctions primitives",
+   "questions": [
+    {
+     "question": "Déterminer la primitive $G$ de $g(x) = \\dfrac{1}{x^2 + 2x + 2}$ sur $\\mathbb{R}$ telle que $G(0) = \\dfrac{\\pi}{4}$.",
+     "distracteurs": [
+      "$G(x) = \\arctan(x + 1) + \\dfrac{\\pi}{4}$",
+      "$G(x) = \\ln\\left(x^2 + 2x + 2\\right) + \\dfrac{\\pi}{4} - \\ln 2$",
+      "$G(x) = \\arctan x + \\dfrac{\\pi}{4}$"
+     ],
+     "explication": "$x^2 + 2x + 2 = (x + 1)^2 + 1$, donc $g = \\dfrac{u'}{1 + u^2}$ avec $u(x) = x + 1$, et $G(x) = \\arctan(x + 1) + c$. Or $\\arctan 1 = \\dfrac{\\pi}{4}$, donc $c = 0$. Pièges : la condition est déjà vérifiée, ajouter $\\dfrac{\\pi}{4}$ donnerait $G(0) = \\dfrac{\\pi}{2}$ ; $\\ln(u)$ a pour dérivée $\\dfrac{u'}{u}$, ici $\\dfrac{2x + 2}{x^2 + 2x + 2}$ ; $\\arctan x$ est une primitive de $\\dfrac{1}{1 + x^2}$.",
+     "difficulte": "easy",
+     "cible": "D'après l'exercice #782 (question 2) : forme canonique et arctan.",
+     "theoremes": [
+      "Primitive prenant une valeur donnée en un point"
+     ],
+     "bonne": "$G(x) = \\arctan(x + 1)$"
+    },
+    {
+     "question": "Soit $f(x) = \\dfrac{1}{x^2\\left(1 + x^2\\right)}$ sur $\\left]0\\,; +\\infty\\right[$. Déterminer la primitive $F$ de $f$ telle que $\\lim\\limits_{x \\to +\\infty} F(x) = 0$.",
+     "distracteurs": [
+      "$F(x) = -\\dfrac{1}{x} - \\arctan x$",
+      "$F(x) = -\\dfrac{1}{x} + \\arctan x - \\dfrac{\\pi}{2}$",
+      "$F(x) = -\\dfrac{1}{x}\\arctan x$"
+     ],
+     "explication": "$\\dfrac{1}{x^2} - \\dfrac{1}{1 + x^2} = \\dfrac{1}{x^2\\left(1 + x^2\\right)}$, donc $F(x) = -\\dfrac{1}{x} - \\arctan x + c$. En $+\\infty$, $F(x) \\to -\\dfrac{\\pi}{2} + c$, donc $c = \\dfrac{\\pi}{2}$. Pièges : sans la constante, la limite est $-\\dfrac{\\pi}{2}$ ; $-\\dfrac{1}{x} + \\arctan x$ a pour dérivée $\\dfrac{1}{x^2} + \\dfrac{1}{1 + x^2}$ ; la primitive d’un produit n’est pas le produit des primitives.",
+     "difficulte": "medium",
+     "cible": "D'après l'exercice #786 (question 2) : décomposer, puis ajuster la constante.",
+     "theoremes": [
+      "Primitive prenant une valeur donnée en un point"
+     ],
+     "bonne": "$F(x) = \\dfrac{\\pi}{2} - \\dfrac{1}{x} - \\arctan x$"
+    },
+    {
+     "question": "Déterminer une primitive sur $\\mathbb{R}$ de $h(x) = \\dfrac{x}{1 + x^4}$.",
+     "distracteurs": [
+      "$H(x) = \\dfrac{1}{4}\\ln\\left(1 + x^4\\right)$",
+      "$H(x) = \\arctan\\left(x^2\\right)$",
+      "$H(x) = \\dfrac{x^2}{2}\\arctan\\left(x^2\\right)$"
+     ],
+     "explication": "On pose $u(x) = x^2$ : $u'(x) = 2x$ et $1 + x^4 = 1 + u^2$. Donc $h = \\dfrac{1}{2} \\times \\dfrac{u'}{1 + u^2}$, dont une primitive est $\\dfrac{1}{2}\\arctan(u)$. Pièges : $\\dfrac{1}{4}\\ln\\left(1 + x^4\\right)$ a pour dérivée $\\dfrac{x^3}{1 + x^4}$ : le numérateur devrait être $x^3$ ; $\\arctan\\left(x^2\\right)$ a pour dérivée $\\dfrac{2x}{1 + x^4}$ : il manque le facteur $\\dfrac{1}{2}$.",
+     "difficulte": "medium",
+     "cible": "D'après l'exercice #782 (question 1.c) : reconnaître u′/(1 + u²).",
+     "theoremes": [
+      "Primitives des fonctions usuelles"
+     ],
+     "bonne": "$H(x) = \\dfrac{1}{2}\\arctan\\left(x^2\\right)$"
+    }
+   ]
+  },
+  {
+   "chapitre": "Nombres complexes",
+   "questions": [
+    {
+     "question": "Résoudre dans $\\mathbb{C}$ l’équation $z^3 = 8i$.",
+     "distracteurs": [
+      "$S = \\{-2i\\}$",
+      "$S = \\left\\{2i\\,; \\sqrt{3} - i\\,; -\\sqrt{3} - i\\right\\}$",
+      "$S = \\left\\{\\sqrt{3} + i\\,; -\\sqrt{3} + i\\right\\}$"
+     ],
+     "explication": "$8i = 8e^{i\\frac{\\pi}{2}}$. Les solutions sont $z_k = 2e^{i\\left(\\frac{\\pi}{6} + \\frac{2k\\pi}{3}\\right)}$, $k \\in \\{0\\,; 1\\,; 2\\}$ : $2e^{i\\frac{\\pi}{6}} = \\sqrt{3} + i$, $2e^{i\\frac{5\\pi}{6}} = -\\sqrt{3} + i$ et $2e^{i\\frac{3\\pi}{2}} = -2i$. Pièges : un nombre complexe non nul a TROIS racines cubiques ; $(2i)^3 = -8i$ : la troisième réponse donne les racines cubiques de $-8i$ ; $(-2i)^3 = 8i$, il ne faut donc pas oublier $-2i$.",
+     "difficulte": "medium",
+     "cible": "D'après l'exercice #670 (question 1) : racines cubiques d'un nombre complexe.",
+     "theoremes": [
+      "Racines n-ièmes d'un nombre complexe"
+     ],
+     "bonne": "$S = \\left\\{\\sqrt{3} + i\\,; -\\sqrt{3} + i\\,; -2i\\right\\}$"
+    },
+    {
+     "question": "Soit $\\theta \\in \\left]0\\,; 2\\pi\\right[$ et $n \\in \\mathbb{N}^*$. On pose $S_n = 1 + \\cos\\theta + \\cos 2\\theta + \\dots + \\cos n\\theta$. Que vaut $S_n$ ?",
+     "distracteurs": [
+      "$\\dfrac{\\sin\\frac{(n + 1)\\theta}{2}\\sin\\frac{n\\theta}{2}}{\\sin\\frac{\\theta}{2}}$",
+      "$\\dfrac{\\sin\\frac{n\\theta}{2}\\cos\\frac{(n + 1)\\theta}{2}}{\\sin\\frac{\\theta}{2}}$",
+      "$\\dfrac{1 - \\cos^{n+1}\\theta}{1 - \\cos\\theta}$"
+     ],
+     "explication": "$S_n$ est la partie réelle de $1 + e^{i\\theta} + \\dots + e^{in\\theta} = \\dfrac{e^{i(n + 1)\\theta} - 1}{e^{i\\theta} - 1}$ ($e^{i\\theta} \\neq 1$). En factorisant par l’angle moitié, on obtient $e^{i\\frac{n\\theta}{2}} \\times \\dfrac{\\sin\\frac{(n + 1)\\theta}{2}}{\\sin\\frac{\\theta}{2}}$, d’où le résultat. Pièges : avec $\\sin\\dfrac{n\\theta}{2}$, on obtient la partie imaginaire $\\sin\\theta + \\dots + \\sin n\\theta$ ; il y a $n + 1$ termes, pas $n$ : pour $n = 1$, on doit trouver $1 + \\cos\\theta$ ; $\\cos k\\theta \\neq \\cos^k\\theta$.",
+     "difficulte": "hard",
+     "cible": "D'après l'exercice #737 (question 2) : somme de cosinus par l'exponentielle.",
+     "theoremes": [
+      "Forme trigonométrique et exponentielle",
+      "Formules d'Euler"
+     ],
+     "bonne": "$\\dfrac{\\sin\\frac{(n + 1)\\theta}{2}\\cos\\frac{n\\theta}{2}}{\\sin\\frac{\\theta}{2}}$"
+    },
+    {
+     "question": "Résoudre dans $\\mathbb{C}$ l’équation $z^3 = \\overline{z}$.",
+     "distracteurs": [
+      "$S = \\{0\\,; 1\\,; -1\\}$",
+      "$S = \\{1\\,; -1\\,; i\\,; -i\\}$",
+      "$S = \\{0\\,; 1\\,; i\\,; -i\\}$"
+     ],
+     "explication": "$0$ est solution. Si $z \\neq 0$, les modules donnent $|z|^3 = |z|$, donc $|z| = 1$ et $\\overline{z} = \\dfrac{1}{z}$. L’équation devient $z^4 = 1$, dont les solutions sont $1$, $-1$, $i$ et $-i$. Il y a donc cinq solutions. Pièges : $\\{0\\,; 1\\,; -1\\}$ sont les solutions réelles, obtenues avec $\\overline{z} = z$ ; ne pas oublier $0$ avant de diviser ; $-1$ convient : $(-1)^3 = -1 = \\overline{-1}$.",
+     "difficulte": "medium",
+     "cible": "D'après l'exercice #721 (question 6) : passer aux modules.",
+     "theoremes": [
+      "Module et argument : propriétés",
+      "Forme trigonométrique et exponentielle"
+     ],
+     "bonne": "$S = \\{0\\,; 1\\,; -1\\,; i\\,; -i\\}$"
+    },
+    {
+     "question": "$f$ est la rotation de centre $A$ d’affixe $1$ et d’angle $\\dfrac{\\pi}{4}$. $M_0$ a pour affixe $2$ et, pour tout $n \\in \\mathbb{N}$, $M_{n+1} = f(M_n)$. L’affixe du vecteur $\\overrightarrow{AM_n}$ est $Z_n = e^{i\\frac{n\\pi}{4}}$. Pour quels entiers $n$ les points $A$, $M_0$ et $M_n$ sont-ils alignés ?",
+     "distracteurs": [
+      "Les multiples de $8$",
+      "Les nombres pairs",
+      "Seulement $n = 0$"
+     ],
+     "explication": "$\\overrightarrow{AM_0}$ a pour affixe $1$. Les points sont alignés si et seulement si $\\dfrac{Z_n}{1}$ est réel, c’est-à-dire $\\dfrac{n\\pi}{4} \\equiv 0\\ [\\pi]$, donc $n = 4k$, $k \\in \\mathbb{N}$. Pièges : les multiples de $8$ donnent $M_n = M_0$ ; mais pour $n = 4$, $M_4$ est diamétralement opposé à $M_0$ et les points sont encore alignés : l’argument se lit modulo $\\pi$, pas modulo $2\\pi$ ; pour $n = 2$, $Z_2 = i$, l’angle est droit.",
+     "difficulte": "medium",
+     "cible": "D'après l'exercice #747 (question 2.c) : alignement et argument modulo π.",
+     "theoremes": [
+      "Transformations du plan : translation, homothétie, rotation",
+      "Alignement et orthogonalité par les nombres complexes"
+     ],
+     "bonne": "Les multiples de $4$"
+    },
+    {
+     "question": "À tout point $M(z)$ avec $z \\neq 0$, on associe $M'(z')$ tel que $z' = -\\dfrac{1}{\\overline{z}}$. On note $B$ le point d’affixe $-1$, et on suppose que $|z - 1| = 1$. Sur quel ensemble se trouve $M'$ ?",
+     "distracteurs": [
+      "Le cercle de centre $B$ et de rayon $1$",
+      "Le cercle de centre $O$ et de rayon $1$",
+      "La médiatrice du segment formé par $O$ et le point d’affixe $1$"
+     ],
+     "explication": "$z' + 1 = \\dfrac{\\overline{z} - 1}{\\overline{z}}$, donc $|z' + 1| = \\dfrac{|z - 1|}{|z|} = \\dfrac{1}{|z|} = |z'|$. Cela signifie $M'B = M'O$ : $M'$ est sur la médiatrice de $[OB]$. Pièges : $|z' + 1|$ vaut $\\dfrac{1}{|z|}$ et pas $1$, ce n’est donc pas un cercle ; $|z'| = 1$ demanderait $|z| = 1$ ; c’est $z' + 1 = z' - (-1)$ qui apparaît, donc le point $B(-1)$ et non le point d’affixe $1$. Exemple : $z = 2$ donne $z' = -\\dfrac{1}{2}$.",
+     "difficulte": "hard",
+     "cible": "D'après l'exercice #749 (question 3) : traduire une égalité de modules.",
+     "theoremes": [
+      "Interprétation géométrique du module et de l'argument",
+      "Conjugué d'un nombre complexe et propriétés"
+     ],
+     "bonne": "La médiatrice de $[OB]$"
+    },
+    {
+     "question": "On pose $P(z) = z^3 + (1 + i)z^2 - (1 - i)z - i$. Déterminer la ou les solutions imaginaires pures de $P(z) = 0$.",
+     "distracteurs": [
+      "$i$ seulement",
+      "$0$ et $-i$",
+      "Il n’y en a pas."
+     ],
+     "explication": "On pose $z = ib$, avec $b \\in \\mathbb{R}$ : $P(ib) = \\left(-b^2 - b\\right) - i\\left(b^3 + b^2 + b + 1\\right)$. Il faut que les DEUX parties soient nulles. Partie réelle : $b(b + 1) = 0$, donc $b = 0$ ou $b = -1$. Partie imaginaire : pour $b = 0$, elle vaut $-1 \\neq 0$ ; pour $b = -1$, $-1 + 1 - 1 + 1 = 0$. Donc $z = -i$. Pièges : $b = 0$ annule seulement la partie réelle, et $P(0) = -i \\neq 0$ ; $P(i) = -2 - 4i \\neq 0$.",
+     "difficulte": "medium",
+     "cible": "D'après l'exercice #758 (question 1) : racine imaginaire pure.",
+     "theoremes": [
+      "Équations du second degré dans ℂ"
+     ],
+     "bonne": "$-i$ seulement"
+    }
+   ]
+  },
+  {
+   "chapitre": "Calcul intégral",
+   "questions": [
+    {
+     "question": "Pour $n \\in \\mathbb{N}$, on pose $I_n = \\displaystyle\\int_0^1 \\dfrac{x^n}{1 + x}\\,dx$. On a montré que $I_{n+1} + I_n = \\dfrac{1}{n + 1}$. Que vaut $I_2$ ?",
+     "distracteurs": [
+      "$1 - \\ln 2$",
+      "$\\dfrac{3}{2} - \\ln 2$",
+      "$\\dfrac{1}{2} - \\ln 2$"
+     ],
+     "explication": "$I_0 = \\displaystyle\\int_0^1 \\dfrac{dx}{1 + x} = \\ln 2$. Pour $n = 0$ : $I_1 = 1 - \\ln 2$. Pour $n = 1$ : $I_2 = \\dfrac{1}{2} - I_1 = \\dfrac{1}{2} - 1 + \\ln 2 = \\ln 2 - \\dfrac{1}{2}$. Pièges : $1 - \\ln 2$ est $I_1$ ; $\\dfrac{3}{2} - \\ln 2$ ajoute $I_1$ au lieu de le retrancher ; $\\dfrac{1}{2} - \\ln 2 < 0$ est impossible, car on intègre une fonction positive.",
+     "difficulte": "easy",
+     "cible": "D'après l'exercice #1167 (question 2) : calculer de proche en proche.",
+     "theoremes": [
+      "Fonctions et suites définies par une intégrale"
+     ],
+     "bonne": "$\\ln 2 - \\dfrac{1}{2}$"
+    },
+    {
+     "question": "On pose $u_n = \\displaystyle\\int_{n\\pi}^{(n + 1)\\pi} e^{-x}\\sin x\\,dx$ pour $n \\in \\mathbb{N}$. La suite $(u_n)$ est géométrique. Quelle est sa raison ?",
+     "distracteurs": [
+      "$e^{-\\pi}$",
+      "$-e^{\\pi}$",
+      "$-1$"
+     ],
+     "explication": "Dans $u_{n+1} = \\displaystyle\\int_{(n + 1)\\pi}^{(n + 2)\\pi} e^{-x}\\sin x\\,dx$, on pose $x = t + \\pi$ : $u_{n+1} = \\int_{n\\pi}^{(n + 1)\\pi} e^{-t-\\pi}\\sin(t + \\pi)\\,dt = -e^{-\\pi}u_n$, car $\\sin(t + \\pi) = -\\sin t$. Pièges : oublier le signe moins de $\\sin(t + \\pi)$ : pourtant $u_0 > 0$ et $u_1 < 0$ ; $e^{-(t + \\pi)} = e^{-t} \\times e^{-\\pi}$, pas $e^{\\pi}$ ; $-1$ oublie le facteur de l’exponentielle.",
+     "difficulte": "medium",
+     "cible": "D'après l'exercice #1177 (question 1) : changement de variable par translation.",
+     "theoremes": [
+      "Fonctions et suites définies par une intégrale",
+      "Primitives et techniques d'intégration"
+     ],
+     "bonne": "$-e^{-\\pi}$"
+    },
+    {
+     "question": "Soit $f(t) = \\dfrac{\\sin t}{3 + \\cos^2 t}$, qui vérifie $f(\\pi - t) = f(t)$. On donne $A = \\displaystyle\\int_0^{\\pi} f(t)\\,dt = \\dfrac{\\pi\\sqrt{3}}{9}$. Que vaut $B = \\displaystyle\\int_0^{\\pi} t\\,f(t)\\,dt$ ?",
+     "distracteurs": [
+      "$\\dfrac{\\pi^2\\sqrt{3}}{9}$",
+      "$\\dfrac{\\pi^3\\sqrt{3}}{18}$",
+      "$\\dfrac{\\pi\\sqrt{3}}{18}$"
+     ],
+     "explication": "On pose $u = \\pi - t$ : $B = \\displaystyle\\int_0^{\\pi} (\\pi - u)f(\\pi - u)\\,du = \\int_0^{\\pi} (\\pi - u)f(u)\\,du = \\pi A - B$. Donc $2B = \\pi A$ et $B = \\dfrac{\\pi}{2}A = \\dfrac{\\pi^2\\sqrt{3}}{18}$. Pièges : $\\pi A$ est égal à $2B$, il faut diviser par $2$ ; $\\dfrac{\\pi^3\\sqrt{3}}{18}$ multiplie $A$ par $\\displaystyle\\int_0^{\\pi} t\\,dt = \\dfrac{\\pi^2}{2}$, or l’intégrale d’un produit n’est pas le produit des intégrales ; $\\dfrac{A}{2}$ oublie le facteur $\\pi$.",
+     "difficulte": "hard",
+     "cible": "D'après l'exercice #1179 (question 2) : symétrie f(π − t) = f(t).",
+     "theoremes": [
+      "Primitives et techniques d'intégration"
+     ],
+     "bonne": "$\\dfrac{\\pi^2\\sqrt{3}}{18}$"
+    },
+    {
+     "question": "Calculer $\\lim\\limits_{n \\to +\\infty} \\dfrac{\\sqrt{1} + \\sqrt{2} + \\dots + \\sqrt{n}}{n\\sqrt{n}}$.",
+     "distracteurs": [
+      "$0$",
+      "$1$",
+      "$+\\infty$"
+     ],
+     "explication": "$\\dfrac{1}{n\\sqrt{n}}\\displaystyle\\sum_{k=1}^{n} \\sqrt{k} = \\dfrac{1}{n}\\sum_{k=1}^{n} \\sqrt{\\dfrac{k}{n}}$ : c’est une somme de Riemann de $x \\mapsto \\sqrt{x}$ sur $[0\\,; 1]$. La limite est $\\displaystyle\\int_0^1 \\sqrt{x}\\,dx = \\left[\\dfrac{2}{3}x\\sqrt{x}\\right]_0^1 = \\dfrac{2}{3}$. Pièges : chaque terme $\\dfrac{\\sqrt{k}}{n\\sqrt{n}}$ tend vers $0$, mais il y en a de plus en plus : la somme ne tend pas vers $0$ ; $1$ est le majorant obtenu avec $\\sqrt{k} \\leq \\sqrt{n}$, pas la limite.",
+     "difficulte": "medium",
+     "cible": "D'après l'exercice #1200 : reconnaître une somme de Riemann.",
+     "theoremes": [
+      "Sommes de Riemann"
+     ],
+     "bonne": "$\\dfrac{2}{3}$"
+    },
+    {
+     "question": "Pour $x > 1$, on pose $f(x) = \\displaystyle\\int_x^{x^2} \\dfrac{dt}{\\ln t}$. Que vaut $f'(x)$ ?",
+     "distracteurs": [
+      "$\\dfrac{1}{\\ln\\left(x^2\\right)} - \\dfrac{1}{\\ln x}$",
+      "$\\dfrac{2x}{\\ln\\left(x^2\\right)}$",
+      "$\\dfrac{2x - 1}{\\ln x}$"
+     ],
+     "explication": "Si $F$ est une primitive de $t \\mapsto \\dfrac{1}{\\ln t}$ sur $\\left]1\\,; +\\infty\\right[$, alors $f(x) = F\\left(x^2\\right) - F(x)$, donc $f'(x) = 2x \\times \\dfrac{1}{\\ln\\left(x^2\\right)} - \\dfrac{1}{\\ln x} = \\dfrac{2x}{2\\ln x} - \\dfrac{1}{\\ln x} = \\dfrac{x - 1}{\\ln x}$. Pièges : ne pas oublier la dérivée $2x$ de la borne $x^2$ ; la borne du bas dépend aussi de $x$ ; $\\ln\\left(x^2\\right) = 2\\ln x$ : le $2$ se simplifie.",
+     "difficulte": "medium",
+     "cible": "D'après l'exercice #1183 : dériver une fonction définie par une intégrale.",
+     "theoremes": [
+      "Fonctions et suites définies par une intégrale"
+     ],
+     "bonne": "$\\dfrac{x - 1}{\\ln x}$"
+    },
+    {
+     "question": "Pour $x > 0$, on pose $F(x) = \\displaystyle\\int_{\\frac{1}{x}}^{x} \\dfrac{\\ln t}{1 + t^2}\\,dt$. Que peut-on dire de $F(x)$ ?",
+     "distracteurs": [
+      "$F(x) = 0$, car $t \\mapsto \\dfrac{\\ln t}{1 + t^2}$ est impaire.",
+      "$F(x) = 2\\displaystyle\\int_1^x \\dfrac{\\ln t}{1 + t^2}\\,dt$",
+      "$F(x) > 0$ pour tout $x > 1$, car $\\ln t > 0$."
+     ],
+     "explication": "Avec $t = \\dfrac{1}{u}$, $dt = -\\dfrac{du}{u^2}$ : $F(x) = \\displaystyle\\int_x^{\\frac{1}{x}} \\dfrac{-\\ln u}{1 + \\frac{1}{u^2}} \\times \\dfrac{-du}{u^2} = \\int_x^{\\frac{1}{x}} \\dfrac{\\ln u}{1 + u^2}\\,du = -F(x)$. Donc $2F(x) = 0$ et $F(x) = 0$. Pièges : une fonction définie seulement sur $\\left]0\\,; +\\infty\\right[$ ne peut pas être impaire ; les parties sur $\\left[\\dfrac{1}{x}\\,; 1\\right]$ et sur $[1\\,; x]$ sont opposées, elles ne s’ajoutent pas ; sur $\\left[\\dfrac{1}{x}\\,; 1\\right]$, $\\ln t \\leq 0$.",
+     "difficulte": "hard",
+     "cible": "D'après l'exercice #1195 : changement de variable u = 1/t.",
+     "theoremes": [
+      "Fonctions et suites définies par une intégrale",
+      "Primitives et techniques d'intégration"
+     ],
+     "bonne": "$F(x) = 0$, car le changement de variable $u = \\dfrac{1}{t}$ donne $F(x) = -F(x)$."
+    },
+    {
+     "question": "Calculer $\\displaystyle\\int_{-\\frac{\\pi}{4}}^{\\frac{\\pi}{4}} \\dfrac{\\cos x}{1 + e^{2x}}\\,dx$.",
+     "distracteurs": [
+      "$\\sqrt{2}$",
+      "$0$",
+      "$\\dfrac{\\sqrt{2}}{4}$"
+     ],
+     "explication": "Avec $t = -x$, l’intégrale $I$ vaut aussi $\\displaystyle\\int_{-\\frac{\\pi}{4}}^{\\frac{\\pi}{4}} \\dfrac{\\cos t}{1 + e^{-2t}}\\,dt = \\int_{-\\frac{\\pi}{4}}^{\\frac{\\pi}{4}} \\dfrac{e^{2t}\\cos t}{1 + e^{2t}}\\,dt$. On additionne : $2I = \\displaystyle\\int_{-\\frac{\\pi}{4}}^{\\frac{\\pi}{4}} \\cos t\\,dt = \\left[\\sin t\\right]_{-\\frac{\\pi}{4}}^{\\frac{\\pi}{4}} = \\sqrt{2}$, donc $I = \\dfrac{\\sqrt{2}}{2}$. Pièges : $\\sqrt{2}$ est $2I$ ; la fonction n’est pas impaire, elle est même positive sur l’intervalle, donc $I > 0$ ; on ne divise par $2$ qu’une seule fois.",
+     "difficulte": "hard",
+     "cible": "D'après l'exercice #1175 : le changement t = −x.",
+     "theoremes": [
+      "Primitives et techniques d'intégration"
+     ],
+     "bonne": "$\\dfrac{\\sqrt{2}}{2}$"
+    }
+   ]
+  }
+ ]
+}

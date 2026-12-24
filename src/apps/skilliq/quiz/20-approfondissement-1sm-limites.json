@@ -1,0 +1,180 @@
+{
+ "niveau": "1ère Bac SM",
+ "type": "approfondissement",
+ "chapitres": [
+  {
+   "chapitre": "Limites d'une fonction",
+   "questions": [
+    {
+     "question": "Calculer $\\lim\\limits_{x \\to -\\infty} \\left(\\sqrt{x^2 + 2x} + x\\right)$.",
+     "distracteurs": [
+      "$1$",
+      "$0$",
+      "$-\\infty$"
+     ],
+     "explication": "C’est une forme « $+\\infty - \\infty$ ». On multiplie par l’expression conjuguée : $\\sqrt{x^2 + 2x} + x = \\dfrac{2x}{\\sqrt{x^2 + 2x} - x}$. Pour $x < 0$, $\\sqrt{x^2 + 2x} = |x|\\sqrt{1 + \\dfrac{2}{x}} = -x\\sqrt{1 + \\dfrac{2}{x}}$. Donc l’expression vaut $\\dfrac{2}{-\\sqrt{1 + \\frac{2}{x}} - 1}$, qui tend vers $\\dfrac{2}{-2} = -1$. Pièges : $1$ vient de $\\sqrt{x^2} = x$, faux quand $x < 0$ ; $0$ vient de « $\\sqrt{x^2 + 2x} \\approx -x$ », trop imprécis ici ; $x \\to -\\infty$ ne l’emporte pas, car la racine tend vers $+\\infty$.",
+     "difficulte": "medium",
+     "cible": "D'après l'exercice #676 (question 1.d) : conjuguée et √x² = −x en −∞.",
+     "theoremes": [
+      "Multiplication par l'expression conjuguée"
+     ],
+     "bonne": "$-1$"
+    },
+    {
+     "question": "Calculer $\\lim\\limits_{x \\to +\\infty} x\\left(\\sqrt{x^2 + 1} - x\\right)$.",
+     "distracteurs": [
+      "$0$",
+      "$1$",
+      "$+\\infty$"
+     ],
+     "explication": "$\\sqrt{x^2 + 1} - x = \\dfrac{1}{\\sqrt{x^2 + 1} + x}$, donc $x\\left(\\sqrt{x^2 + 1} - x\\right) = \\dfrac{x}{\\sqrt{x^2 + 1} + x} = \\dfrac{1}{\\sqrt{1 + \\frac{1}{x^2}} + 1}$ pour $x > 0$. La limite est donc $\\dfrac{1}{2}$. Pièges : $\\sqrt{x^2 + 1} - x \\to 0$, mais on le multiplie par $x \\to +\\infty$ : « $+\\infty \\times 0$ » est une forme indéterminée, on ne peut conclure ni $0$ ni $+\\infty$ ; $1$ oublie que le dénominateur contient deux termes équivalents à $x$.",
+     "difficulte": "medium",
+     "cible": "D'après l'exercice #831 (question 1.d) : forme +∞ × 0.",
+     "theoremes": [
+      "Multiplication par l'expression conjuguée"
+     ],
+     "bonne": "$\\dfrac{1}{2}$"
+    },
+    {
+     "question": "Calculer $\\lim\\limits_{x \\to 0} \\dfrac{\\tan x - \\sin x}{x^3}$.",
+     "distracteurs": [
+      "$0$",
+      "$1$",
+      "$+\\infty$"
+     ],
+     "explication": "On met $\\tan x$ en facteur : $\\tan x - \\sin x = \\tan x(1 - \\cos x)$, car $\\sin x = \\tan x\\cos x$. Donc $\\dfrac{\\tan x - \\sin x}{x^3} = \\dfrac{\\tan x}{x} \\times \\dfrac{1 - \\cos x}{x^2}$, qui tend vers $1 \\times \\dfrac{1}{2} = \\dfrac{1}{2}$. Pièges : remplacer $\\tan x$ et $\\sin x$ par $x$ donne $\\dfrac{0}{x^3} = 0$, mais on ne remplace pas dans une différence ; $1$ oublie que $\\dfrac{1 - \\cos x}{x^2} \\to \\dfrac{1}{2}$ ; le numérateur tend vers $0$ aussi vite que $x^3$, la limite est donc finie.",
+     "difficulte": "hard",
+     "cible": "D'après l'exercice #682 (question 1.d) : factoriser avant d'utiliser les limites usuelles.",
+     "theoremes": [
+      "Limites trigonométriques usuelles"
+     ],
+     "bonne": "$\\dfrac{1}{2}$"
+    },
+    {
+     "question": "Déterminer les réels $a$ et $b$ tels que $\\lim\\limits_{x \\to +\\infty} \\left(\\sqrt{x^2 + x + 1} - (ax + b)\\right) = 0$.",
+     "distracteurs": [
+      "$a = 1$ et $b = 0$",
+      "$a = 1$ et $b = 1$",
+      "$a = -1$ et $b = -\\dfrac{1}{2}$"
+     ],
+     "explication": "$a = \\lim\\limits_{x \\to +\\infty} \\dfrac{\\sqrt{x^2 + x + 1}}{x} = 1$. Puis $b = \\lim\\limits_{x \\to +\\infty} \\left(\\sqrt{x^2 + x + 1} - x\\right) = \\lim\\limits_{x \\to +\\infty} \\dfrac{x + 1}{\\sqrt{x^2 + x + 1} + x} = \\dfrac{1}{2}$. Pièges : la racine n’est pas « équivalente à $x$ tout court », le terme $x$ sous la racine laisse $\\dfrac{1}{2}$ ; $b = 1$ oublie que le dénominateur se comporte comme $2x$ ; $a = -1$, $b = -\\dfrac{1}{2}$ répond à la question en $-\\infty$.",
+     "difficulte": "medium",
+     "cible": "D'après l'exercice #680 (question 2) : trouver a, puis b.",
+     "theoremes": [
+      "Multiplication par l'expression conjuguée"
+     ],
+     "bonne": "$a = 1$ et $b = \\dfrac{1}{2}$"
+    },
+    {
+     "question": "Déterminer les réels $a$ et $b$ tels que $\\lim\\limits_{x \\to 2} \\dfrac{x^2 + ax + b}{x^2 - 4} = \\dfrac{5}{4}$.",
+     "distracteurs": [
+      "$a = -5$ et $b = 6$",
+      "$a = 3$ et $b = -10$",
+      "$a = 1$ et $b = -2$"
+     ],
+     "explication": "Le dénominateur tend vers $0$ et la limite est finie, donc le numérateur s’annule en $2$ : $x^2 + ax + b = (x - 2)(x + c)$. Alors $\\dfrac{(x - 2)(x + c)}{(x - 2)(x + 2)} = \\dfrac{x + c}{x + 2} \\to \\dfrac{2 + c}{4}$. Donc $2 + c = 5$, $c = 3$, et $(x - 2)(x + 3) = x^2 + x - 6$. Pièges : $(x - 2)(x - 3)$ donne la limite $-\\dfrac{1}{4}$ ; $(x - 2)(x + 5)$ donne $\\dfrac{7}{4}$ ; avec $b = -2$, le numérateur tend vers $4$ et la limite n’est pas finie.",
+     "difficulte": "medium",
+     "cible": "D'après l'exercice #837 (question 1) : le numérateur doit s'annuler aussi.",
+     "theoremes": [
+      "Opérations sur les limites"
+     ],
+     "bonne": "$a = 1$ et $b = -6$"
+    },
+    {
+     "question": "Soit $f$ la fonction définie sur $\\mathbb{R} \\setminus \\{1\\}$ par $f(x) = \\dfrac{x^2 + x - 2}{x - 1}$ si $x < 1$ et $f(x) = \\dfrac{ax + 3}{x + 1}$ si $x > 1$. Déterminer $a$ pour que $f$ admette une limite en $1$.",
+     "distracteurs": [
+      "$a = 0$",
+      "$a = -3$",
+      "Aucune valeur : $f$ n’est pas définie en $1$."
+     ],
+     "explication": "À gauche : $\\dfrac{(x - 1)(x + 2)}{x - 1} = x + 2 \\to 3$. À droite : $\\dfrac{ax + 3}{x + 1} \\to \\dfrac{a + 3}{2}$. $f$ admet une limite en $1$ si et seulement si les deux limites sont égales : $\\dfrac{a + 3}{2} = 3 \\Leftrightarrow a = 3$. Pièges : $a = 0$ vient de $a + 3 = 3$, sans le dénominateur $2$ ; $a = -3$ annule le numérateur, ce n’est pas ce qu’on cherche ; une fonction peut avoir une limite en un point où elle n’est pas définie.",
+     "difficulte": "easy",
+     "cible": "D'après l'exercice #834 (question 3) : égalité des limites à gauche et à droite.",
+     "theoremes": [
+      "Limite à droite et limite à gauche"
+     ],
+     "bonne": "$a = 3$"
+    },
+    {
+     "question": "Soit $f$ la fonction définie sur $\\mathbb{R}^*$ par $f(x) = \\dfrac{\\sqrt{x^2 + 1} - 1}{x}$. Quelles affirmations sont vraies ?",
+     "distracteurs": [
+      "$\\lim\\limits_{x \\to +\\infty} f(x) = +\\infty$",
+      "$\\lim\\limits_{x \\to -\\infty} f(x) = 1$",
+      "$f$ n’a pas de limite en $0$, car on obtient $\\dfrac{0}{0}$."
+     ],
+     "explication": "Avec la conjuguée : $f(x) = \\dfrac{x^2}{x\\left(\\sqrt{x^2 + 1} + 1\\right)} = \\dfrac{x}{\\sqrt{x^2 + 1} + 1}$, qui tend vers $\\dfrac{0}{2} = 0$ en $0$. En $+\\infty$, $f(x) \\to 1$. $f$ est impaire, donc $f(x) \\to -1$ en $-\\infty$. Pièges : $\\sqrt{x^2 + 1}$ se comporte comme $x$ en $+\\infty$, le quotient tend donc vers $1$ et pas vers $+\\infty$ ; en $-\\infty$, $\\sqrt{x^2} = -x$ ; $\\dfrac{0}{0}$ est une forme indéterminée : il faut transformer, pas conclure.",
+     "difficulte": "medium",
+     "cible": "D'après l'exercice #842 (questions 2 et 3) : trois limites d'une même fonction.",
+     "theoremes": [
+      "Multiplication par l'expression conjuguée"
+     ],
+     "bonnes": [
+      "$\\lim\\limits_{x \\to 0} f(x) = 0$",
+      "$\\lim\\limits_{x \\to -\\infty} f(x) = -1$"
+     ]
+    },
+    {
+     "question": "On note $E$ la fonction partie entière : pour tout réel $x$, $E(x) \\leq x < E(x) + 1$. Calculer $\\lim\\limits_{x \\to +\\infty} \\dfrac{x + E(x)}{x - E(x) + 1}$.",
+     "distracteurs": [
+      "$2$",
+      "$0$",
+      "Cette limite n’existe pas."
+     ],
+     "explication": "On a $0 \\leq x - E(x) < 1$, donc $1 \\leq x - E(x) + 1 < 2$. Pour $x > 0$, $E(x) \\geq 0$ et $x + E(x) \\geq x$. Donc $\\dfrac{x + E(x)}{x - E(x) + 1} \\geq \\dfrac{x}{2}$, et $\\dfrac{x}{2} \\to +\\infty$. Par comparaison, la limite est $+\\infty$. Pièges : $2$ vient de $x + E(x) \\approx 2x$, en oubliant que le dénominateur reste borné au lieu de se comporter comme $x$ ; le dénominateur oscille entre $1$ et $2$, mais cela n’empêche pas le quotient de tendre vers $+\\infty$.",
+     "difficulte": "hard",
+     "cible": "D'après l'exercice #840 (question 3) : encadrer avec la partie entière.",
+     "theoremes": [
+      "Théorème des gendarmes"
+     ],
+     "bonne": "$+\\infty$"
+    },
+    {
+     "question": "Calculer $\\lim\\limits_{x \\to \\frac{\\pi}{2}} \\dfrac{1 - \\sin x}{\\left(x - \\frac{\\pi}{2}\\right)^2}$.",
+     "distracteurs": [
+      "$1$",
+      "$0$",
+      "$-\\dfrac{1}{2}$"
+     ],
+     "explication": "On pose $t = x - \\dfrac{\\pi}{2}$ : $t \\to 0$ et $\\sin x = \\sin\\left(\\dfrac{\\pi}{2} + t\\right) = \\cos t$. L’expression devient $\\dfrac{1 - \\cos t}{t^2}$, qui tend vers $\\dfrac{1}{2}$. Pièges : $1$ est la limite de $\\dfrac{\\sin t}{t}$, pas celle de $\\dfrac{1 - \\cos t}{t^2}$ ; $0$ ne regarde que le numérateur ; $1 - \\sin x \\geq 0$ et le carré est positif : la limite ne peut pas être négative.",
+     "difficulte": "medium",
+     "cible": "D'après l'exercice #839 (question 2) : changement de variable.",
+     "theoremes": [
+      "Limites trigonométriques usuelles"
+     ],
+     "bonne": "$\\dfrac{1}{2}$"
+    },
+    {
+     "question": "Soit $n \\in \\mathbb{N}^*$. Calculer $\\lim\\limits_{x \\to 1} \\dfrac{x^n - 1}{x - 1}$.",
+     "distracteurs": [
+      "$1$",
+      "$0$",
+      "$n - 1$"
+     ],
+     "explication": "$x^n - 1 = (x - 1)\\left(x^{n-1} + x^{n-2} + \\dots + x + 1\\right)$. Donc, pour $x \\neq 1$, $\\dfrac{x^n - 1}{x - 1} = x^{n-1} + x^{n-2} + \\dots + x + 1$, somme de $n$ termes qui tendent chacun vers $1$. La limite est $n$. Pièges : les puissances vont de $0$ à $n - 1$, cela fait $n$ termes et pas $n - 1$ ; $1$ ne garde que le dernier terme ; $0$ ne regarde que le numérateur. Vérification avec $n = 2$ : $x + 1 \\to 2$.",
+     "difficulte": "medium",
+     "cible": "D'après l'exercice #838 (question 2) : factoriser xⁿ − 1.",
+     "theoremes": [
+      "Opérations sur les limites"
+     ],
+     "bonne": "$n$"
+    },
+    {
+     "question": "Soit $f$ la fonction définie sur $\\mathbb{R} \\setminus \\{-1\\}$ par $f(x) = \\dfrac{2x^2 + 3x - 1}{x + 1}$. Pour tout $x \\neq -1$ : $f(x) = 2x + 1 - \\dfrac{2}{x + 1}$. Calculer $\\lim\\limits_{\\substack{x \\to -1 \\\\ x > -1}} f(x)$.",
+     "distracteurs": [
+      "$+\\infty$",
+      "$-1$",
+      "$0$"
+     ],
+     "explication": "Quand $x \\to -1$ avec $x > -1$ : $x + 1 \\to 0^+$, donc $-\\dfrac{2}{x + 1} \\to -\\infty$. Et $2x + 1 \\to -1$. Donc $f(x) \\to -\\infty$. Pièges : $+\\infty$ est la limite à GAUCHE, où $x + 1 \\to 0^-$ ; $-1$ est la limite de $2x + 1$ seul ; $0$ est la limite de $f(x) - (2x + 1)$ en $+\\infty$, pas celle de $f$ en $-1$.",
+     "difficulte": "easy",
+     "cible": "D'après l'exercice #681 (question 1) : signe du dénominateur.",
+     "theoremes": [
+      "Limite à droite et limite à gauche",
+      "Opérations sur les limites"
+     ],
+     "bonne": "$-\\infty$"
+    }
+   ]
+  }
+ ]
+}
