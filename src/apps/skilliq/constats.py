@@ -89,19 +89,18 @@ def _contenus(chapitre, niveau, types):
     return qs.distinct()
 
 
-def constats(chapitre, niveau=None):
-    """Résultats des élèves sur ce chapitre : {'eleves', 'questions', 'theoremes', 'quiz'} (listes triées, des moins
-    réussies aux mieux réussies, celles sous FAIBLE_SOUS seulement)."""
+def par_question(contenus, enonces=None, maison=None):
+    """Auto-évaluations des élèves sur ces contenus ({id: Content}) :
+    ({(id, chemin): {'n', 'score', 'eleves', 'incompris'}}, élèves). `enonces`, s'il est donné, est rempli au passage."""
     from django.contrib.contenttypes.models import ContentType
     from apps.interactions.models import QuestionProgress
     from apps.things.models import Content
 
-    maison = _maison()
-    contenus = {c.id: c for c in _contenus(chapitre, niveau, ('exercise', 'exam')).only(
-        'id', 'title', 'type', 'display_id', 'author_id', 'json_content')}
-    enonces = {cid: _enonces(c.json_content) for cid, c in contenus.items()}
+    maison = _maison() if maison is None else maison
+    enonces = {} if enonces is None else enonces
+    enonces.update((cid, _enonces(c.json_content)) for cid, c in contenus.items())
     ct = ContentType.objects.get_for_model(Content)
-    par_question = defaultdict(lambda: {'n': 0.0, 'score': 0.0, 'eleves': set(), 'incompris': 0})
+    questions = defaultdict(lambda: {'n': 0.0, 'score': 0.0, 'eleves': set(), 'incompris': 0})
     eleves = set()
     for cid, uid, chemin, st, src, valid in (
             QuestionProgress.objects.filter(content_type=ct, object_id__in=list(contenus))
@@ -109,23 +108,35 @@ def constats(chapitre, niveau=None):
         if uid in maison or uid == contenus[cid].author_id or st not in SCORE or chemin not in enonces[cid]:
             continue
         poids = 0.5 if src == 'tout' else 1.0  # « Tout réussi » en un clic pèse moins (difficulty.py)
-        q = par_question[(cid, chemin)]
+        q = questions[(cid, chemin)]
         q['n'] += poids
         q['score'] += poids * SCORE[st]
         q['eleves'].add(uid)
         q['incompris'] += valid == 'not-understood'
         eleves.add(uid)
+    return questions, eleves
+
+
+def constats(chapitre, niveau=None, min_eleves=MIN_ELEVES):
+    """Résultats des élèves sur ce chapitre : {'eleves', 'questions', 'theoremes', 'quiz'} (listes triées, des moins
+    réussies aux mieux réussies, celles sous FAIBLE_SOUS seulement)."""
+    maison = _maison()
+    contenus = {c.id: c for c in _contenus(chapitre, niveau, ('exercise', 'exam')).only(
+        'id', 'title', 'type', 'display_id', 'author_id', 'json_content')}
+    enonces = {}
+    reponses, eleves = par_question(contenus, enonces, maison)
 
     questions, theoremes = [], defaultdict(lambda: [0.0, 0.0, set()])
-    for (cid, chemin), q in par_question.items():
+    for (cid, chemin), q in reponses.items():
         taux = q['score'] / q['n']
         for th in enonces[cid][chemin][1]:
             theoremes[th][0] += q['score']
             theoremes[th][1] += q['n']
             theoremes[th][2] |= q['eleves']
-        if len(q['eleves']) >= MIN_ELEVES and (taux < FAIBLE_SOUS or q['incompris']):
+        if len(q['eleves']) >= min_eleves and (taux < FAIBLE_SOUS or q['incompris']):
             c = contenus[cid]
             questions.append({
+                'id': cid, 'titre': c.title,
                 'contenu': f"{'Examen' if c.type == 'exam' else 'Exercice'} {c.display_id} « {c.title} »",
                 'question': chemin.replace('.', ' · '), 'enonce': enonces[cid][chemin][0],
                 'theoremes': list(enonces[cid][chemin][1]),
@@ -134,11 +145,11 @@ def constats(chapitre, niveau=None):
     questions.sort(key=lambda q: (q['reussite'], -q['eleves']))
     faibles = sorted(
         ({'theoreme': k, 'reussite': round(s / n * 100), 'eleves': len(e)}
-         for k, (s, n, e) in theoremes.items() if n and len(e) >= MIN_ELEVES and s / n < FAIBLE_SOUS),
+         for k, (s, n, e) in theoremes.items() if n and len(e) >= min_eleves and s / n < FAIBLE_SOUS),
         key=lambda x: x['reussite'])
     return {'eleves': len(eleves), 'questions': questions[:CONSTATS_MAX], 'theoremes': faibles[:CONSTATS_MAX],
-            'quiz': constats_quiz(chapitre, maison),
-            'approfondissement': constats_quiz(chapitre, maison, APPROFONDISSEMENT)}
+            'quiz': constats_quiz(chapitre, maison, minimum=min_eleves),
+            'approfondissement': constats_quiz(chapitre, maison, APPROFONDISSEMENT, min_eleves)}
 
 
 def _bonnes_texte(q):
@@ -147,7 +158,7 @@ def _bonnes_texte(q):
     return ' » et « '.join(q.options[i] for i in q.bonnes() if 0 <= i < len(q.options))
 
 
-def constats_quiz(chapitre, maison=None, type_quiz=COURS):
+def constats_quiz(chapitre, maison=None, type_quiz=COURS, minimum=MIN_ELEVES):
     """Questions du quiz (du cours, ou l'approfondissement) les plus ratées (dernier passage de chaque élève) et la
     mauvaise réponse préférée : le piège qui marche."""
     maison = _maison() if maison is None else maison
@@ -171,7 +182,7 @@ def constats_quiz(chapitre, maison=None, type_quiz=COURS):
                         s[2][i] += 1
     out = []
     for qid, (n, ok, fausses) in stats.items():
-        if n >= MIN_ELEVES and ok / n < FAIBLE_SOUS:
+        if n >= minimum and ok / n < FAIBLE_SOUS:
             q = qs[qid]
             choix = fausses.most_common(1)
             out.append({'question': q.question, 'bonne': _bonnes_texte(q), 'reussite': round(ok / n * 100),

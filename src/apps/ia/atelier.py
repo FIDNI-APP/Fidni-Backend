@@ -1,4 +1,5 @@
-"""Autorisation accordée dans le navigateur à l'atelier présent sur le même PC."""
+"""Autorisation accordée dans le navigateur à l'atelier présent sur le même PC : vérifier et déposer des brouillons,
+lire les contenus et les résultats sans nom d'élève (atelier_lecture.py)."""
 import hashlib
 import re
 import zipfile
