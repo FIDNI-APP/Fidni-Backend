@@ -37,7 +37,7 @@ from apps.users import nouveautes, tableau
 from apps.things import reports as content_reports
 from apps.discussions import pilotage_views as discussions_pilotage
 from apps.ia import views as ia_views
-from apps.ia import atelier
+from apps.ia import atelier, atelier_lecture
 from apps.things.views import get_content_recommendations, parse_pdf_view
 from apps.caracteristics.views import (
     ClassLevelViewSet, SubjectViewSet, ChapterViewSet, SubfieldViewSet, TheoremViewSet,
@@ -214,6 +214,7 @@ urlpatterns = [
     path('api/atelier/autoriser/', atelier.autoriser),
     path('api/atelier/etat/', atelier.etat),
     path('api/atelier/fiches/<str:action>/', atelier.fiche),
+    path('api/atelier/lecture/<str:question>/', atelier_lecture.lecture),
     path('api/pilotage/brouillons/', ia_views.brouillons, name='pilotage-brouillons'),
     path('api/pilotage/ia/import/', ia_views.nouvel_import, name='pilotage-ia-import'),
     path('api/pilotage/ia/<int:pk>/', ia_views.job_detail, name='pilotage-ia-detail'),

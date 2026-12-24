@@ -1,4 +1,5 @@
-"""Autorisation accordée dans le navigateur à l'atelier présent sur le même PC."""
+"""Autorisation accordée dans le navigateur à l'atelier présent sur le même PC : vérifier et déposer des brouillons,
+lire les contenus et les résultats sans nom d'élève (atelier_lecture.py)."""
 import hashlib
 import re
 import zipfile
@@ -74,7 +75,7 @@ def fiche(request, action):
     if not archive or archive.size > LIMIT:
         return Response({'detail': 'Archive manquante ou supérieure à 64 Mio.'}, status=400)
     try:
-        result = traiter_archive(action, archive.read(), request.user)
+        result = traiter_archive(action, archive.read(), request.user, ecraser=request.data.get('ecraser') == '1')
     except (ValueError, KeyError, TypeError, zipfile.BadZipFile) as exc:
         return Response({'detail': str(exc)[:3500]}, status=400)
     return Response(result, headers={'Cache-Control': 'no-store'})

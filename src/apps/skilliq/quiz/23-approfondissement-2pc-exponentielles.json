@@ -1,0 +1,180 @@
+{
+ "niveau": "2ème Bac PC/SVT",
+ "type": "approfondissement",
+ "chapitres": [
+  {
+   "chapitre": "Fonctions exponentielles",
+   "questions": [
+    {
+     "question": "Résoudre dans $\\mathbb{R}^2$ le système $\\begin{cases} e^x + e^y = 5 \\\\ e^{x + y} = 6 \\end{cases}$",
+     "distracteurs": [
+      "$S = \\{(2\\,; 3)\\,; (3\\,; 2)\\}$",
+      "$S = \\{(\\ln 2\\,; \\ln 3)\\}$",
+      "$S = \\{(0\\,; \\ln 6)\\,; (\\ln 6\\,; 0)\\}$"
+     ],
+     "explication": "On pose $X = e^x$ et $Y = e^y$ : $X + Y = 5$ et $XY = 6$, car $e^{x + y} = e^x \\times e^y$. $X$ et $Y$ sont les solutions de $t^2 - 5t + 6 = 0$, donc $2$ et $3$. Alors $x = \\ln 2$ et $y = \\ln 3$, ou l’inverse. Pièges : $2$ et $3$ sont les valeurs de $e^x$ et $e^y$, il faut revenir à $x$ et $y$ ; le système est symétrique, il y a deux couples ; avec $(0\\,; \\ln 6)$, le produit vaut bien $6$, mais la somme vaut $7$.",
+     "difficulte": "medium",
+     "cible": "D'après l'exercice #646 (question 1.a) : système par somme et produit.",
+     "theoremes": [
+      "Dérivée et propriétés de l'exponentielle"
+     ],
+     "bonne": "$S = \\{(\\ln 2\\,; \\ln 3)\\,; (\\ln 3\\,; \\ln 2)\\}$"
+    },
+    {
+     "question": "Résoudre dans $\\mathbb{R}$ l’inéquation $(x - 1)\\left(e^x - 1\\right) \\geq 0$.",
+     "distracteurs": [
+      "$S = \\left[1\\,; +\\infty\\right[$",
+      "$S = [0\\,; 1]$",
+      "$S = \\left]-\\infty\\,; 1\\right]$"
+     ],
+     "explication": "$e^x - 1 \\geq 0 \\Leftrightarrow x \\geq 0$ et $x - 1 \\geq 0 \\Leftrightarrow x \\geq 1$. Tableau de signes : les deux facteurs sont positifs sur $\\left[1\\,; +\\infty\\right[$, tous deux négatifs sur $\\left]-\\infty\\,; 0\\right]$, et de signes contraires sur $]0\\,; 1[$. Pièges : $e^x$ est toujours positif, mais $e^x - 1$ change de signe en $0$ ; ne pas oublier le cas où les deux facteurs sont négatifs ; $[0\\,; 1]$ est l’ensemble où le produit est négatif ou nul.",
+     "difficulte": "easy",
+     "cible": "D'après l'exercice #645 (question 1.d) : signe de eˣ − 1.",
+     "theoremes": [
+      "Dérivée et propriétés de l'exponentielle"
+     ],
+     "bonne": "$S = \\left]-\\infty\\,; 0\\right] \\cup \\left[1\\,; +\\infty\\right[$"
+    },
+    {
+     "question": "Soit $f(x) = \\ln\\left(1 + e^{-x}\\right)$ sur $\\mathbb{R}$. $f$ admet une fonction réciproque $f^{-1}$ définie sur $J = \\left]0\\,; +\\infty\\right[$. Calculer $f^{-1}(x)$ pour $x \\in J$.",
+     "distracteurs": [
+      "$f^{-1}(x) = \\ln\\left(e^x - 1\\right)$",
+      "$f^{-1}(x) = -\\ln\\left(e^x + 1\\right)$",
+      "$f^{-1}(x) = \\dfrac{1}{\\ln\\left(1 + e^{-x}\\right)}$"
+     ],
+     "explication": "On résout $f(y) = x$ : $\\ln\\left(1 + e^{-y}\\right) = x \\Leftrightarrow 1 + e^{-y} = e^x \\Leftrightarrow e^{-y} = e^x - 1$. Comme $x > 0$, $e^x - 1 > 0$, donc $-y = \\ln\\left(e^x - 1\\right)$ et $y = -\\ln\\left(e^x - 1\\right)$. Pièges : on trouve $-y$, il reste un signe à changer ; $1$ passe de l’autre côté avec un signe moins ; $f^{-1}$ est la réciproque, pas l’inverse $\\dfrac{1}{f}$.",
+     "difficulte": "medium",
+     "cible": "D'après l'exercice #652 (question 4) : calculer une réciproque avec exp et ln.",
+     "theoremes": [
+      "Dérivée et propriétés de l'exponentielle"
+     ],
+     "bonne": "$f^{-1}(x) = -\\ln\\left(e^x - 1\\right)$"
+    },
+    {
+     "question": "Soit $f(x) = x + \\dfrac{2}{e^x + 1}$ sur $\\mathbb{R}$. Quelle droite est asymptote à la courbe de $f$ au voisinage de $-\\infty$ ?",
+     "distracteurs": [
+      "$y = x$",
+      "$y = x + 1$",
+      "Aucune, car $\\lim\\limits_{x \\to -\\infty} f(x) = -\\infty$."
+     ],
+     "explication": "En $-\\infty$, $e^x \\to 0$, donc $\\dfrac{2}{e^x + 1} \\to 2$ et $f(x) - (x + 2) = \\dfrac{2}{e^x + 1} - 2 = \\dfrac{-2e^x}{e^x + 1} \\to 0$. La droite $y = x + 2$ est donc asymptote. Pièges : $y = x$ est l’asymptote en $+\\infty$, où $\\dfrac{2}{e^x + 1} \\to 0$ ; $y = x + 1$ passe par le centre de symétrie $I(0\\,; 1)$, mais n’est pas une asymptote ; une limite infinie n’empêche pas une asymptote oblique.",
+     "difficulte": "medium",
+     "cible": "D'après l'exercice #953 (question 2) : une asymptote différente de chaque côté.",
+     "theoremes": [
+      "Limites usuelles de l'exponentielle"
+     ],
+     "bonne": "$y = x + 2$"
+    },
+    {
+     "question": "On considère $f(x) = \\dfrac{1}{2}e^{2x} + (x - 3)e^x$, et $\\alpha$ le réel tel que $e^{\\alpha} + \\alpha - 2 = 0$. Exprimer $f(\\alpha)$ sans exponentielle.",
+     "distracteurs": [
+      "$f(\\alpha) = \\dfrac{(2 - \\alpha)(4 - \\alpha)}{2}$",
+      "$f(\\alpha) = \\dfrac{(2 - \\alpha)(8 - 3\\alpha)}{2}$",
+      "$f(\\alpha) = 0$"
+     ],
+     "explication": "$e^{\\alpha} = 2 - \\alpha$ et $e^{2\\alpha} = \\left(e^{\\alpha}\\right)^2 = (2 - \\alpha)^2$. Donc $f(\\alpha) = \\dfrac{(2 - \\alpha)^2}{2} + (\\alpha - 3)(2 - \\alpha) = (2 - \\alpha) \\times \\dfrac{2 - \\alpha + 2\\alpha - 6}{2} = \\dfrac{(2 - \\alpha)(\\alpha - 4)}{2}$. Pièges : $\\alpha - 4 = -(4 - \\alpha)$, d’où le signe moins ; $\\dfrac{(2 - \\alpha)(8 - 3\\alpha)}{2}$ remplace $\\alpha - 3$ par $3 - \\alpha$ ; $\\alpha$ annule $g(x) = e^x + x - 2$, donc $f'$, mais pas $f$.",
+     "difficulte": "hard",
+     "cible": "D'après l'exercice #956 (question 6) : remplacer e^α grâce à l'équation.",
+     "theoremes": [
+      "Dérivée et propriétés de l'exponentielle"
+     ],
+     "bonne": "$f(\\alpha) = -\\dfrac{(2 - \\alpha)(4 - \\alpha)}{2}$"
+    },
+    {
+     "question": "Pour $x \\geq 0$, on pose $\\varphi(x) = e^{\\frac{x}{2}} - x$. Quel raisonnement prouve que $e^x > x^2$ pour tout $x \\geq 0$ ?",
+     "distracteurs": [
+      "$\\varphi$ est croissante et $\\varphi(0) = 1 > 0$, donc $e^{\\frac{x}{2}} > x$, puis on élève au carré.",
+      "$\\lim\\limits_{x \\to +\\infty} \\dfrac{e^x}{x^2} = +\\infty$, donc $e^x > x^2$ pour tout $x \\geq 0$.",
+      "$e^x \\geq 1 + x$ pour tout $x$, donc $e^x > x^2$."
+     ],
+     "explication": "$\\varphi'(x) = \\dfrac{1}{2}e^{\\frac{x}{2}} - 1$ s’annule en $2\\ln 2$ : $\\varphi$ décroît, puis croît. Son minimum est $\\varphi(2\\ln 2) = 2 - 2\\ln 2 > 0$. Donc $e^{\\frac{x}{2}} > x \\geq 0$, et entre nombres positifs on peut élever au carré : $e^x > x^2$. Pièges : $\\varphi'(0) = -\\dfrac{1}{2} < 0$, $\\varphi$ n’est pas croissante au départ ; une limite en $+\\infty$ ne dit rien pour les petites valeurs de $x$ ; $1 + x$ est plus petit que $x^2$ dès $x = 2$.",
+     "difficulte": "hard",
+     "cible": "D'après l'exercice #958 (questions 1 et 2) : minimum, puis carré.",
+     "theoremes": [
+      "Dérivée et propriétés de l'exponentielle"
+     ],
+     "bonne": "Le minimum de $\\varphi$ est $\\varphi(2\\ln 2) = 2 - 2\\ln 2 > 0$, donc $e^{\\frac{x}{2}} > x \\geq 0$, puis on élève au carré."
+    },
+    {
+     "question": "Soit $f(x) = (ax + b)e^{-x} + 1$. Sa courbe passe par $A(0\\,; 3)$ et la tangente en $A$ est horizontale. Déterminer $a$ et $b$.",
+     "distracteurs": [
+      "$a = 0$ et $b = 2$",
+      "$a = 3$ et $b = 3$",
+      "$a = -2$ et $b = 2$"
+     ],
+     "explication": "$f(0) = b + 1 = 3$, donc $b = 2$. $f'(x) = ae^{-x} - (ax + b)e^{-x} = (a - b - ax)e^{-x}$, donc $f'(0) = a - b = 0$ et $a = 2$. Pièges : $a = 0$ vient de $f'(0) = a$, en oubliant de dériver $e^{-x}$ ; $b = 3$ oublie le $+1$ de $f$ ; $a = -2$ prend $\\left(e^{-x}\\right)' = e^{-x}$, sans le signe moins.",
+     "difficulte": "medium",
+     "cible": "D'après l'exercice #960 (question 1) : lire f(0) et f′(0) sur la courbe.",
+     "theoremes": [
+      "Dérivée et propriétés de l'exponentielle"
+     ],
+     "bonne": "$a = 2$ et $b = 2$"
+    },
+    {
+     "question": "On considère la suite définie par $u_0 = \\dfrac{1}{2}$ et $u_{n+1} = 1 - e^{-u_n}$. On a montré que $1 - e^{-x} < x$ pour tout $x > 0$, et que $u_n > 0$ pour tout $n$. Que peut-on conclure ?",
+     "distracteurs": [
+      "$(u_n)$ est croissante et converge vers $1$.",
+      "$(u_n)$ est décroissante et tend vers $-\\infty$.",
+      "$(u_n)$ est décroissante et converge vers $\\dfrac{1}{2}$."
+     ],
+     "explication": "$u_n > 0$, donc $u_{n+1} = 1 - e^{-u_n} < u_n$ : la suite est décroissante. Elle est minorée par $0$, donc elle converge vers un réel $\\ell \\geq 0$. Par continuité, $\\ell = 1 - e^{-\\ell}$. Or $1 - e^{-x} < x$ pour $x > 0$ : la seule possibilité est $\\ell = 0$. Pièges : $1$ est la limite de $1 - e^{-x}$ quand $x \\to +\\infty$, ce n’est pas celle de la suite ; une suite minorée par $0$ ne tend pas vers $-\\infty$ ; une suite strictement décroissante qui part de $\\dfrac{1}{2}$ ne peut pas converger vers $\\dfrac{1}{2}$.",
+     "difficulte": "medium",
+     "cible": "D'après l'exercice #955 (questions 4 et 5) : inégalité, monotonie, limite.",
+     "theoremes": [
+      "Dérivée et propriétés de l'exponentielle"
+     ],
+     "bonne": "$(u_n)$ est décroissante et converge vers $0$."
+    },
+    {
+     "question": "Calculer $\\lim\\limits_{x \\to +\\infty} \\left(\\ln\\left(e^{2x} - e^x + 1\\right) - 2x\\right)$.",
+     "distracteurs": [
+      "$+\\infty$",
+      "$-\\infty$",
+      "$1$"
+     ],
+     "explication": "C’est une forme « $+\\infty - \\infty$ ». On met $e^{2x}$ en facteur : $\\ln\\left(e^{2x} - e^x + 1\\right) = 2x + \\ln\\left(1 - e^{-x} + e^{-2x}\\right)$. L’expression vaut donc $\\ln\\left(1 - e^{-x} + e^{-2x}\\right)$, qui tend vers $\\ln 1 = 0$. Pièges : on ne conclut pas directement avec $+\\infty - \\infty$, dans un sens ou dans l’autre ; $1 - e^{-x} + e^{-2x}$ tend vers $1$, mais il reste à prendre le logarithme ; $\\ln(a - b + c)$ ne se sépare pas en trois logarithmes.",
+     "difficulte": "medium",
+     "cible": "D'après l'exercice #1054 (question 5) : factoriser dans un logarithme.",
+     "theoremes": [
+      "Limites usuelles de l'exponentielle"
+     ],
+     "bonne": "$0$"
+    },
+    {
+     "question": "Calculer $\\lim\\limits_{x \\to 0^+} \\dfrac{e^{x\\ln x} - 1}{x}$.",
+     "distracteurs": [
+      "$1$",
+      "$0$",
+      "$+\\infty$"
+     ],
+     "explication": "On sait que $x\\ln x \\to 0$ quand $x \\to 0^+$. On écrit $\\dfrac{e^{x\\ln x} - 1}{x} = \\dfrac{e^{x\\ln x} - 1}{x\\ln x} \\times \\ln x$. Le premier facteur tend vers $1$ (limite de $\\dfrac{e^X - 1}{X}$ avec $X = x\\ln x \\to 0$) et $\\ln x \\to -\\infty$. Donc la limite est $-\\infty$. Pièges : $\\dfrac{e^X - 1}{X} \\to 1$ demande le MÊME $X$ en haut et en bas, or ici le dénominateur est $x$, pas $x\\ln x$ ; pour $0 < x < 1$, $x\\ln x < 0$, donc le quotient est négatif et ne peut pas tendre vers $+\\infty$.",
+     "difficulte": "hard",
+     "cible": "D'après l'exercice #1054 (question 7) : faire apparaître la limite usuelle.",
+     "theoremes": [
+      "Limites usuelles de l'exponentielle"
+     ],
+     "bonne": "$-\\infty$"
+    },
+    {
+     "question": "Soit $f(x) = \\left(x^2 - 3\\right)e^x$ sur $\\mathbb{R}$. On a $f'(x) = (x + 3)(x - 1)e^x$. Quelles affirmations sont vraies ?",
+     "distracteurs": [
+      "$f$ est croissante sur $[-3\\,; 1]$.",
+      "Le maximum de $f$ sur $\\mathbb{R}$ est $6e^{-3}$.",
+      "La courbe ne coupe pas l’axe des abscisses, car $e^x > 0$."
+     ],
+     "explication": "$x^2e^x \\to 0$ et $e^x \\to 0$ en $-\\infty$, donc $f(x) \\to 0$. $f'$ a le signe de $(x + 3)(x - 1)$ : $f$ croît sur $\\left]-\\infty\\,; -3\\right]$, décroît sur $[-3\\,; 1]$ et croît sur $\\left[1\\,; +\\infty\\right[$. $f(1) = -2e$ ; avant $-3$, $f$ est positive : c’est le minimum. Pièges : $(x + 3)(x - 1)$ est négatif ENTRE ses racines ; $f(-3) = 6e^{-3}$ est un maximum local seulement, car $f(x) \\to +\\infty$ en $+\\infty$ ; $f(x) = 0 \\Leftrightarrow x^2 = 3$, il y a deux points d’intersection.",
+     "difficulte": "medium",
+     "cible": "D'après l'exercice #951 : extremums et asymptote.",
+     "theoremes": [
+      "Dérivée et propriétés de l'exponentielle",
+      "Limites usuelles de l'exponentielle"
+     ],
+     "bonnes": [
+      "La droite d’équation $y = 0$ est asymptote à la courbe en $-\\infty$.",
+      "Le minimum de $f$ sur $\\mathbb{R}$ est $-2e$."
+     ]
+    }
+   ]
+  }
+ ]
+}

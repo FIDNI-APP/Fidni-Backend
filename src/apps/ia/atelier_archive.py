@@ -39,7 +39,23 @@ def unpack(data, directory):
             target.write_bytes(archive.read(entry))
 
 
-def traiter_archive(action, data, user):
+def brouillon_en_attente(key):
+    """Brouillon encore à valider pour cette clé, avec la version que le professeur a modifiée à la main sur le site :
+    un nouveau dépôt la remplacerait (apps.ia.depot.deposer)."""
+    from .depot import DEPOT
+    from .models import IAJob
+    job = (IAJob.objects.filter(kind=IAJob.IMPORT, options__depot=DEPOT, options__cle=key,
+                                status__in=[IAJob.PRET, IAJob.ERREUR, IAJob.EN_ATTENTE]).order_by('-created_at').first())
+    if job is None:
+        return None
+    version = ((job.result or {}).get('editions') or {}).get(key)
+    if version:
+        version = {k: version.get(k) for k in ('title', 'difficulty', 'niveaux', 'chapitres', 'theoremes_noms',
+                                               'duration_minutes', 'json_content', 'par', 'le')}
+    return {'id': job.pk, 'modifie': bool(version), 'version': version}
+
+
+def traiter_archive(action, data, user, ecraser=False):
     from django.core.management import call_command
     from django.db import connection, transaction
     with tempfile.TemporaryDirectory(prefix='fidni-import-') as tmp:
@@ -61,7 +77,8 @@ def traiter_archive(action, data, user):
             meta = None if old is None else dict(difficulte=old.difficulty,
                 sous_domaines=list(old.subfields.values_list('name', flat=True)),
                 theoremes=list(old.theorems.values_list('name', flat=True)))
-            return {'apercu': json.loads(preview.read_text()), 'controle': log.getvalue(), 'existant': meta}
+            return {'apercu': json.loads(preview.read_text()), 'controle': log.getvalue(), 'existant': meta,
+                    'brouillon': brouillon_en_attente(key)}
         if not (directory / 'document').is_dir():
             raise ValueError("Le document original doit être joint.")
         from apps.ia.depot import deposer
@@ -69,6 +86,8 @@ def traiter_archive(action, data, user):
             if connection.vendor == 'postgresql':
                 with connection.cursor() as cursor:
                     cursor.execute('SELECT pg_advisory_xact_lock(hashtext(%s))', ['import-professeur:' + key])
+            if not ecraser and (brouillon_en_attente(key) or {}).get('modifie'):
+                raise ValueError("Ce brouillon a été modifié à la main sur Fidni : le déposer effacerait ces modifications.")
             job, _ = deposer(str(directory))
             job.created_by = user
             job.save(update_fields=['created_by'])
